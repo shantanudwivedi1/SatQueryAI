@@ -10,7 +10,7 @@ node_modules/
 dist/
 
 # Data, models, caches (never commit datasets or weights)
-data/
+/data/
 *.tif
 *.tiff
 *.pt

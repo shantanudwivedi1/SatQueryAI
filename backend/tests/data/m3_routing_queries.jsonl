@@ -1,0 +1,60 @@
+{"id": "q01", "files": 1, "query": "Is there a large water body in this image?", "expected": "vqa_single"}
+{"id": "q02", "files": 1, "query": "Describe this satellite image.", "expected": "caption"}
+{"id": "q03", "files": 1, "query": "What is the dominant land cover?", "expected": "vqa_single"}
+{"id": "q04", "files": 1, "query": "Can you describe what you see here?", "expected": "caption"}
+{"id": "q05", "files": 1, "query": "Are there any agricultural fields?", "expected": "vqa_single"}
+{"id": "q06", "files": 1, "query": "Give me a short caption for this scene", "expected": "caption"}
+{"id": "q07", "files": 1, "query": "How many large buildings can you see?", "expected": "vqa_single"}
+{"id": "q08", "files": 1, "query": "Summarize the scene", "expected": "caption"}
+{"id": "q09", "files": 1, "query": "Is this area mainly urban or rural?", "expected": "vqa_single"}
+{"id": "q10", "files": 1, "query": "What does this image show?", "expected": "caption"}
+{"id": "q11", "files": 1, "query": "Does the image contain a river?", "expected": "vqa_single"}
+{"id": "q12", "files": 1, "query": "Provide an overview of this area.", "expected": "caption"}
+{"id": "q13", "files": 1, "query": "is there an airport", "expected": "vqa_single"}
+{"id": "q14", "files": 1, "query": "Tell me about this image", "expected": "caption"}
+{"id": "q15", "files": 1, "query": "Which side of the image has more vegetation?", "expected": "vqa_single"}
+{"id": "q16", "files": 1, "query": "Write a description of the land use", "expected": "caption"}
+{"id": "q17", "files": 1, "query": "Can you see any roads?", "expected": "vqa_single"}
+{"id": "q18", "files": 1, "query": "What's going on in this picture?", "expected": "caption"}
+{"id": "q19", "files": 1, "query": "water?", "expected": "vqa_single"}
+{"id": "q20", "files": 1, "query": "Please summarise this satellite scene in a few sentences.", "expected": "caption"}
+{"id": "q21", "files": 1, "query": "Are the fields green or brown?", "expected": "vqa_single"}
+{"id": "q22", "files": 1, "query": "Explain what is visible in the image", "expected": "caption"}
+{"id": "q23", "files": 1, "query": "Do you see any clouds covering the image?", "expected": "vqa_single"}
+{"id": "q24", "files": 1, "query": "Count the ships in the harbour", "expected": "vqa_single"}
+{"id": "q25", "files": 1, "query": "What type of area is this, residential or industrial?", "expected": "vqa_single"}
+{"id": "q26", "files": 1, "query": "Has the lake shrunk over time?", "expected": "unsupported", "reason": "change"}
+{"id": "q27", "files": 1, "query": "Compare this with the 2019 image", "expected": "unsupported", "reason": "change"}
+{"id": "q28", "files": 1, "query": "What changed since 2019?", "expected": "unsupported", "reason": "change"}
+{"id": "q29", "files": 1, "query": "Show me the before and after", "expected": "unsupported", "reason": "change"}
+{"id": "q30", "files": 1, "query": "Has new construction appeared here recently?", "expected": "unsupported", "reason": "change"}
+{"id": "q31", "files": 1, "query": "Analyse the radar backscatter", "expected": "unsupported", "reason": "sar"}
+{"id": "q32", "files": 1, "query": "Does this SAR image show flooding?", "expected": "unsupported", "reason": "sar"}
+{"id": "q33", "files": 1, "query": "What does the VV polarisation tell us?", "expected": "unsupported", "reason": "sar"}
+{"id": "q34", "files": 1, "query": "Where is the airport?", "expected": "unsupported", "reason": "grounding"}
+{"id": "q35", "files": 1, "query": "Locate all the water bodies", "expected": "unsupported", "reason": "grounding"}
+{"id": "q36", "files": 1, "query": "Draw a bounding box around the stadium", "expected": "unsupported", "reason": "grounding"}
+{"id": "q37", "files": 1, "query": "Highlight the roads", "expected": "unsupported", "reason": "grounding"}
+{"id": "q38", "files": 1, "query": "Show me where the farms are", "expected": "unsupported", "reason": "grounding"}
+{"id": "q39", "files": 1, "query": "What is the area of the lake?", "expected": "unsupported", "reason": "measurement"}
+{"id": "q40", "files": 1, "query": "How many km² is covered by buildings?", "expected": "unsupported", "reason": "measurement"}
+{"id": "q41", "files": 1, "query": "What percentage of the image is water?", "expected": "unsupported", "reason": "measurement"}
+{"id": "q42", "files": 1, "query": "How many hectares of farmland are there?", "expected": "unsupported", "reason": "measurement"}
+{"id": "q43", "files": 2, "query": "What changed between these two images?", "expected": "unsupported", "reason": "two_images"}
+{"id": "q44", "files": 2, "query": "Describe both images", "expected": "unsupported", "reason": "two_images"}
+{"id": "q45", "files": 2, "query": "Is there water in the optical and radar images?", "expected": "unsupported", "reason": "two_images"}
+{"id": "q46", "files": 1, "query": "", "expected": "needs_clarification"}
+{"id": "q47", "files": 1, "query": "roads", "expected": "needs_clarification"}
+{"id": "q48", "files": 1, "query": "Hello", "expected": "needs_clarification"}
+{"id": "q49", "files": 1, "query": "Thanks!", "expected": "needs_clarification"}
+{"id": "q50", "files": 1, "query": "Hyderabad", "expected": "needs_clarification"}
+{"id": "q51", "files": 1, "query": "Do something useful with this", "expected": "needs_clarification"}
+{"id": "q52", "files": 1, "query": "asdfgh", "expected": "needs_clarification"}
+{"id": "q53", "files": 1, "query": "Is there a stadium near the lake?", "expected": "vqa_single"}
+{"id": "q54", "files": 1, "query": "Could this be a flooded region?", "expected": "vqa_single"}
+{"id": "q55", "files": 1, "query": "Why is the water green?", "expected": "vqa_single"}
+{"id": "q56", "files": 1, "query": "Give a detailed scene description", "expected": "caption"}
+{"id": "q57", "files": 1, "query": "Is image mein paani hai?", "expected": "vqa_single"}
+{"id": "q58", "files": 1, "query": "इस चित्र का वर्णन करें", "expected": "caption"}
+{"id": "q59", "files": 1, "query": "Has the vegetation changed compared to last year?", "expected": "unsupported", "reason": "change"}
+{"id": "q60", "files": 1, "query": "Identify the land use types present", "expected": "caption"}
