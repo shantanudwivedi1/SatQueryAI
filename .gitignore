@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+
+# Data, models, caches (never commit datasets or weights)
+data/
+*.tif
+*.tiff
+*.pt
+*.pth
+*.safetensors
+*.gguf
+
+# Large result files (small JSON/MD results are kept)
+results/**/*.png
+results/**/*.npy
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

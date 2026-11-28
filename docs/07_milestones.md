@@ -1,0 +1,134 @@
+# Milestone Plan — MVP (revision 2, 2026-11-28)
+
+This replaces the original M0–M9 research plan (see [DECISIONS.md](DECISIONS.md)
+ADR-006). Constraints: MacBook Air M1, 8 GB RAM, 256 GB SSD, ₹0 budget, college
+GPU only if and when it becomes available. **No milestone depends on the college GPU.**
+
+Rules that still apply:
+- Each milestone ends with its acceptance test passing, plus a short write-up of
+  what was built and what we saw. Then you review it. Only then the next milestone.
+- Effort is in **focused working days** (about 5–6 hours of actual work). It
+  includes time to understand the code, not just to type it. These are estimates,
+  not promises; M2 and M5 carry the most uncertainty.
+
+## Roadmap at a glance
+
+| # | Milestone | Capability | Runs on | Effort |
+|---|---|---|---|---|
+| M0 | Project skeleton | — | Mac | 0.5–1 day |
+| M1 | Input validation + preprocessing (single image and pairs) | 1, 2, 4 (inputs) | Mac | 2–3 days |
+| M2 | Model registry + VLM adapter (VQA + captioning) | 1 | Mac (Ollama) | 2–3 days |
+| M3 | Orchestrator v1: classify → plan → execute → integrate → trace | 3 | Mac | 3 days |
+| M4 | Web UI v1: upload, viewer, chat, trace | 1, 3 | Mac | 3–4 days |
+| M5 | Bi-temporal change analysis + change VQA + change map | 2 | Mac | 3–4 days |
+| — | **MVP core done (Capabilities 1–3)** | | | **≈ 14–18 days** |
+| M6 | Small honest benchmark check (RSVQA-LR, CDVQA, VRSBench subsets) | R7 (partial) | Mac (overnight runs) | 2 days |
+| M7 | Optical–SAR analysis with deterministic tools | 4 | Mac | 3 days |
+| M8 | RS adaptation: fine-tune a fusion classifier on a BigEarthNet subset; S2 / S1 / fused ablation | 5 (+ completes 4) | Mac or college GPU | 3–5 days |
+| — | **Full MVP** | | | **≈ 25–32 days** |
+
+## Milestone details and acceptance tests
+
+### M0 — Project skeleton
+Build: `git init`; `backend/` Python package (FastAPI, pytest, ruff) using
+Python 3.12 via `uv`; `frontend/` (Vite + React + TS + Tailwind + shadcn/ui);
+`GET /api/health`; `.gitignore` covering `data/`, models and caches; Ollama installed.
+**Acceptance test (demo):**
+1. `pytest` passes (one health test).
+2. `npm run build` succeeds.
+3. Frontend page shows "backend: ok" from the real health endpoint.
+4. `ollama run qwen3-vl:2b` answers a question about one real satellite image in the terminal. This proves the model runs on this Mac before we build on it. Peak memory is noted from Activity Monitor.
+
+### M1 — Input validation and preprocessing
+Build: `validation/` (single image, bi-temporal pair, optical–SAR pair) and
+`geo/` (read, reproject/align, normalise, percentile-stretch render, SAR dB).
+Synthetic GeoTIFF fixtures in tests. `POST /api/validate` returns a `ValidationReport`.
+**Acceptance test:**
+1. The test suite covers ≥ 10 bad-input cases (wrong format, corrupt file,
+   no overlap, mismatched shape, SAR mislabelled, 16-bit, mostly nodata,
+   PNG outside benchmark mode, …), each giving the expected error or warning.
+2. Real files: a Sentinel-2 patch, a Sentinel-1 patch, a CDVQA pair and an
+   RSVQA-LR image each validate. Their rendered previews look correct when you open them.
+
+### M2 — Registry + VLM adapter
+Build: `registry/` (YAML model cards, loader), `ModelAdapter` interface,
+`OllamaVLMAdapter` (VQA and caption modes; images resized to a configured max
+side), `MockVLMAdapter` (flagged, for tests and UI only).
+**Acceptance test:**
+1. Unit tests: the registry loads; the mock is rejected when `allow_mocks=false`.
+2. Integration test, real model, on 5 real images: one caption + one question
+   each. Answers are saved to `results/m2_smoke/` with model name, version tag
+   and latency. We read them together and note good and bad answers honestly.
+3. Measured median latency per call on the M1 is recorded (this sets UI expectations).
+
+### M3 — Orchestrator v1
+Build: `agent/interpreter` (rules first; VLM JSON fallback when the rules are
+not confident), `planner` (templates per task type, filled from registry),
+`executor` (ordered steps, timings, errors), `integrator`, `trace`.
+`POST /api/analyze`. Task types now: `vqa_single`, `caption`, plus `unsupported` with a clear message.
+**Acceptance test:**
+1. A labelled query file (≈ 60 queries, written before tuning the rules) gives a
+   measured routing accuracy, reported as a number with its confusion table.
+2. Executor tests: a step succeeds; an optional step fails (continue with a
+   caveat); a required step fails (stop with a clear error).
+3. A `curl` call to `/api/analyze` with a real image returns an answer and a
+   complete trace JSON (validation → interpret → plan → steps → answer).
+
+### M4 — Web UI v1
+Build: upload panel with validation badges, image viewer (zoom/pan, canvas),
+chat panel, trace timeline with expandable steps, MOCK badge support.
+**Acceptance test (live demo):** upload a real GeoTIFF → see validation → ask a
+question → see the answer and the trace steps. Then ask for a description →
+the trace shows the caption path was chosen. Upload a broken file → a readable error.
+
+### M5 — Bi-temporal change analysis
+Build: `change` tools: histogram matching between dates → change vector
+analysis (CVA) magnitude → Otsu threshold → morphological clean-up →
+connected regions with area and % changed. Integration: the change statistics
+plus crops of the largest changed regions (before/after) go to the VLM, which
+answers the change question. UI: swipe/side-by-side view and change-map overlay.
+Task types added: `change_vqa`, `change_describe`.
+**Acceptance test:**
+1. Unit tests on synthetic pairs with a known painted change: the detected
+   region overlaps the painted region with IoU ≥ 0.8. Identical images → ~0 % change.
+2. Demo with 3 real CDVQA pairs: change map shown; "Has anything changed?" and
+   "How much of the area changed?" answered with numbers taken from the map; the trace shows both tools.
+3. A failure example is shown too (e.g. a seasonal colour change detected as change). We are honest about what the classical method misses.
+
+### M6 — Small benchmark check (honest, not large-scale)
+Build: `eval/` runner (refuses mocks), loaders for small subsets: RSVQA-LR
+test (300 questions), CDVQA test-1 (300), VRSBench captions (100 images).
+Fixed random seed; subset stratified by question type.
+**Acceptance test:** `results/m6/*.json` + a generated `EVALUATION_REPORT.md`
+with per-type accuracy (RSVQA, CDVQA) and BLEU/ROUGE-L/CIDEr (VRSBench captions),
+each clearly marked **"zero-shot, subset of n=…"**. No comparison with published
+full-test numbers except as context, labelled as such.
+
+### M7 — Optical–SAR analysis (deterministic)
+Build: SAR tools (dB, Lee filter, VV/VH ratio, Otsu water mask); optical tools
+(NDVI, NDWI); a fusion integrator that compares them per pixel (agree / optical-only /
+SAR-only) and reports where each modality adds information (e.g. clouds in
+optical, SAR still sees the water). Task type `cross_modal`.
+**Acceptance test:** demo on a real co-registered S1 + S2 pair (from the
+BigEarthNet subset, or a flood scene): water/vegetation maps from each modality,
+an agreement map, and an answer that names which modality supported which finding.
+Unit tests for each index and the Lee filter on known arrays.
+
+### M8 — Remote-sensing adaptation (Capability 5)
+Build: `training/` script that fine-tunes an **ImageNet-pretrained ResNet-18**
+(torchvision) on a **BigEarthNet subset** (S2 RGB+NIR and S1 VV/VH, 19 classes,
+~10k train / 2k val / 2k test patches). Three runs: S2-only, S1-only, fused (6 channels).
+The fused model is added to the registry and used by `cross_modal`.
+**Acceptance test:**
+1. Training log, config, checkpoint SHA-256 saved in `results/m8/`.
+2. Test-set table: micro/macro mAP and F1 for S2-only vs S1-only vs fused,
+   plus the untrained baseline (ImageNet weights + only the new head trained).
+   The numbers are what they are; if fusion does not help, we say so.
+3. In the UI, a cross-modal query shows the fine-tuned model's labels, with
+   `adapted: true` and a link to its training run.
+
+## Deferred (not deleted — see compliance checklist)
+Text-guided grounding (Qwen3-VL can output boxes; cheap to add after M5) ·
+VLM LoRA fine-tuning · model bake-off · learned change-detection model · full
+benchmark test sets · VRSBench open-ended VQA with an LLM judge · RSVQA-HR ·
+map view (MapLibre) · remote GPU worker · confidence intervals.

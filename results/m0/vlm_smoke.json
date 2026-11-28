@@ -1,0 +1,220 @@
+{
+  "model": "qwen3-vl:2b",
+  "machine": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "arch": "arm64"
+  },
+  "ollama_ps_while_loaded": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3-vl:2b    0635d9d857d4    2.2 GB    100% GPU     4096       llamacpp    4 minutes from now    \n",
+  "runs": [
+    {
+      "answer": "This satellite image depicts a large central water body (likely a lake or reservoir) surrounded by dense urban development and scattered green spaces. Key visible structures include a prominent airport with extensive runway infrastructure at the top left, along with extensive road networks and urban buildings. The urban areas radiate outward from the water body, with the airport positioned near the top left corner, while green spaces are interspersed among the urban zones, particularly around the water body and in peripheral areas.",
+      "wall_s": 29.31,
+      "load_s": 4.96,
+      "prompt_tokens": 1058,
+      "prompt_eval_s": 7.27,
+      "output_tokens": 673,
+      "gen_s": 16.8,
+      "gen_tokens_per_s": 40.1,
+      "peak_ollama_rss_mb": 2747,
+      "swap_before_mb": 4550.12,
+      "swap_after_mb": 6873.19,
+      "label": "hyderabad_city_lake @1024px",
+      "images": [
+        "hyderabad_city_lake.png"
+      ],
+      "prompt_key": "caption",
+      "prompt": "Describe this satellite image in 3-4 sentences: main land-cover types, visible structures, and their spatial layout."
+    },
+    {
+      "answer": "yes",
+      "wall_s": 1.38,
+      "load_s": 0.06,
+      "prompt_tokens": 1053,
+      "prompt_eval_s": 0.09,
+      "output_tokens": 42,
+      "gen_s": 1.03,
+      "gen_tokens_per_s": 40.7,
+      "peak_ollama_rss_mb": 2728,
+      "swap_before_mb": 6873.19,
+      "swap_after_mb": 6865.19,
+      "label": "hyderabad_city_lake @1024px",
+      "images": [
+        "hyderabad_city_lake.png"
+      ],
+      "prompt_key": "vqa_water",
+      "prompt": "Is there a water body in this image? Answer yes or no, then one short reason."
+    },
+    {
+      "answer": "urban",
+      "wall_s": 8.36,
+      "load_s": 0.05,
+      "prompt_tokens": 1051,
+      "prompt_eval_s": 0.09,
+      "output_tokens": 314,
+      "gen_s": 7.72,
+      "gen_tokens_per_s": 40.7,
+      "peak_ollama_rss_mb": 2732,
+      "swap_before_mb": 6865.19,
+      "swap_after_mb": 6937.81,
+      "label": "hyderabad_city_lake @1024px",
+      "images": [
+        "hyderabad_city_lake.png"
+      ],
+      "prompt_key": "vqa_landcover",
+      "prompt": "What is the dominant land-cover type in this image? Answer in a few words."
+    },
+    {
+      "answer": "This satellite image predominantly features **agricultural land cover** (with varied brown and green tones indicating crop fields) interspersed with **water bodies** (rivers and lakes) and **urban areas** (dense clusters of buildings and infrastructure). A large, structured **airport or military facility** with distinct runway patterns is visible near the center, while the urban zones appear concentrated in specific regions. The agricultural fields are organized into rectangular patches, with rivers flowing through them, creating a network of waterways that divide and connect the land cover types.",
+      "wall_s": 15.76,
+      "load_s": 0.06,
+      "prompt_tokens": 1058,
+      "prompt_eval_s": 5.88,
+      "output_tokens": 378,
+      "gen_s": 9.52,
+      "gen_tokens_per_s": 39.7,
+      "peak_ollama_rss_mb": 2909,
+      "swap_before_mb": 6937.81,
+      "swap_after_mb": 7041.5,
+      "label": "hyderabad_periurban @1024px",
+      "images": [
+        "hyderabad_periurban.png"
+      ],
+      "prompt_key": "caption",
+      "prompt": "Describe this satellite image in 3-4 sentences: main land-cover types, visible structures, and their spatial layout."
+    },
+    {
+      "answer": "yes",
+      "wall_s": 1.81,
+      "load_s": 0.07,
+      "prompt_tokens": 1053,
+      "prompt_eval_s": 0.09,
+      "output_tokens": 54,
+      "gen_s": 1.28,
+      "gen_tokens_per_s": 42.3,
+      "peak_ollama_rss_mb": 2720,
+      "swap_before_mb": 7041.5,
+      "swap_after_mb": 7025.5,
+      "label": "hyderabad_periurban @1024px",
+      "images": [
+        "hyderabad_periurban.png"
+      ],
+      "prompt_key": "vqa_water",
+      "prompt": "Is there a water body in this image? Answer yes or no, then one short reason."
+    },
+    {
+      "answer": "Agricultural",
+      "wall_s": 2.71,
+      "load_s": 0.05,
+      "prompt_tokens": 1051,
+      "prompt_eval_s": 0.09,
+      "output_tokens": 93,
+      "gen_s": 2.22,
+      "gen_tokens_per_s": 41.9,
+      "peak_ollama_rss_mb": 2725,
+      "swap_before_mb": 7025.5,
+      "swap_after_mb": 6985.5,
+      "label": "hyderabad_periurban @1024px",
+      "images": [
+        "hyderabad_periurban.png"
+      ],
+      "prompt_key": "vqa_landcover",
+      "prompt": "What is the dominant land-cover type in this image? Answer in a few words."
+    },
+    {
+      "answer": "This satellite image depicts a densely urbanized area with a large central water body (likely a lake or reservoir) surrounded by extensive urban development. The primary land-cover types include dense residential and commercial zones, interspersed with patches of green space and infrastructure. Notable visible structures include a large airport with its runway and terminal area positioned prominently at the top of the image, along with extensive road networks and other urban infrastructure that radiate outward from the central water body.",
+      "wall_s": 12.47,
+      "load_s": 0.03,
+      "prompt_tokens": 1058,
+      "prompt_eval_s": 5.88,
+      "output_tokens": 261,
+      "gen_s": 6.39,
+      "gen_tokens_per_s": 40.8,
+      "peak_ollama_rss_mb": 2790,
+      "swap_before_mb": 7003.25,
+      "swap_after_mb": 7118.62,
+      "label": "hyderabad_city_lake @768px",
+      "images": [
+        "hyderabad_city_lake_768.png"
+      ],
+      "prompt_key": "caption",
+      "prompt": "Describe this satellite image in 3-4 sentences: main land-cover types, visible structures, and their spatial layout."
+    },
+    {
+      "answer": "This satellite image shows a large urban area with a prominent central water body (likely a lake or bay) surrounded by dense urban development and scattered green spaces. Key visible structures include a large airport with runways and terminals positioned near the top left, along with extensive road networks and residential/commercial buildings. The urban sprawl extends outward from the water body, with the airport and infrastructure concentrated in the upper left quadrant, while the surrounding areas exhibit a mix of built-up zones and smaller green spaces.",
+      "wall_s": 18.18,
+      "load_s": 0.04,
+      "prompt_tokens": 1058,
+      "prompt_eval_s": 5.84,
+      "output_tokens": 496,
+      "gen_s": 12.14,
+      "gen_tokens_per_s": 40.8,
+      "peak_ollama_rss_mb": 2873,
+      "swap_before_mb": 7145.0,
+      "swap_after_mb": 7317.62,
+      "label": "hyderabad_city_lake @512px",
+      "images": [
+        "hyderabad_city_lake_512.png"
+      ],
+      "prompt_key": "caption",
+      "prompt": "Describe this satellite image in 3-4 sentences: main land-cover types, visible structures, and their spatial layout."
+    },
+    {
+      "answer": "This satellite image predominantly features agricultural land cover, characterized by rectangular fields of varying shades of brown and green, interspersed with water bodies (rivers and lakes) that appear as dark green or blue. Visible structures include urban areas with clustered buildings and infrastructure, concentrated in specific regions, particularly near the river valleys, while industrial or transportation corridors are also discernible. The spatial layout shows agricultural fields dominating the landscape, with rivers flowing through them, and urban areas concentrated in certain regions, particularly near the river valleys, creating a pattern of agricultural fields bordered by water and urban development.",
+      "wall_s": 15.15,
+      "load_s": 0.05,
+      "prompt_tokens": 1058,
+      "prompt_eval_s": 5.86,
+      "output_tokens": 375,
+      "gen_s": 9.1,
+      "gen_tokens_per_s": 41.2,
+      "peak_ollama_rss_mb": 2797,
+      "swap_before_mb": 7317.62,
+      "swap_after_mb": 7489.25,
+      "label": "hyderabad_periurban @768px",
+      "images": [
+        "hyderabad_periurban_768.png"
+      ],
+      "prompt_key": "caption",
+      "prompt": "Describe this satellite image in 3-4 sentences: main land-cover types, visible structures, and their spatial layout."
+    },
+    {
+      "answer": "This satellite image predominantly features agricultural land (characterized by fragmented brown and green fields) interspersed with water bodies (including rivers and lakes, depicted as dark green). Urban development is concentrated in a central cluster of buildings, with smaller structures and infrastructure visible across the landscape. The spatial layout shows agricultural fields extending across the terrain, with waterways meandering through them, and urban areas concentrated in the middle of the image, creating a distinct contrast between rural and urban zones.",
+      "wall_s": 14.18,
+      "load_s": 0.04,
+      "prompt_tokens": 1058,
+      "prompt_eval_s": 5.87,
+      "output_tokens": 327,
+      "gen_s": 7.89,
+      "gen_tokens_per_s": 41.4,
+      "peak_ollama_rss_mb": 2759,
+      "swap_before_mb": 7495.19,
+      "swap_after_mb": 7600.19,
+      "label": "hyderabad_periurban @512px",
+      "images": [
+        "hyderabad_periurban_512.png"
+      ],
+      "prompt_key": "caption",
+      "prompt": "Describe this satellite image in 3-4 sentences: main land-cover types, visible structures, and their spatial layout."
+    },
+    {
+      "answer": "first",
+      "wall_s": 8.61,
+      "load_s": 0.05,
+      "prompt_tokens": 2092,
+      "prompt_eval_s": 6.26,
+      "output_tokens": 62,
+      "gen_s": 1.82,
+      "gen_tokens_per_s": 34.1,
+      "peak_ollama_rss_mb": 2933,
+      "swap_before_mb": 7600.19,
+      "swap_after_mb": 7579.94,
+      "label": "two-image @512px",
+      "images": [
+        "hyderabad_city_lake_512.png",
+        "hyderabad_periurban_512.png"
+      ],
+      "prompt_key": "multi_image",
+      "prompt": "You are given two satellite images. Which one (first or second) contains a large lake? Answer 'first' or 'second', then one short reason."
+    }
+  ]
+}

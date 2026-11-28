@@ -1,0 +1,91 @@
+# SatQuery AI
+
+An agentic vision-language assistant for multimodal remote-sensing analysis
+(ISRO Smart India Hackathon, Problem Statement 26167).
+
+> **Status: Planning, revision 2 (MVP scope). No application code exists yet.**
+> Runs entirely on a MacBook Air M1 (8 GB) at zero cost. Plan:
+> [docs/07_milestones.md](docs/07_milestones.md). Honest status of every
+> requirement: [docs/00_compliance_checklist.md](docs/00_compliance_checklist.md).
+>
+> Plain statement of what is and isn't adapted: the vision-language model
+> (Qwen3-VL-2B) is a general model used **zero-shot**. The remote-sensing
+> adaptation is a **ResNet-18 optical+SAR classifier fine-tuned on a BigEarthNet
+> subset** (milestone M8).
+>
+>
+> Nothing in this repository claims a trained model, an inference result, or an
+> evaluation score. Those claims are added only after they are produced and
+> logged under `results/`.
+
+## What it will do
+
+A user uploads one image, two images taken at different times, or an
+optical + SAR pair, and asks a question in plain language. The system:
+
+1. Validates the inputs (format, CRS, bands, co-registration).
+2. Works out what kind of task the question is.
+3. Picks the specialist models and tools that fit.
+4. Runs them in a structured plan.
+5. Combines the results into an answer with visual evidence (boxes, masks,
+   change maps).
+6. Shows the full execution trace.
+
+## Running it (development)
+
+One-time tools: `uv` (Python manager, installed in `~/.local/bin`), Node 24,
+Ollama (`/Applications/Ollama.app`).
+
+Backend (terminal 1):
+
+```bash
+cd backend && uv sync && uv run uvicorn satquery.main:app --reload --port 8000
+```
+
+Frontend (terminal 2), then open http://localhost:5173:
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Tests and checks:
+
+```bash
+cd backend && uv run pytest && uv run ruff check .
+```
+
+```bash
+cd frontend && npm run build && npm run lint
+```
+
+Model server: start the Ollama app (menu-bar icon). Check it with:
+
+```bash
+curl http://127.0.0.1:11434/api/version
+```
+
+## Documentation map
+
+| File | What it covers |
+|---|---|
+| [docs/00_compliance_checklist.md](docs/00_compliance_checklist.md) | Every mandatory requirement, mapped to the component and evidence that satisfies it |
+| [docs/01_architecture.md](docs/01_architecture.md) | System architecture and module boundaries |
+| [docs/02_models_and_licenses.md](docs/02_models_and_licenses.md) | Candidate models and datasets, licenses, hardware fit, alternatives |
+| [docs/03_input_pipeline.md](docs/03_input_pipeline.md) | Input validation and geospatial preprocessing |
+| [docs/04_orchestration_and_registry.md](docs/04_orchestration_and_registry.md) | Model registry, adapter interface, planner, executor, trace |
+| [docs/05_evaluation_plan.md](docs/05_evaluation_plan.md) | VRSBench, RSVQA, CDVQA, BigEarthNet, orchestrator evaluation |
+| [docs/06_frontend_ux.md](docs/06_frontend_ux.md) | User experience and screen design |
+| [docs/07_milestones.md](docs/07_milestones.md) | Milestone plan with exit criteria |
+| [docs/08_risks_and_dependencies.md](docs/08_risks_and_dependencies.md) | Dependencies, risks, fallbacks |
+| [docs/09_cloud_gpu_plan.md](docs/09_cloud_gpu_plan.md) | What runs locally vs. on a cloud GPU |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture decision log |
+| [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) | Things that need an answer before or during build |
+
+## Honesty rules (project-wide)
+
+- A model is called "fine-tuned" only if we trained it and can point to the
+  training config, run log and checkpoint.
+- Every reported score links to the run that produced it (config, commit,
+  data split, sample count).
+- Mocks exist only for UI development. They are flagged `is_mock=True`, shown
+  with a visible "MOCK" badge, and the evaluation runner refuses to use them.

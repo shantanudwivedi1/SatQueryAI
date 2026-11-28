@@ -1,0 +1,29 @@
+# Dependencies, Risks and Fallbacks (revision 2 — MVP)
+
+## 1. Dependencies (all free)
+
+Backend: Python **3.12** via `uv` (the installed 3.13 has weaker wheel support
+for rasterio/PyTorch), FastAPI, Pydantic v2, uvicorn, rasterio, numpy,
+opencv-python-headless, scikit-image (Otsu, morphology), httpx (Ollama calls),
+pytest, ruff. M8: PyTorch + torchvision (MPS), `datasets` (HF streaming).
+M6: pycocoevalcap (METEOR needs Java; skipped if Java is absent).
+Model runtime: **Ollama** (free, MIT), model tag `qwen3-vl:2b`.
+Frontend: Node 24, React, TypeScript, Vite, Tailwind, shadcn/ui.
+Not needed in the MVP: GDAL CLI, MMSegmentation, MapLibre, any cloud account.
+
+## 2. Risks
+
+| # | Risk | Likelihood | Impact | Mitigation / fallback |
+|---|---|---|---|---|
+| 1 | Qwen3-VL-2B is too slow or too memory-hungry on the 8 GB M1 | **Measured in M0:** runs on GPU at ~40 tok/s, ~2.6 GB; ~15 s for a new image + caption; the Mac swaps | Medium | Compare the Instruct variant (no hidden thinking); close other apps in demos; college GPU as speed-up. Downscaling does not help (fixed token budget) |
+| 1b | Thinking variant ignores `think: false` | Confirmed in M0; variant kept (ADR-013) | Medium | Adapter separates the answer from the reasoning and logs thinking length; switch to `qwen3-vl:2b-instruct` if M6 shows latency or accuracy problems |
+| 2 | 2B model gives weak answers (counting, fine detail) | High | Medium | Numeric answers come from tools where possible (change %, areas); M6 measures it; the UI shows "zero-shot general model" |
+| 3 | Ollama multi-image input does not work for this model | **Resolved in M0: works** | — | Tile before/after crops into one image; describe each date separately and compare in the integrator |
+| 4 | Classical change detection flags lighting/seasonal differences | High | Medium | Histogram matching first; minimum region size; shown as a known limitation with an example |
+| 5 | GFM-Bench BigEarthNet unusable (license, size, missing S1) | Medium | High for M8 | Check in a spike before M7. Fallbacks: a few BigEarthNet v2 tiles; GEO-Bench m-bigearthnet (S2 only; the fusion study would then use separately paired S1) |
+| 6 | Dataset licenses unclear (RSVQA, CDVQA, BigEarthNet) | Medium | Medium | Read each before download; research/eval use only; no redistribution of data in the repo |
+| 7 | Official PS text differs from the brief | Medium | High | Get it (Q1) and re-check the checklist |
+| 8 | College GPU never appears | Medium | Low | Nothing in the MVP depends on it |
+| 9 | 256 GB SSD fills up | Low | Medium | < 20 GB budget; subsets only; `data/` cleanup script |
+| 10 | Scope creep | High | High | Deferred list in 07_milestones.md; nothing gets added before M8 is done |
+| 11 | Python 3.12 vs 3.13 confusion | Low | Low | `uv` pins 3.12 per project; documented in README |
