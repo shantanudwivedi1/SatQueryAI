@@ -78,6 +78,7 @@ not confident), `planner` (templates per task type, filled from registry),
    caveat); a required step fails (stop with a clear error).
 3. A `curl` call to `/api/analyze` with a real image returns an answer and a
    complete trace JSON (validation → interpret → plan → steps → answer).
+**Implemented, not yet committed; see [M3 report](milestones/M3_report.md).** Routing accuracy 81.7 % initial (untuned), 86.7 % after review fix (tuned).
 
 ### M4 — Web UI v1
 Build: upload panel with validation badges, image viewer (zoom/pan, canvas),

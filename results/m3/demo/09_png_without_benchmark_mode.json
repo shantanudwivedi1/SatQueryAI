@@ -1,0 +1,158 @@
+{
+  "request_id": "653d857c20ba4ce2ad3d1e3a83cfa536",
+  "status": "invalid_input",
+  "task_type": "vqa_single",
+  "answer": null,
+  "message": "The image did not pass validation: PNG/JPEG is only accepted in benchmark mode. Please upload a GeoTIFF.",
+  "model": null,
+  "caveats": [],
+  "validation": {
+    "mode": "single",
+    "valid": false,
+    "images": [
+      {
+        "info": {
+          "filename": "hyderabad_city_lake.png",
+          "driver": "PNG",
+          "width": 1024,
+          "height": 1024,
+          "band_count": 3,
+          "dtype": "uint8",
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ],
+          "crs": null,
+          "pixel_size": null,
+          "bounds_wgs84": null,
+          "nodata": null,
+          "nodata_fraction": 0.0,
+          "value_min": 1.0,
+          "value_max": 255.0,
+          "acquired": null,
+          "acquired_source": null,
+          "modality": "optical_rgb",
+          "modality_reason": "3 bands, treated as red/green/blue",
+          "modality_overridden": false
+        },
+        "checks": [
+          {
+            "name": "format",
+            "level": "error",
+            "message": "PNG/JPEG is only accepted in benchmark mode. Please upload a GeoTIFF."
+          },
+          {
+            "name": "dimensions",
+            "level": "ok",
+            "message": "1024×1024 px."
+          },
+          {
+            "name": "bands",
+            "level": "ok",
+            "message": "3 band(s) of uint8."
+          },
+          {
+            "name": "nodata",
+            "level": "ok",
+            "message": "0.0% nodata."
+          },
+          {
+            "name": "modality",
+            "level": "ok",
+            "message": "Detected optical_rgb: 3 bands, treated as red/green/blue."
+          },
+          {
+            "name": "value_scale",
+            "level": "ok",
+            "message": "8-bit values (0–255), display-ready."
+          }
+        ],
+        "preview_png_base64": null
+      }
+    ],
+    "pair": null
+  },
+  "preview_png_base64": null,
+  "trace": {
+    "request_id": "653d857c20ba4ce2ad3d1e3a83cfa536",
+    "started_at": "2026-11-28T07:59:26.010831+00:00",
+    "total_ms": 30.0,
+    "query": "Is there water?",
+    "requested_task": "auto",
+    "file_count": 1,
+    "interpretation": {
+      "outcome": "task",
+      "task_type": "vqa_single",
+      "unsupported_reason": null,
+      "source": "rules",
+      "rule": "question_mark",
+      "matched": "?",
+      "message": null
+    },
+    "validation": {
+      "valid": false,
+      "modality": "optical_rgb",
+      "errors": [
+        "PNG/JPEG is only accepted in benchmark mode. Please upload a GeoTIFF."
+      ],
+      "warnings": []
+    },
+    "routing": null,
+    "inference": null,
+    "steps": [
+      {
+        "name": "interpret",
+        "required": true,
+        "status": "ok",
+        "ms": 0.0,
+        "summary": {
+          "task_type": "vqa_single",
+          "rule": "question_mark",
+          "source": "rules"
+        },
+        "error": null
+      },
+      {
+        "name": "validate",
+        "required": true,
+        "status": "failed",
+        "ms": 29.9,
+        "summary": {},
+        "error": "The image did not pass validation: PNG/JPEG is only accepted in benchmark mode. Please upload a GeoTIFF."
+      },
+      {
+        "name": "route",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "prepare",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "infer",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "integrate",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      }
+    ]
+  }
+}

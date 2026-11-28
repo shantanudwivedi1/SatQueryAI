@@ -1,0 +1,127 @@
+{
+  "tag": "tuned",
+  "dataset": "backend/tests/data/m3_routing_queries.jsonl",
+  "n": 60,
+  "accuracy_strict": 0.8667,
+  "accuracy_label_only": 0.8667,
+  "unsupported_reason_accuracy": 1.0,
+  "per_label": {
+    "vqa_single": {
+      "n": 18,
+      "correct": 17
+    },
+    "caption": {
+      "n": 14,
+      "correct": 9
+    },
+    "unsupported": {
+      "n": 21,
+      "correct": 20
+    },
+    "needs_clarification": {
+      "n": 7,
+      "correct": 6
+    }
+  },
+  "confusion": {
+    "vqa_single": {
+      "vqa_single": 17,
+      "needs_clarification": 1
+    },
+    "caption": {
+      "caption": 9,
+      "needs_clarification": 4,
+      "vqa_single": 1
+    },
+    "unsupported": {
+      "unsupported": 20,
+      "needs_clarification": 1
+    },
+    "needs_clarification": {
+      "needs_clarification": 6,
+      "vqa_single": 1
+    }
+  },
+  "mistakes": [
+    {
+      "id": "q14",
+      "query": "Tell me about this image",
+      "expected": "caption",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "no_match",
+      "matched": null
+    },
+    {
+      "id": "q18",
+      "query": "What's going on in this picture?",
+      "expected": "caption",
+      "expected_reason": null,
+      "got": "vqa_single",
+      "got_reason": null,
+      "rule": "question_mark",
+      "matched": "?"
+    },
+    {
+      "id": "q22",
+      "query": "Explain what is visible in the image",
+      "expected": "caption",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "no_match",
+      "matched": null
+    },
+    {
+      "id": "q24",
+      "query": "Count the ships in the harbour",
+      "expected": "vqa_single",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "no_match",
+      "matched": null
+    },
+    {
+      "id": "q38",
+      "query": "Show me where the farms are",
+      "expected": "unsupported",
+      "expected_reason": "grounding",
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "no_match",
+      "matched": null
+    },
+    {
+      "id": "q51",
+      "query": "Do something useful with this",
+      "expected": "needs_clarification",
+      "expected_reason": null,
+      "got": "vqa_single",
+      "got_reason": null,
+      "rule": "question_word",
+      "matched": "do"
+    },
+    {
+      "id": "q58",
+      "query": "इस चित्र का वर्णन करें",
+      "expected": "caption",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "no_match",
+      "matched": null
+    },
+    {
+      "id": "q60",
+      "query": "Identify the land use types present",
+      "expected": "caption",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "no_match",
+      "matched": null
+    }
+  ]
+}

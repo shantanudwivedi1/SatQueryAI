@@ -4,7 +4,7 @@ Run locally (from the backend/ folder):
     uv run uvicorn satquery.main:app --reload --port 8000
 
 Routes: GET /api/health (here), POST /api/validate (api/validate.py),
-GET /api/models (api/models.py).
+GET /api/models (api/models.py), POST /api/analyze (api/analyze.py).
 """
 
 from datetime import UTC, datetime
@@ -13,12 +13,14 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from satquery import __version__
+from satquery.api.analyze import router as analyze_router
 from satquery.api.models import router as models_router
 from satquery.api.validate import router as validate_router
 
 app = FastAPI(title="SatQuery AI", version=__version__)
 app.include_router(validate_router)
 app.include_router(models_router)
+app.include_router(analyze_router)
 
 
 class HealthResponse(BaseModel):

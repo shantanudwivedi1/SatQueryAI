@@ -1,0 +1,188 @@
+{
+  "request_id": "3c56dcc1aa484c5db32348d05779bfa6",
+  "status": "unsupported_task",
+  "task_type": "vqa_single",
+  "answer": null,
+  "message": "No available model can do vqa_single on sar images yet. Radar (SAR) tools are planned for M7.",
+  "model": null,
+  "caveats": [],
+  "validation": {
+    "mode": "single",
+    "valid": true,
+    "images": [
+      {
+        "info": {
+          "filename": "s1_hyd_lake_2026-01-11.tif",
+          "driver": "GTiff",
+          "width": 506,
+          "height": 505,
+          "band_count": 2,
+          "dtype": "float32",
+          "band_descriptions": [
+            "VV",
+            "VH"
+          ],
+          "crs": "EPSG:32644",
+          "pixel_size": [
+            10.0,
+            10.0
+          ],
+          "bounds_wgs84": [
+            78.44984770456645,
+            17.400461201930508,
+            78.49807408533111,
+            17.446668011010885
+          ],
+          "nodata": -32768.0,
+          "nodata_fraction": 0.0,
+          "value_min": 0.0008362549124285579,
+          "value_max": 345.08648681640625,
+          "acquired": "2026-01-11",
+          "acquired_source": "tag",
+          "modality": "sar",
+          "modality_reason": "band names include radar polarisations (VH, VV)",
+          "modality_overridden": false
+        },
+        "checks": [
+          {
+            "name": "format",
+            "level": "ok",
+            "message": "GeoTIFF/TIFF file."
+          },
+          {
+            "name": "dimensions",
+            "level": "ok",
+            "message": "506×505 px."
+          },
+          {
+            "name": "bands",
+            "level": "ok",
+            "message": "2 band(s) of float32."
+          },
+          {
+            "name": "georeference",
+            "level": "ok",
+            "message": "Map coordinates present (EPSG:32644, pixel size 10×10 m)."
+          },
+          {
+            "name": "nodata",
+            "level": "ok",
+            "message": "0.0% nodata."
+          },
+          {
+            "name": "modality",
+            "level": "ok",
+            "message": "Detected sar: band names include radar polarisations (VH, VV)."
+          },
+          {
+            "name": "date",
+            "level": "ok",
+            "message": "Acquired 2026-01-11 (from the file's tag)."
+          }
+        ],
+        "preview_png_base64": null
+      }
+    ],
+    "pair": null
+  },
+  "preview_png_base64": null,
+  "trace": {
+    "request_id": "3c56dcc1aa484c5db32348d05779bfa6",
+    "started_at": "2026-11-28T07:59:25.856402+00:00",
+    "total_ms": 60.6,
+    "query": "Is there water?",
+    "requested_task": "auto",
+    "file_count": 1,
+    "interpretation": {
+      "outcome": "task",
+      "task_type": "vqa_single",
+      "unsupported_reason": null,
+      "source": "rules",
+      "rule": "question_mark",
+      "matched": "?",
+      "message": null
+    },
+    "validation": {
+      "valid": true,
+      "modality": "sar",
+      "errors": [],
+      "warnings": []
+    },
+    "routing": {
+      "capability": "vqa_single",
+      "modality": "sar",
+      "selected": null,
+      "candidates": [
+        {
+          "id": "qwen3-vl-2b-ollama",
+          "accepted": false,
+          "reason": "does not support sar images"
+        },
+        {
+          "id": "mock-vlm",
+          "accepted": false,
+          "reason": "does not support sar images"
+        }
+      ]
+    },
+    "inference": null,
+    "steps": [
+      {
+        "name": "interpret",
+        "required": true,
+        "status": "ok",
+        "ms": 0.0,
+        "summary": {
+          "task_type": "vqa_single",
+          "rule": "question_mark",
+          "source": "rules"
+        },
+        "error": null
+      },
+      {
+        "name": "validate",
+        "required": true,
+        "status": "ok",
+        "ms": 60.4,
+        "summary": {
+          "valid": true,
+          "modality": "sar",
+          "warnings": 0
+        },
+        "error": null
+      },
+      {
+        "name": "route",
+        "required": true,
+        "status": "failed",
+        "ms": 0.0,
+        "summary": {},
+        "error": "No available model can do vqa_single on sar images yet. Radar (SAR) tools are planned for M7."
+      },
+      {
+        "name": "prepare",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "infer",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "integrate",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      }
+    ]
+  }
+}

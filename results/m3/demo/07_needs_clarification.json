@@ -1,0 +1,81 @@
+{
+  "request_id": "bbb174c74af7417990fb7df1fd4c4ccc",
+  "status": "needs_clarification",
+  "task_type": null,
+  "answer": null,
+  "message": "I could not tell what you want. Ask a question about the image (e.g. 'Is there a river?') or ask for a description (e.g. 'Describe this image').",
+  "model": null,
+  "caveats": [],
+  "validation": null,
+  "preview_png_base64": null,
+  "trace": {
+    "request_id": "bbb174c74af7417990fb7df1fd4c4ccc",
+    "started_at": "2026-11-28T07:59:25.960008+00:00",
+    "total_ms": 0.1,
+    "query": "roads",
+    "requested_task": "auto",
+    "file_count": 1,
+    "interpretation": {
+      "outcome": "clarify",
+      "task_type": null,
+      "unsupported_reason": null,
+      "source": "rules",
+      "rule": "no_match",
+      "matched": null,
+      "message": "I could not tell what you want. Ask a question about the image (e.g. 'Is there a river?') or ask for a description (e.g. 'Describe this image')."
+    },
+    "validation": null,
+    "routing": null,
+    "inference": null,
+    "steps": [
+      {
+        "name": "interpret",
+        "required": true,
+        "status": "failed",
+        "ms": 0.0,
+        "summary": {},
+        "error": "I could not tell what you want. Ask a question about the image (e.g. 'Is there a river?') or ask for a description (e.g. 'Describe this image')."
+      },
+      {
+        "name": "validate",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "route",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "prepare",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "infer",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "integrate",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      }
+    ]
+  }
+}

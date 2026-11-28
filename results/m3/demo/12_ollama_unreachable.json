@@ -1,0 +1,195 @@
+{
+  "request_id": "d15c4de7efa34382a326ea13c86b6d16",
+  "status": "model_unavailable",
+  "task_type": "vqa_single",
+  "answer": null,
+  "message": "Ollama is not reachable at http://127.0.0.1:9. Start the Ollama app and try again.",
+  "model": null,
+  "caveats": [],
+  "validation": {
+    "mode": "single",
+    "valid": true,
+    "images": [
+      {
+        "info": {
+          "filename": "s2_hyd_lake_2025-12-13.tif",
+          "driver": "GTiff",
+          "width": 509,
+          "height": 508,
+          "band_count": 4,
+          "dtype": "uint16",
+          "band_descriptions": [
+            "B02",
+            "B03",
+            "B04",
+            "B08"
+          ],
+          "crs": "EPSG:32643",
+          "pixel_size": [
+            10.0,
+            10.0
+          ],
+          "bounds_wgs84": [
+            78.44960120190508,
+            17.40017011017846,
+            78.4983084095294,
+            17.446839040556746
+          ],
+          "nodata": 0.0,
+          "nodata_fraction": 0.0,
+          "value_min": 120.0,
+          "value_max": 17000.0,
+          "acquired": "2025-12-13",
+          "acquired_source": "tag",
+          "modality": "multispectral",
+          "modality_reason": "4 bands of uint16",
+          "modality_overridden": false
+        },
+        "checks": [
+          {
+            "name": "format",
+            "level": "ok",
+            "message": "GeoTIFF/TIFF file."
+          },
+          {
+            "name": "dimensions",
+            "level": "ok",
+            "message": "509×508 px."
+          },
+          {
+            "name": "bands",
+            "level": "ok",
+            "message": "4 band(s) of uint16."
+          },
+          {
+            "name": "georeference",
+            "level": "ok",
+            "message": "Map coordinates present (EPSG:32643, pixel size 10×10 m)."
+          },
+          {
+            "name": "nodata",
+            "level": "ok",
+            "message": "0.0% nodata."
+          },
+          {
+            "name": "modality",
+            "level": "ok",
+            "message": "Detected multispectral: 4 bands of uint16."
+          },
+          {
+            "name": "value_scale",
+            "level": "ok",
+            "message": "Values up to 17000: looks like reflectance stored ×10000 (typical of Sentinel-2)."
+          },
+          {
+            "name": "date",
+            "level": "ok",
+            "message": "Acquired 2025-12-13 (from the file's tag)."
+          }
+        ],
+        "preview_png_base64": null
+      }
+    ],
+    "pair": null
+  },
+  "preview_png_base64": null,
+  "trace": {
+    "request_id": "d15c4de7efa34382a326ea13c86b6d16",
+    "started_at": "2026-11-28T07:59:51.998705+00:00",
+    "total_ms": 301.1,
+    "query": "Is there water?",
+    "requested_task": "auto",
+    "file_count": 1,
+    "interpretation": {
+      "outcome": "task",
+      "task_type": "vqa_single",
+      "unsupported_reason": null,
+      "source": "rules",
+      "rule": "question_mark",
+      "matched": "?",
+      "message": null
+    },
+    "validation": {
+      "valid": true,
+      "modality": "multispectral",
+      "errors": [],
+      "warnings": []
+    },
+    "routing": {
+      "capability": "vqa_single",
+      "modality": "multispectral",
+      "selected": "qwen3-vl-2b-ollama",
+      "candidates": [
+        {
+          "id": "qwen3-vl-2b-ollama",
+          "accepted": true,
+          "reason": "supports vqa_single on multispectral"
+        }
+      ]
+    },
+    "inference": null,
+    "steps": [
+      {
+        "name": "interpret",
+        "required": true,
+        "status": "ok",
+        "ms": 3.7,
+        "summary": {
+          "task_type": "vqa_single",
+          "rule": "question_mark",
+          "source": "rules"
+        },
+        "error": null
+      },
+      {
+        "name": "validate",
+        "required": true,
+        "status": "ok",
+        "ms": 197.1,
+        "summary": {
+          "valid": true,
+          "modality": "multispectral",
+          "warnings": 0
+        },
+        "error": null
+      },
+      {
+        "name": "route",
+        "required": true,
+        "status": "ok",
+        "ms": 0.0,
+        "summary": {
+          "selected": "qwen3-vl-2b-ollama"
+        },
+        "error": null
+      },
+      {
+        "name": "prepare",
+        "required": true,
+        "status": "ok",
+        "ms": 71.8,
+        "summary": {
+          "image": "rendered to 8-bit true colour, longest side <= 1024 px",
+          "bytes": 637392
+        },
+        "error": null
+      },
+      {
+        "name": "infer",
+        "required": true,
+        "status": "failed",
+        "ms": 21.3,
+        "summary": {},
+        "error": "Ollama is not reachable at http://127.0.0.1:9. Start the Ollama app and try again."
+      },
+      {
+        "name": "integrate",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      }
+    ]
+  }
+}

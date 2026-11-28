@@ -1,0 +1,81 @@
+{
+  "request_id": "db30831515c24ed484608a40f9f0925f",
+  "status": "unsupported_task",
+  "task_type": null,
+  "answer": null,
+  "message": "Analysis of two images (change over time, or optical + radar) is not available yet (planned for M5 and M7). Upload one image.",
+  "model": null,
+  "caveats": [],
+  "validation": null,
+  "preview_png_base64": null,
+  "trace": {
+    "request_id": "db30831515c24ed484608a40f9f0925f",
+    "started_at": "2026-11-28T07:59:25.983801+00:00",
+    "total_ms": 3.6,
+    "query": "What is different between these images?",
+    "requested_task": "auto",
+    "file_count": 2,
+    "interpretation": {
+      "outcome": "unsupported",
+      "task_type": null,
+      "unsupported_reason": "two_images",
+      "source": "rules",
+      "rule": "file_count",
+      "matched": "2 files",
+      "message": "Analysis of two images (change over time, or optical + radar) is not available yet (planned for M5 and M7). Upload one image."
+    },
+    "validation": null,
+    "routing": null,
+    "inference": null,
+    "steps": [
+      {
+        "name": "interpret",
+        "required": true,
+        "status": "failed",
+        "ms": 0.0,
+        "summary": {},
+        "error": "Analysis of two images (change over time, or optical + radar) is not available yet (planned for M5 and M7). Upload one image."
+      },
+      {
+        "name": "validate",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "route",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "prepare",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "infer",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      },
+      {
+        "name": "integrate",
+        "required": true,
+        "status": "skipped",
+        "ms": null,
+        "summary": {},
+        "error": null
+      }
+    ]
+  }
+}

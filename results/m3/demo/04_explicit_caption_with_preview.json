@@ -1,0 +1,222 @@
+{
+  "request_id": "0ea64ccad06145539ebe7803b88c002d",
+  "status": "ok",
+  "task_type": "caption",
+  "answer": "This satellite image predominantly features agricultural fields with varied tones of brown and green, interspersed with meandering rivers and lakes. Visible structures include clusters of buildings and roads, particularly concentrated in a central region, indicating urban and industrial development. The agricultural fields are arranged in fragmented, irregular blocks, while the water bodies flow through these areas, and the built-up zones are defined by linear road networks.",
+  "message": null,
+  "model": {
+    "id": "qwen3-vl-2b-ollama",
+    "version": "0635d9d857d4",
+    "adapted": false,
+    "is_mock": false,
+    "description": "Qwen3-VL-2B (Thinking variant, Q4_K_M), a general vision-language model used zero-shot. Not adapted to remote sensing."
+  },
+  "caveats": [
+    "Answer from a general vision-language model used zero-shot (not trained on remote sensing). Verify important details.",
+    "PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km²."
+  ],
+  "validation": {
+    "mode": "single",
+    "valid": true,
+    "images": [
+      {
+        "info": {
+          "filename": "hyderabad_periurban.png",
+          "driver": "PNG",
+          "width": 1024,
+          "height": 1024,
+          "band_count": 3,
+          "dtype": "uint8",
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ],
+          "crs": null,
+          "pixel_size": null,
+          "bounds_wgs84": null,
+          "nodata": null,
+          "nodata_fraction": 0.0,
+          "value_min": 2.0,
+          "value_max": 255.0,
+          "acquired": null,
+          "acquired_source": null,
+          "modality": "optical_rgb",
+          "modality_reason": "3 bands, treated as red/green/blue",
+          "modality_overridden": false
+        },
+        "checks": [
+          {
+            "name": "format",
+            "level": "warning",
+            "message": "PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km²."
+          },
+          {
+            "name": "dimensions",
+            "level": "ok",
+            "message": "1024×1024 px."
+          },
+          {
+            "name": "bands",
+            "level": "ok",
+            "message": "3 band(s) of uint8."
+          },
+          {
+            "name": "nodata",
+            "level": "ok",
+            "message": "0.0% nodata."
+          },
+          {
+            "name": "modality",
+            "level": "ok",
+            "message": "Detected optical_rgb: 3 bands, treated as red/green/blue."
+          },
+          {
+            "name": "value_scale",
+            "level": "ok",
+            "message": "8-bit values (0–255), display-ready."
+          }
+        ],
+        "preview_png_base64": null
+      }
+    ],
+    "pair": null
+  },
+  "preview_png_base64": "<1869560 base64 chars omitted>",
+  "trace": {
+    "request_id": "0ea64ccad06145539ebe7803b88c002d",
+    "started_at": "2026-11-28T07:59:04.752504+00:00",
+    "total_ms": 21049.9,
+    "query": "",
+    "requested_task": "caption",
+    "file_count": 1,
+    "interpretation": {
+      "outcome": "task",
+      "task_type": "caption",
+      "unsupported_reason": null,
+      "source": "user",
+      "rule": "user_task",
+      "matched": null,
+      "message": null
+    },
+    "validation": {
+      "valid": true,
+      "modality": "optical_rgb",
+      "errors": [],
+      "warnings": [
+        "PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km²."
+      ]
+    },
+    "routing": {
+      "capability": "caption",
+      "modality": "optical_rgb",
+      "selected": "qwen3-vl-2b-ollama",
+      "candidates": [
+        {
+          "id": "qwen3-vl-2b-ollama",
+          "accepted": true,
+          "reason": "supports caption on optical_rgb"
+        },
+        {
+          "id": "mock-vlm",
+          "accepted": false,
+          "reason": "mock model; mocks are disabled"
+        }
+      ]
+    },
+    "inference": {
+      "model_id": "qwen3-vl-2b-ollama",
+      "model_version": "0635d9d857d4",
+      "prompt": "Describe this satellite image in 3-4 sentences: the main land-cover types, visible structures, and how they are laid out. Describe only what is visible; do not guess place names.",
+      "finish_reason": "stop",
+      "reasoning_chars": 2508,
+      "waited_for_model_s": 0.0,
+      "timings": {
+        "wall_s": 20.834,
+        "load_s": 0.051,
+        "prompt_eval_s": 5.979,
+        "generation_s": 14.657,
+        "prompt_tokens": 1075,
+        "output_tokens": 551
+      }
+    },
+    "steps": [
+      {
+        "name": "interpret",
+        "required": true,
+        "status": "ok",
+        "ms": 0.0,
+        "summary": {
+          "task_type": "caption",
+          "rule": "user_task",
+          "source": "user"
+        },
+        "error": null
+      },
+      {
+        "name": "validate",
+        "required": true,
+        "status": "ok",
+        "ms": 27.2,
+        "summary": {
+          "valid": true,
+          "modality": "optical_rgb",
+          "warnings": 1
+        },
+        "error": null
+      },
+      {
+        "name": "route",
+        "required": true,
+        "status": "ok",
+        "ms": 0.0,
+        "summary": {
+          "selected": "qwen3-vl-2b-ollama"
+        },
+        "error": null
+      },
+      {
+        "name": "prepare",
+        "required": true,
+        "status": "ok",
+        "ms": 0.3,
+        "summary": {
+          "image": "original file (8-bit RGB)",
+          "bytes": 2120539
+        },
+        "error": null
+      },
+      {
+        "name": "infer",
+        "required": true,
+        "status": "ok",
+        "ms": 20842.9,
+        "summary": {
+          "wall_s": 20.834,
+          "waited_s": 0.0
+        },
+        "error": null
+      },
+      {
+        "name": "integrate",
+        "required": true,
+        "status": "ok",
+        "ms": 0.1,
+        "summary": {
+          "caveats": 2
+        },
+        "error": null
+      },
+      {
+        "name": "preview",
+        "required": false,
+        "status": "ok",
+        "ms": 177.9,
+        "summary": {
+          "bytes": 1402170
+        },
+        "error": null
+      }
+    ]
+  }
+}

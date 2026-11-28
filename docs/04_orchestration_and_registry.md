@@ -87,6 +87,13 @@ query + inputs
 [5] Integrate ─────────► Answer {text, evidence[], caveats[]}
 ```
 
+> **As built in M3 (see [M3 report](milestones/M3_report.md)):** the interpreter is
+> rule-based only (ADR-016); unclear requests return `needs_clarification`.
+> Interpretation runs *before* validation (it needs only text + file count).
+> Statuses: ok, invalid_input, unsupported_task, needs_clarification,
+> model_unavailable, model_busy, inference_failed, internal_error (ADR-017, ADR-019, ADR-020).
+> The text below is the original design; the LLM fallback and `TaskSpec` sub-tasks are deferred.
+
 ### [2] Interpreter
 - Input: query text + `ValidationReport` (what was uploaded matters: two dated
   images make "what changed" far more likely).

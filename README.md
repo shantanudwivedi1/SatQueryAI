@@ -64,6 +64,26 @@ Model server: start the Ollama app (menu-bar icon). Check it with:
 curl http://127.0.0.1:11434/api/version
 ```
 
+## API (backend, port 8000)
+
+| Route | What it does |
+|---|---|
+| `GET /api/health` | Backend is up |
+| `POST /api/validate` | Check 1–2 images (form: `files`, `mode`, `benchmark_mode`, `modality_1/2`) |
+| `GET /api/models` | Model registry (`?check=true` pings the real models) |
+| `POST /api/analyze` | Ask a question or request a description of one image (form: `files`, `query`, `task` = auto/vqa/caption, `benchmark_mode`, `modality_1`, `include_preview`). Returns status, answer, model, caveats and a trace |
+
+Example:
+
+```bash
+curl -F files=@data/samples/m1/s2_hyd_lake_2025-12-13.tif -F "query=Is there a large water body?" http://127.0.0.1:8000/api/analyze
+```
+
+Optional settings (environment variables): `SATQUERY_SAVE_TRACES=1` saves
+traces to `data/traces/` (off by default); `SATQUERY_MAX_WAITING`,
+`SATQUERY_MODEL_WAIT_S` control the model queue; `SATQUERY_ALLOW_MOCKS=1`
+enables the mock model (UI development only).
+
 ## Documentation map
 
 | File | What it covers |

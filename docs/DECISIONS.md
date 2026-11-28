@@ -36,3 +36,16 @@ Format: ID · date · decision · why · status.
   Consequence: each call is repeatable for a given seed, but different seeds can give different answers on uncertain questions. M6 will measure how often; majority voting is the fallback option. Supersedes the "temperature 0" choice from the M0 test script. Status: accepted (made during M2; open to review).
 - **ADR-015 · 2026-11-28 · Registry file is TOML (`configs/registry.toml`), not YAML.**
   Why: Python's built-in `tomllib` reads it, so no extra dependency; equally readable. Status: accepted.
+
+## M3
+
+- **ADR-016 · 2026-11-28 · Rule-based interpreter only; no LLM fallback in M3.**
+  Why: an LLM call would add 2–20 s per unclear request on the M1, its answers can depend on the seed, and it could silently guess a task type. Unclear requests return `needs_clarification` with a hint. Consequence: wording the rules do not know is not understood (initial accuracy 81.7 %, see M3 report). An LLM fallback can be added behind the same `Interpretation` shape later. Status: accepted (approved in the M3 plan).
+- **ADR-017 · 2026-11-28 · `/api/analyze` returns HTTP 200 with a `status` field for every understood outcome; 422 only for malformed requests.**
+  Why: consistent with `/api/validate`; the UI can always show the message and the trace. Status: accepted.
+- **ADR-018 · 2026-11-28 · Uploads are not stored; traces are returned in every reply, and saving them to disk is optional and OFF by default (`SATQUERY_SAVE_TRACES=1`).**
+  Traces contain decisions, validation messages, prompt and timings only: no image data, no server paths, no model reasoning text (only its length). Status: accepted (adjusted at plan approval: saving disabled by default).
+- **ADR-019 · 2026-11-28 · Concurrency: async route + worker thread + one-at-a-time inference gate with a bounded queue.**
+  `/api/analyze` is `async` and runs all blocking work through `run_in_threadpool`, so the event loop stays free. Model calls are serialised by a process-wide `threading.Lock` (`agent/gate.py`); at most `SATQUERY_MAX_WAITING` (default 2) requests may wait, each for at most `SATQUERY_MODEL_WAIT_S` (default 300 s); beyond that the reply is `model_busy`. Two statuses were added beyond the plan: `model_busy` (needed for this) and `internal_error` (unexpected exceptions, with details kept in server logs). Status: accepted.
+- **ADR-020 · 2026-11-28 · Interpretation runs before validation.**
+  It needs only the text and file count, so out-of-scope and two-image requests are answered immediately and no pair-validation mode is needed for requests M3 cannot serve. Small change from the plan's step diagram. Status: accepted.

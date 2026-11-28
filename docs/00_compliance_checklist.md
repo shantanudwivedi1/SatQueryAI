@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-11-28 (after M2): input validation is implemented ([M1 report](milestones/M1_report.md)); the VLM answers questions and writes captions through the registry/adapter, tested on real images ([M2 report](milestones/M2_report.md)), but is not yet reachable through an orchestrator or the UI. No change or fusion analysis yet.
+> As of 2026-11-28 (after M3, not yet committed): `POST /api/analyze` interprets a request, validates the image, routes to a compatible model, runs the real VLM and returns an answer with a user-safe trace ([M3 report](milestones/M3_report.md)). No UI yet (M4). No change or fusion analysis yet.
 
 ## R1. Remote-sensing adaptation
 
@@ -28,8 +28,8 @@ the gap is stated honestly.
 
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
-| R2.1 | RS visual question answering | Qwen3-VL-2B (zero-shot) via orchestrator | M2–M4 | 🟡 (adapter works on real images; no orchestrator/UI yet) | ✅ | General VLM, not RS-specialised |
-| R2.2a | Captioning / scene description | Same VLM, caption mode | M2–M4 | 🟡 (adapter works on real images; no orchestrator/UI yet) | ✅ | — |
+| R2.1 | RS visual question answering | Qwen3-VL-2B (zero-shot) via orchestrator | M2–M4 | 🟡 (end to end via `/api/analyze` on real images; no UI (M4); not benchmarked (M6)) | ✅ | General VLM, not RS-specialised |
+| R2.2a | Captioning / scene description | Same VLM, caption mode | M2–M4 | 🟡 (end to end via `/api/analyze` on real images; no UI (M4); not benchmarked (M6)) | ✅ | — |
 | R2.2b | Text-guided region grounding | Qwen3-VL box output | Deferred (cheap add-on after M5) | ❌ | ❌ | Not required, since R2.2 needs only one of 2.2a/2.2b |
 
 ## R3. Bi-temporal analysis
@@ -52,14 +52,14 @@ the gap is stated honestly.
 
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
-| R5.1 | Interpret query | Rules + VLM JSON fallback → TaskSpec | M3 | ❌ | ✅ | — |
-| R5.2 | Classify task | Same; routing accuracy measured | M3 | ❌ | ✅ | Small query set (≈60) |
-| R5.3 | Validate inputs | Validation module + `POST /api/validate` (not yet called by an orchestrator: M3) | M1 | 🟡 | ✅ | — |
-| R5.4 | Select specialist tools | Planner templates + registry lookup, with reasons | M3 | ❌ | ✅ | Few tools to choose between (one per capability) |
-| R5.5 | Structured execution | Executor with step records and failure handling | M3 | ❌ | ✅ | Sequential only |
-| R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | ❌ | ✅ | — |
-| R5.7 | Visual + textual evidence | Overlays + answer text | M4, M5, M7 | ❌ | ✅ | — |
-| R5.8 | Observable execution trace | Trace JSON + UI timeline | M3, M4 | ❌ | ✅ | — |
+| R5.1 | Interpret query | Rule-based interpreter (LLM fallback deferred, ADR-016) | M3 | ✅ (unclear requests get `needs_clarification`, never a guess) | ✅ | — |
+| R5.2 | Classify task | Same; routing accuracy measured | M3 | ✅ (81.7 % initial/untuned; 86.7 % tuned after review fix; 60 author-written frozen examples) | ✅ | Small query set (≈60) |
+| R5.3 | Validate inputs | Validation module, called by the orchestrator's `validate` step | M1, M3 | ✅ | ✅ | — |
+| R5.4 | Select specialist tools | Router: registry lookup by capability + modality, every candidate with a reason | M3 | ✅ (only one real model to choose so far) | ✅ | Few tools to choose between (one per capability) |
+| R5.5 | Structured execution | Executor: ordered steps, required/optional, skipped steps, statuses | M3 | ✅ | ✅ | Sequential only |
+| R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | 🟡 (answer + caveats from one model; multi-tool integration comes with M5/M7) | ✅ | — |
+| R5.7 | Visual + textual evidence | Overlays + answer text | M4, M5, M7 | 🟡 (answer text + optional image preview; overlays later) | ✅ | — |
+| R5.8 | Observable execution trace | Trace JSON + UI timeline | M3, M4 | 🟡 (trace JSON in every reply, optional saving; UI timeline in M4) | ✅ | — |
 
 ## R6. Supported inputs
 
