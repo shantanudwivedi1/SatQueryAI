@@ -5,10 +5,10 @@
 **Purpose:** a single place that knows which models exist, what they can do,
 what inputs they accept and how to run them. The planner asks the registry
 "who can answer a change-VQA question on RGB pairs within 8 GB?". It never
-hard-codes a model name. Swapping models means editing `configs/registry.yaml`
+hard-codes a model name. Swapping models means editing `configs/registry.toml`
 and adding an adapter, not rewriting the agent.
 
-### 1.1 ModelCard (metadata, in `configs/registry.yaml`)
+### 1.1 ModelCard (metadata, in `configs/registry.toml`, ADR-015)
 
 MVP example (revision 2). Tools that are plain algorithms (CVA, NDVI, Lee
 filter) are registered the same way, with `family: algorithm`.
@@ -21,7 +21,7 @@ filter) are registered the same way, with `family: algorithm`.
   max_images: 2                       # to be verified in M5
   input: {max_side_px: 768, channels: rgb, range: uint8}
   backend: {kind: ollama, url: "http://localhost:11434", tag: "qwen3-vl:2b"}  # Thinking variant (ADR-013)
-  produces_thinking: true             # adapter keeps reasoning separate from the answer
+  produces_thinking: true             # adapter discards the reasoning text, keeps only its size
   license: apache-2.0
   license_verified: true              # read in the Ollama model's bundled license (M0)
   adapted: false                      # zero-shot general model

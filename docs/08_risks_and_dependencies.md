@@ -16,7 +16,11 @@ Not needed in the MVP: GDAL CLI, MMSegmentation, MapLibre, any cloud account.
 | # | Risk | Likelihood | Impact | Mitigation / fallback |
 |---|---|---|---|---|
 | 1 | Qwen3-VL-2B is too slow or too memory-hungry on the 8 GB M1 | **Measured in M0:** runs on GPU at ~40 tok/s, ~2.6 GB; ~15 s for a new image + caption; the Mac swaps | Medium | Compare the Instruct variant (no hidden thinking); close other apps in demos; college GPU as speed-up. Downscaling does not help (fixed token budget) |
-| 1b | Thinking variant ignores `think: false` | Confirmed in M0; variant kept (ADR-013) | Medium | Adapter separates the answer from the reasoning and logs thinking length; switch to `qwen3-vl:2b-instruct` if M6 shows latency or accuracy problems |
+| 1c | Swap pressure on 8 GB | **Measured in M2 review:** loading the model (2.6 GB) pushed swap from 6.7 to 9.1 GB once; no leak afterwards (+57 MB over 14 calls) | Medium | Close other apps for demos; unload the model before M8 training; state conditions with every timing |
+| 1b | Thinking variant ignores `think: false` | Confirmed in M0; variant kept (ADR-013) | Medium | Adapter returns only the answer, discards the reasoning text and logs its length; switch to `qwen3-vl:2b-instruct` if M6 shows latency or accuracy problems |
+| 2b | Greedy decoding makes the Thinking model loop (no answer) | **Confirmed in M2, fixed** (ADR-014) | — | Packaged sampling defaults + fixed seed; token cap + explicit error stay as a safety net |
+| 2c | Answers flip between seeds on uncertain questions | Confirmed in M2 (1 of 5 questions) | Medium | M6 measures the flip rate; majority voting as the fallback |
+| 2d | VLM misreads SAR false colour | Confirmed in M2 | Medium | Card excludes `sar`; SAR goes to SAR tools (M7) |
 | 2 | 2B model gives weak answers (counting, fine detail) | High | Medium | Numeric answers come from tools where possible (change %, areas); M6 measures it; the UI shows "zero-shot general model" |
 | 3 | Ollama multi-image input does not work for this model | **Resolved in M0: works** | — | Tile before/after crops into one image; describe each date separately and compare in the integrator |
 | 4 | Classical change detection flags lighting/seasonal differences | High | Medium | Histogram matching first; minimum region size; shown as a known limitation with an example |

@@ -5,6 +5,7 @@ description = "SatQuery AI backend (FastAPI)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.165.0",
+    "httpx>=0.29.0",
     "numpy>=2.5.5",
     "python-multipart>=0.0.34",
     "rasterio>=1.5.2",
@@ -13,7 +14,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
@@ -32,6 +32,10 @@ testpaths = ["tests"]
 pythonpath = ["."]
 # Test fixtures deliberately write PNGs/TIFFs without map coordinates.
 filterwarnings = ["ignore::rasterio.errors.NotGeoreferencedWarning"]
+# Tests marked "vlm" call the real model through Ollama (slow). They are skipped
+# by default; run them with:  uv run pytest -m vlm
+markers = ["vlm: calls the real Qwen3-VL model through Ollama (slow)"]
+addopts = "-m 'not vlm'"
 
 [tool.ruff]
 line-length = 100

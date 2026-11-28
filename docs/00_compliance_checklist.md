@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-11-28 (after M1): input acceptance and validation are implemented and tested ([M1 report](milestones/M1_report.md)). No analysis (VLM, change, fusion) exists yet.
+> As of 2026-11-28 (after M2): input validation is implemented ([M1 report](milestones/M1_report.md)); the VLM answers questions and writes captions through the registry/adapter, tested on real images ([M2 report](milestones/M2_report.md)), but is not yet reachable through an orchestrator or the UI. No change or fusion analysis yet.
 
 ## R1. Remote-sensing adaptation
 
@@ -28,8 +28,8 @@ the gap is stated honestly.
 
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
-| R2.1 | RS visual question answering | Qwen3-VL-2B (zero-shot) via orchestrator | M2–M4 | ❌ | ✅ | General VLM, not RS-specialised |
-| R2.2a | Captioning / scene description | Same VLM, caption mode | M2–M4 | ❌ | ✅ | — |
+| R2.1 | RS visual question answering | Qwen3-VL-2B (zero-shot) via orchestrator | M2–M4 | 🟡 (adapter works on real images; no orchestrator/UI yet) | ✅ | General VLM, not RS-specialised |
+| R2.2a | Captioning / scene description | Same VLM, caption mode | M2–M4 | 🟡 (adapter works on real images; no orchestrator/UI yet) | ✅ | — |
 | R2.2b | Text-guided region grounding | Qwen3-VL box output | Deferred (cheap add-on after M5) | ❌ | ❌ | Not required, since R2.2 needs only one of 2.2a/2.2b |
 
 ## R3. Bi-temporal analysis

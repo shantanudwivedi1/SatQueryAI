@@ -64,6 +64,7 @@ side), `MockVLMAdapter` (flagged, for tests and UI only).
    each. Answers are saved to `results/m2_smoke/` with model name, version tag
    and latency. We read them together and note good and bad answers honestly.
 3. Measured median latency per call on the M1 is recorded (this sets UI expectations).
+**Done; see [M2 report](milestones/M2_report.md).** Sampling changed from temperature 0 to the model defaults (ADR-014).
 
 ### M3 — Orchestrator v1
 Build: `agent/interpreter` (rules first; VLM JSON fallback when the rules are

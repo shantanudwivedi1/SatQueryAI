@@ -62,7 +62,7 @@ backend/satquery/{api,validation,geo,agent,registry,tools,evidence,eval,core}
 backend/tests/{unit,integration}
 frontend/
 training/          # M8 only
-configs/           # registry.yaml, app settings, eval configs
+configs/           # registry.toml, app settings, eval configs
 data/              # gitignored
 results/           # run outputs (small JSON kept, large files ignored)
 docs/

@@ -1,0 +1,54 @@
+# SatQuery AI model registry.
+#
+# Each [[models]] entry is a "model card": what a model can do, what input it
+# accepts, how to reach it, its license, and whether we adapted it.
+# The planner (M3) picks models by capability from this file; it never
+# hard-codes a model name. Fields are checked by satquery/registry/card.py.
+
+[[models]]
+id = "qwen3-vl-2b-ollama"
+family = "vlm"
+description = "Qwen3-VL-2B (Thinking variant, Q4_K_M), a general vision-language model used zero-shot. Not adapted to remote sensing."
+capabilities = ["vqa_single", "caption"]
+modalities = ["optical_rgb", "multispectral"]  # multispectral is shown to it as rendered true colour
+max_images = 2
+input_max_side_px = 1024
+license = "apache-2.0"
+license_verified = true
+license_source = "LICENSE text bundled with the Ollama model (ollama show qwen3-vl:2b), read 2026-11-28"
+adapted = false
+is_mock = false
+produces_thinking = true  # ADR-013: thinking cannot be switched off for this variant
+
+[models.backend]
+kind = "ollama"
+url = "http://127.0.0.1:11434"
+tag = "qwen3-vl:2b"
+timeout_s = 300
+
+[models.backend.options]
+# Sampling = the defaults packaged with this Ollama model (ollama show qwen3-vl:2b).
+# NOT temperature 0: greedy decoding made the Thinking variant loop until it ran
+# out of tokens (M2 report, ADR-014). A fixed seed keeps each call repeatable.
+temperature = 1
+top_p = 0.95
+top_k = 20
+seed = 0
+num_predict = 2048  # safety cap on output tokens (thinking + answer)
+
+# Placeholder for UI development and tests ONLY. Never used unless
+# SATQUERY_ALLOW_MOCKS=1, and every response it gives is flagged is_mock=true.
+[[models]]
+id = "mock-vlm"
+family = "vlm"
+description = "MOCK. Returns fixed placeholder text. Not a model."
+capabilities = ["vqa_single", "caption"]
+modalities = ["optical_rgb", "multispectral"]
+max_images = 2
+license = "n/a"
+license_verified = true
+adapted = false
+is_mock = true
+
+[models.backend]
+kind = "mock"

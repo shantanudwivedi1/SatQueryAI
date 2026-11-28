@@ -1,0 +1,146 @@
+{
+  "summary": {
+    "calls": 15,
+    "python_rss_change_mb": 2.1,
+    "llama_server_rss_change_mb": 1.6,
+    "swap_change_mb": 57.2,
+    "max_ollama_load_s_after_first": 0.085
+  },
+  "samples": [
+    {
+      "call": 1,
+      "answer": "yes",
+      "wall_s": 12.933,
+      "ollama_load_s": 4.614,
+      "python_rss_mb": 14.8,
+      "llama_server_rss_mb": 2617.1,
+      "swap_used_mb": 9101.88
+    },
+    {
+      "call": 2,
+      "answer": "yes",
+      "wall_s": 1.515,
+      "ollama_load_s": 0.085,
+      "python_rss_mb": 14.4,
+      "llama_server_rss_mb": 2623.0,
+      "swap_used_mb": 9142.75
+    },
+    {
+      "call": 3,
+      "answer": "yes",
+      "wall_s": 1.252,
+      "ollama_load_s": 0.068,
+      "python_rss_mb": 15.4,
+      "llama_server_rss_mb": 2621.7,
+      "swap_used_mb": 9155.56
+    },
+    {
+      "call": 4,
+      "answer": "yes",
+      "wall_s": 1.255,
+      "ollama_load_s": 0.051,
+      "python_rss_mb": 14.4,
+      "llama_server_rss_mb": 2618.1,
+      "swap_used_mb": 9119.12
+    },
+    {
+      "call": 5,
+      "answer": "yes",
+      "wall_s": 1.277,
+      "ollama_load_s": 0.062,
+      "python_rss_mb": 17.6,
+      "llama_server_rss_mb": 2617.9,
+      "swap_used_mb": 9098.5
+    },
+    {
+      "call": 6,
+      "answer": "yes",
+      "wall_s": 1.286,
+      "ollama_load_s": 0.059,
+      "python_rss_mb": 17.5,
+      "llama_server_rss_mb": 2649.3,
+      "swap_used_mb": 9151.44
+    },
+    {
+      "call": 7,
+      "answer": "yes",
+      "wall_s": 1.183,
+      "ollama_load_s": 0.055,
+      "python_rss_mb": 14.2,
+      "llama_server_rss_mb": 2646.6,
+      "swap_used_mb": 9110.56
+    },
+    {
+      "call": 8,
+      "answer": "yes",
+      "wall_s": 1.289,
+      "ollama_load_s": 0.065,
+      "python_rss_mb": 15.0,
+      "llama_server_rss_mb": 2617.7,
+      "swap_used_mb": 9173.19
+    },
+    {
+      "call": 9,
+      "answer": "yes",
+      "wall_s": 1.174,
+      "ollama_load_s": 0.056,
+      "python_rss_mb": 21.2,
+      "llama_server_rss_mb": 2685.3,
+      "swap_used_mb": 9141.19
+    },
+    {
+      "call": 10,
+      "answer": "yes",
+      "wall_s": 1.18,
+      "ollama_load_s": 0.06,
+      "python_rss_mb": 28.7,
+      "llama_server_rss_mb": 2685.3,
+      "swap_used_mb": 9131.06
+    },
+    {
+      "call": 11,
+      "answer": "yes",
+      "wall_s": 1.181,
+      "ollama_load_s": 0.051,
+      "python_rss_mb": 28.5,
+      "llama_server_rss_mb": 2640.1,
+      "swap_used_mb": 9153.0
+    },
+    {
+      "call": 12,
+      "answer": "yes",
+      "wall_s": 1.193,
+      "ollama_load_s": 0.057,
+      "python_rss_mb": 14.9,
+      "llama_server_rss_mb": 2685.3,
+      "swap_used_mb": 9144.75
+    },
+    {
+      "call": 13,
+      "answer": "yes",
+      "wall_s": 1.2,
+      "ollama_load_s": 0.056,
+      "python_rss_mb": 15.0,
+      "llama_server_rss_mb": 2685.4,
+      "swap_used_mb": 9127.69
+    },
+    {
+      "call": 14,
+      "answer": "yes",
+      "wall_s": 1.192,
+      "ollama_load_s": 0.065,
+      "python_rss_mb": 23.9,
+      "llama_server_rss_mb": 2647.7,
+      "swap_used_mb": 9107.56
+    },
+    {
+      "call": 15,
+      "answer": "yes",
+      "wall_s": 1.291,
+      "ollama_load_s": 0.055,
+      "python_rss_mb": 16.9,
+      "llama_server_rss_mb": 2618.7,
+      "swap_used_mb": 9159.12
+    }
+  ]
+}

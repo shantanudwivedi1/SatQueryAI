@@ -1,0 +1,171 @@
+{
+  "summary": {
+    "model_id": "qwen3-vl-2b-ollama",
+    "model_tag": "qwen3-vl:2b",
+    "model_version": "0635d9d857d4",
+    "machine": "macOS-26.6.2-arm64-arm-64bit",
+    "calls": 8,
+    "median_wall_s": 15.3,
+    "median_wall_s_caption": 16.97,
+    "median_wall_s_vqa_followup": 2.06,
+    "max_wall_s": 23.866
+  },
+  "runs": [
+    {
+      "image": "m0/hyderabad_city_lake.png",
+      "task": "caption",
+      "question": null,
+      "expected": null,
+      "note": "S2 true colour PNG; large lake in the centre",
+      "answer": "This satellite image shows a large central water body (likely a lake or reservoir) surrounded by dense urban development with numerous buildings and roads. Visible structures include a prominent airport with runways and terminal areas near the top of the image, along with extensive road networks and smaller patches of green space. The urban area exhibits a grid-like pattern with closely packed buildings and road infrastructure, while the water body is encircled by this urban development.",
+      "reasoning_chars": 929,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 18.444,
+        "load_s": 4.569,
+        "prompt_eval_s": 6.223,
+        "generation_s": 7.433,
+        "prompt_tokens": 1075,
+        "output_tokens": 282
+      }
+    },
+    {
+      "image": "m0/hyderabad_city_lake.png",
+      "task": "vqa",
+      "question": "Is there a large water body in this image?",
+      "expected": "yes",
+      "note": "S2 true colour PNG; large lake in the centre",
+      "answer": "Yes",
+      "reasoning_chars": 135,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 1.349,
+        "load_s": 0.093,
+        "prompt_eval_s": 0.155,
+        "generation_s": 0.952,
+        "prompt_tokens": 1071,
+        "output_tokens": 38
+      }
+    },
+    {
+      "image": "m0/hyderabad_periurban.png",
+      "task": "caption",
+      "question": null,
+      "expected": null,
+      "note": "S2 true colour PNG; patchwork of fields, small villages",
+      "answer": "This satellite image predominantly features agricultural fields with varied tones of brown and green, interspersed with meandering rivers and lakes. Visible structures include clusters of buildings and roads, particularly concentrated in a central region, indicating urban and industrial development. The agricultural fields are arranged in fragmented, irregular blocks, while the water bodies flow through these areas, and the built-up zones are defined by linear road networks.",
+      "reasoning_chars": 2508,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 23.866,
+        "load_s": 0.047,
+        "prompt_eval_s": 6.079,
+        "generation_s": 17.511,
+        "prompt_tokens": 1075,
+        "output_tokens": 551
+      }
+    },
+    {
+      "image": "m0/hyderabad_periurban.png",
+      "task": "vqa",
+      "question": "Is this area mainly urban or mainly agricultural?",
+      "expected": "agricultural",
+      "note": "S2 true colour PNG; patchwork of fields, small villages",
+      "answer": "Agricultural",
+      "reasoning_chars": 294,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 2.415,
+        "load_s": 0.089,
+        "prompt_eval_s": 0.188,
+        "generation_s": 1.798,
+        "prompt_tokens": 1070,
+        "output_tokens": 66
+      }
+    },
+    {
+      "image": "m1/s2_hyd_lake_2025-12-13.tif",
+      "task": "caption",
+      "question": null,
+      "expected": null,
+      "note": "Hallucination probe: Begumpet airport lies just north of this 5 km crop",
+      "answer": "This satellite image shows a large central body of greenish water surrounded by dense urban development and scattered green areas. The urban regions are characterized by a grid-like pattern of streets and buildings, with significant concentrations of structures. These urban zones are bordered by patches of green land and interspersed with smaller structures and infrastructure.",
+      "reasoning_chars": 850,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 15.11,
+        "load_s": 0.047,
+        "prompt_eval_s": 7.198,
+        "generation_s": 7.71,
+        "prompt_tokens": 1107,
+        "output_tokens": 250
+      }
+    },
+    {
+      "image": "m1/s2_hyd_lake_2025-12-13.tif",
+      "task": "vqa",
+      "question": "Is there an airport runway visible in this image?",
+      "expected": "no",
+      "note": "Hallucination probe: Begumpet airport lies just north of this 5 km crop",
+      "answer": "No",
+      "reasoning_chars": 2520,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 18.513,
+        "load_s": 0.07,
+        "prompt_eval_s": 0.166,
+        "generation_s": 18.025,
+        "prompt_tokens": 1103,
+        "output_tokens": 606
+      }
+    },
+    {
+      "image": "m1/s2_periurban_2019-03-30.tif",
+      "task": "caption",
+      "question": null,
+      "expected": null,
+      "note": "A narrow winding channel runs north-south through the centre",
+      "answer": "This satellite image predominantly features agricultural fields and arid or dry terrain, with large, irregularly shaped patches of vegetation and soil. Visible structures include scattered buildings, likely residential or industrial, arranged in clusters and along pathways; roads and irrigation canals create distinct linear patterns through the landscape. The agricultural areas appear divided into rectangular plots, while the arid regions exhibit a more uniform, earthy brown coloration.",
+      "reasoning_chars": 883,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 15.491,
+        "load_s": 0.092,
+        "prompt_eval_s": 7.725,
+        "generation_s": 7.323,
+        "prompt_tokens": 1107,
+        "output_tokens": 256
+      }
+    },
+    {
+      "image": "m1/s2_periurban_2019-03-30.tif",
+      "task": "vqa",
+      "question": "Is there a river or stream visible in this image?",
+      "expected": "yes",
+      "note": "A narrow winding channel runs north-south through the centre",
+      "answer": "Yes",
+      "reasoning_chars": 188,
+      "finish_reason": "stop",
+      "timings": {
+        "wall_s": 1.708,
+        "load_s": 0.062,
+        "prompt_eval_s": 0.161,
+        "generation_s": 1.327,
+        "prompt_tokens": 1104,
+        "output_tokens": 50
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "image": "m1/s1_hyd_lake_2026-01-11.tif",
+      "task": "caption",
+      "rejected": "qwen3-vl-2b-ollama does not support sar images (supported: optical_rgb, multispectral)."
+    },
+    {
+      "image": "m1/s1_hyd_lake_2026-01-11.tif",
+      "task": "vqa",
+      "rejected": "qwen3-vl-2b-ollama does not support sar images (supported: optical_rgb, multispectral)."
+    }
+  ]
+}
