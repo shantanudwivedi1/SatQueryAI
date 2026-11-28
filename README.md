@@ -42,7 +42,9 @@ Backend (terminal 1):
 cd backend && uv sync && uv run uvicorn satquery.main:app --reload --port 8000
 ```
 
-Frontend (terminal 2), then open http://localhost:5173:
+Frontend (terminal 2), then open http://localhost:5173 (upload an image, ask a question).
+The frontend calls the backend through the Vite proxy; set `VITE_API_BASE` in
+`frontend/.env.local` only if the backend runs elsewhere (it would then need CORS):
 
 ```bash
 cd frontend && npm install && npm run dev

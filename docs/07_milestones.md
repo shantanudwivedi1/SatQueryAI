@@ -83,6 +83,7 @@ not confident), `planner` (templates per task type, filled from registry),
 ### M4 — Web UI v1
 Build: upload panel with validation badges, image viewer (zoom/pan, canvas),
 chat panel, trace timeline with expandable steps, MOCK badge support.
+**Implemented, not yet committed; see [M4 report](milestones/M4_report.md).**
 **Acceptance test (live demo):** upload a real GeoTIFF → see validation → ask a
 question → see the answer and the trace steps. Then ask for a description →
 the trace shows the caption path was chosen. Upload a broken file → a readable error.

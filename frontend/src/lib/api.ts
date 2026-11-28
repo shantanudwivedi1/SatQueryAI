@@ -1,0 +1,195 @@
+// The only place the frontend talks to the backend.
+//
+// API_BASE is empty by default: requests go to "/api/..." on the Vite dev server,
+// which forwards them to FastAPI (see vite.config.ts). Set VITE_API_BASE (e.g. in
+// frontend/.env.local) only if the backend runs somewhere else.
+//
+// Types mirror backend/satquery/agent/schemas.py and core/schemas.py. Only fields
+// the UI uses are listed; the backend never sends model reasoning text or server paths.
+
+export const API_BASE: string = import.meta.env.VITE_API_BASE ?? ''
+
+// --- Types -------------------------------------------------------------------
+
+export type Level = 'ok' | 'warning' | 'error'
+export type Modality = 'optical_rgb' | 'multispectral' | 'sar' | 'unknown'
+export type RequestedTask = 'auto' | 'vqa' | 'caption'
+
+export type AnalyzeStatus =
+  | 'ok'
+  | 'invalid_input'
+  | 'unsupported_task'
+  | 'needs_clarification'
+  | 'model_unavailable'
+  | 'model_busy'
+  | 'inference_failed'
+  | 'internal_error'
+
+export type Check = { name: string; level: Level; message: string }
+
+export type ImageInfo = {
+  filename: string
+  driver: string
+  width: number
+  height: number
+  band_count: number
+  dtype: string
+  crs: string | null
+  pixel_size: [number, number] | null
+  acquired: string | null
+  modality: Modality
+  modality_reason: string
+  modality_overridden: boolean
+}
+
+export type ImageReport = {
+  info: ImageInfo | null
+  checks: Check[]
+  preview_png_base64: string | null
+}
+
+export type ValidationResponse = {
+  mode: string
+  valid: boolean
+  images: ImageReport[]
+}
+
+export type Health = { status: string; service: string; version: string; time_utc: string }
+
+export type StepRecord = {
+  name: string
+  required: boolean
+  status: 'ok' | 'failed' | 'skipped'
+  ms: number | null
+  summary: Record<string, unknown>
+  error: string | null
+}
+
+export type Trace = {
+  request_id: string
+  started_at: string
+  total_ms: number | null
+  query: string
+  requested_task: RequestedTask
+  file_count: number
+  interpretation: {
+    outcome: 'task' | 'unsupported' | 'clarify'
+    task_type: string | null
+    unsupported_reason: string | null
+    source: 'rules' | 'user'
+    rule: string
+    matched: string | null
+  } | null
+  validation: { valid: boolean; modality: Modality | null; errors: string[]; warnings: string[] } | null
+  routing: {
+    capability: string
+    modality: Modality
+    selected: string | null
+    candidates: { id: string; accepted: boolean; reason: string }[]
+  } | null
+  inference: {
+    model_id: string
+    model_version: string | null
+    finish_reason: string | null
+    reasoning_chars: number
+    waited_for_model_s: number
+    timings: {
+      wall_s: number
+      load_s: number
+      prompt_eval_s: number
+      generation_s: number
+      prompt_tokens: number
+      output_tokens: number
+    }
+  } | null
+  steps: StepRecord[]
+}
+
+export type AnalyzeResponse = {
+  request_id: string
+  status: AnalyzeStatus
+  task_type: 'vqa_single' | 'caption' | null
+  answer: string | null
+  message: string | null
+  model: { id: string; version: string | null; adapted: boolean; is_mock: boolean; description: string } | null
+  caveats: string[]
+  trace: Trace
+}
+
+export type ImageOptions = { benchmarkMode: boolean; modality: Modality | null }
+
+// --- Errors ------------------------------------------------------------------
+
+/** A request that did not produce a usable reply (network down, HTTP error, bad JSON). */
+export class ApiError extends Error {}
+
+async function request<T>(path: string, init: RequestInit): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE}${path}`, init)
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') throw err
+    throw new ApiError('Cannot reach the backend. Is it running on port 8000?')
+  }
+  // The Vite dev proxy answers 502/503/504 itself when FastAPI is not running.
+  if (response.status >= 502 && response.status <= 504) {
+    throw new ApiError(`Cannot reach the backend (HTTP ${response.status}). Is it running on port 8000?`)
+  }
+  let body: unknown
+  try {
+    body = await response.json()
+  } catch {
+    // Cancelled while the body was still arriving: report it as a cancellation, not an error.
+    if (init.signal?.aborted) throw new DOMException('Request cancelled', 'AbortError')
+    throw new ApiError(`The backend answered HTTP ${response.status} with an unreadable reply.`)
+  }
+  if (!response.ok) {
+    throw new ApiError(describeHttpError(response.status, body))
+  }
+  return body as T
+}
+
+// FastAPI returns {"detail": "..."} or {"detail": [{"msg": "...", "loc": [...]}]} for 4xx.
+function describeHttpError(status: number, body: unknown): string {
+  const detail = (body as { detail?: unknown })?.detail
+  if (typeof detail === 'string') return detail
+  if (Array.isArray(detail)) {
+    const msgs = detail.map((d) => (d as { msg?: string })?.msg).filter(Boolean)
+    if (msgs.length) return `The request was rejected: ${msgs.join('; ')}`
+  }
+  return `The backend answered HTTP ${status}.`
+}
+
+function imageForm(file: File, options: ImageOptions): FormData {
+  const form = new FormData()
+  form.append('files', file)
+  form.append('benchmark_mode', String(options.benchmarkMode))
+  if (options.modality) form.append('modality_1', options.modality)
+  return form
+}
+
+// --- Calls -------------------------------------------------------------------
+
+export function getHealth(signal?: AbortSignal): Promise<Health> {
+  return request<Health>('/api/health', { signal })
+}
+
+/** Check one image and get a viewable preview (the browser cannot render GeoTIFF itself). */
+export function validateImage(file: File, options: ImageOptions, signal?: AbortSignal) {
+  const form = imageForm(file, options)
+  form.append('mode', 'single')
+  return request<ValidationResponse>('/api/validate', { method: 'POST', body: form, signal })
+}
+
+export function analyzeImage(
+  file: File,
+  query: string,
+  task: RequestedTask,
+  options: ImageOptions,
+  signal?: AbortSignal,
+) {
+  const form = imageForm(file, options)
+  form.append('query', query)
+  form.append('task', task)
+  return request<AnalyzeResponse>('/api/analyze', { method: 'POST', body: form, signal })
+}
