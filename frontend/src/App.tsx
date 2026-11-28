@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { HealthBadge } from '@/components/HealthBadge'
 import { ImagePanel } from '@/components/ImagePanel'
 import { ResultPanel } from '@/components/ResultPanel'
+import { UserMenu } from '@/components/UserMenu'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -149,7 +150,10 @@ export default function App() {
             Ask questions about a satellite image, or ask for a description.
           </p>
         </div>
-        <HealthBadge />
+        <div className="flex items-center gap-3">
+          <HealthBadge />
+          <UserMenu />
+        </div>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">

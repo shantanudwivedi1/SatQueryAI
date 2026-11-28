@@ -121,7 +121,20 @@ export type ImageOptions = { benchmarkMode: boolean; modality: Modality | null }
 // --- Errors ------------------------------------------------------------------
 
 /** A request that did not produce a usable reply (network down, HTTP error, bad JSON). */
-export class ApiError extends Error {}
+export class ApiError extends Error {
+  status: number | undefined
+  constructor(message: string, status?: number) {
+    super(message)
+    this.status = status
+  }
+}
+
+// Called when a protected request answers 401 (session expired or logged out elsewhere),
+// so the app can send the user back to the login page. Set by the auth provider.
+let onSessionExpired: (() => void) | null = null
+export function setSessionExpiredHandler(handler: (() => void) | null) {
+  onSessionExpired = handler
+}
 
 async function request<T>(path: string, init: RequestInit): Promise<T> {
   let response: Response
@@ -135,6 +148,7 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
   if (response.status >= 502 && response.status <= 504) {
     throw new ApiError(`Cannot reach the backend (HTTP ${response.status}). Is it running on port 8000?`)
   }
+  if (response.status === 204) return undefined as T // e.g. logout: no body
   let body: unknown
   try {
     body = await response.json()
@@ -144,7 +158,8 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
     throw new ApiError(`The backend answered HTTP ${response.status} with an unreadable reply.`)
   }
   if (!response.ok) {
-    throw new ApiError(describeHttpError(response.status, body))
+    if (response.status === 401 && !path.startsWith('/api/auth/')) onSessionExpired?.()
+    throw new ApiError(describeHttpError(response.status, body), response.status)
   }
   return body as T
 }
@@ -154,7 +169,9 @@ function describeHttpError(status: number, body: unknown): string {
   const detail = (body as { detail?: unknown })?.detail
   if (typeof detail === 'string') return detail
   if (Array.isArray(detail)) {
-    const msgs = detail.map((d) => (d as { msg?: string })?.msg).filter(Boolean)
+    const msgs = detail
+      .map((d) => (d as { msg?: string })?.msg?.replace(/^Value error, /, ''))
+      .filter(Boolean)
     if (msgs.length) return `The request was rejected: ${msgs.join('; ')}`
   }
   return `The backend answered HTTP ${status}.`
@@ -172,6 +189,42 @@ function imageForm(file: File, options: ImageOptions): FormData {
 
 export function getHealth(signal?: AbortSignal): Promise<Health> {
   return request<Health>('/api/health', { signal })
+}
+
+// --- Authentication (M4.5) -----------------------------------------------------
+// The session lives in an HttpOnly cookie set by the backend: page scripts never see
+// the token, and fetch sends the cookie automatically on same-origin requests.
+
+export type User = { id: number; name: string; email: string }
+
+function postJson<T>(path: string, data: unknown): Promise<T> {
+  return request<T>(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+}
+
+export function register(name: string, email: string, password: string): Promise<User> {
+  return postJson<User>('/api/auth/register', { name, email, password })
+}
+
+export function login(email: string, password: string): Promise<User> {
+  return postJson<User>('/api/auth/login', { email, password })
+}
+
+export function logout(): Promise<void> {
+  return request<void>('/api/auth/logout', { method: 'POST' })
+}
+
+/** The signed-in user, or null when there is no valid session. */
+export async function getMe(): Promise<User | null> {
+  try {
+    return await request<User>('/api/auth/me', {})
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) return null
+    throw err
+  }
 }
 
 /** Check one image and get a viewable preview (the browser cannot render GeoTIFF itself). */

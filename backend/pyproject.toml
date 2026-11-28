@@ -34,7 +34,10 @@ pythonpath = ["."]
 filterwarnings = ["ignore::rasterio.errors.NotGeoreferencedWarning"]
 # Tests marked "vlm" call the real model through Ollama (slow). They are skipped
 # by default; run them with:  uv run pytest -m vlm
-markers = ["vlm: calls the real Qwen3-VL model through Ollama (slow)"]
+markers = [
+    "vlm: calls the real Qwen3-VL model through Ollama (slow)",
+    "real_auth: run without the signed-in test user (exercises the real login check)",
+]
 addopts = "-m 'not vlm'"
 
 [tool.ruff]
