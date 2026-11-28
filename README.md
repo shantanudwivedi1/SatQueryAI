@@ -79,6 +79,7 @@ curl http://127.0.0.1:11434/api/version
 | [docs/08_risks_and_dependencies.md](docs/08_risks_and_dependencies.md) | Dependencies, risks, fallbacks |
 | [docs/09_cloud_gpu_plan.md](docs/09_cloud_gpu_plan.md) | What runs locally vs. on a cloud GPU |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture decision log |
+| [docs/milestones/](docs/milestones/) | One report per finished milestone (what was built, tests, measured results, findings) |
 | [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) | Things that need an answer before or during build |
 
 ## Honesty rules (project-wide)

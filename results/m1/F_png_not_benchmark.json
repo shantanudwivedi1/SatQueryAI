@@ -1,0 +1,66 @@
+{
+  "mode": "single",
+  "valid": false,
+  "images": [
+    {
+      "info": {
+        "filename": "hyderabad_city_lake.png",
+        "driver": "PNG",
+        "width": 1024,
+        "height": 1024,
+        "band_count": 3,
+        "dtype": "uint8",
+        "band_descriptions": [
+          null,
+          null,
+          null
+        ],
+        "crs": null,
+        "pixel_size": null,
+        "bounds_wgs84": null,
+        "nodata": null,
+        "nodata_fraction": 0.0,
+        "value_min": 1.0,
+        "value_max": 255.0,
+        "acquired": null,
+        "acquired_source": null,
+        "modality": "optical_rgb",
+        "modality_reason": "3 bands, treated as red/green/blue",
+        "modality_overridden": false
+      },
+      "checks": [
+        {
+          "name": "format",
+          "level": "error",
+          "message": "PNG/JPEG is only accepted in benchmark mode. Please upload a GeoTIFF."
+        },
+        {
+          "name": "dimensions",
+          "level": "ok",
+          "message": "1024\u00d71024 px."
+        },
+        {
+          "name": "bands",
+          "level": "ok",
+          "message": "3 band(s) of uint8."
+        },
+        {
+          "name": "nodata",
+          "level": "ok",
+          "message": "0.0% nodata."
+        },
+        {
+          "name": "modality",
+          "level": "ok",
+          "message": "Detected optical_rgb: 3 bands, treated as red/green/blue."
+        },
+        {
+          "name": "value_scale",
+          "level": "ok",
+          "message": "8-bit values (0\u2013255), display-ready."
+        }
+      ]
+    }
+  ],
+  "pair": null
+}

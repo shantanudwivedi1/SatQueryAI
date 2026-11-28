@@ -1,0 +1,181 @@
+{
+  "mode": "optical_sar",
+  "valid": true,
+  "images": [
+    {
+      "info": {
+        "filename": "s2_hyd_lake_2025-12-13.tif",
+        "driver": "GTiff",
+        "width": 509,
+        "height": 508,
+        "band_count": 4,
+        "dtype": "uint16",
+        "band_descriptions": [
+          "B02",
+          "B03",
+          "B04",
+          "B08"
+        ],
+        "crs": "EPSG:32643",
+        "pixel_size": [
+          10.0,
+          10.0
+        ],
+        "bounds_wgs84": [
+          78.44960120190508,
+          17.40017011017846,
+          78.4983084095294,
+          17.446839040556746
+        ],
+        "nodata": 0.0,
+        "nodata_fraction": 0.0,
+        "value_min": 120.0,
+        "value_max": 17000.0,
+        "acquired": "2025-12-13",
+        "acquired_source": "tag",
+        "modality": "multispectral",
+        "modality_reason": "4 bands of uint16",
+        "modality_overridden": false
+      },
+      "checks": [
+        {
+          "name": "format",
+          "level": "ok",
+          "message": "GeoTIFF/TIFF file."
+        },
+        {
+          "name": "dimensions",
+          "level": "ok",
+          "message": "509\u00d7508 px."
+        },
+        {
+          "name": "bands",
+          "level": "ok",
+          "message": "4 band(s) of uint16."
+        },
+        {
+          "name": "georeference",
+          "level": "ok",
+          "message": "Map coordinates present (EPSG:32643, pixel size 10\u00d710 m)."
+        },
+        {
+          "name": "nodata",
+          "level": "ok",
+          "message": "0.0% nodata."
+        },
+        {
+          "name": "modality",
+          "level": "ok",
+          "message": "Detected multispectral: 4 bands of uint16."
+        },
+        {
+          "name": "value_scale",
+          "level": "ok",
+          "message": "Values up to 17000: looks like reflectance stored \u00d710000 (typical of Sentinel-2)."
+        },
+        {
+          "name": "date",
+          "level": "ok",
+          "message": "Acquired 2025-12-13 (from the file's tag)."
+        }
+      ]
+    },
+    {
+      "info": {
+        "filename": "s1_hyd_lake_2026-01-11.tif",
+        "driver": "GTiff",
+        "width": 506,
+        "height": 505,
+        "band_count": 2,
+        "dtype": "float32",
+        "band_descriptions": [
+          "VV",
+          "VH"
+        ],
+        "crs": "EPSG:32644",
+        "pixel_size": [
+          10.0,
+          10.0
+        ],
+        "bounds_wgs84": [
+          78.44984770456645,
+          17.400461201930508,
+          78.49807408533111,
+          17.446668011010885
+        ],
+        "nodata": -32768.0,
+        "nodata_fraction": 0.0,
+        "value_min": 0.0008362549124285579,
+        "value_max": 345.08648681640625,
+        "acquired": "2026-01-11",
+        "acquired_source": "tag",
+        "modality": "sar",
+        "modality_reason": "band names include radar polarisations (VH, VV)",
+        "modality_overridden": false
+      },
+      "checks": [
+        {
+          "name": "format",
+          "level": "ok",
+          "message": "GeoTIFF/TIFF file."
+        },
+        {
+          "name": "dimensions",
+          "level": "ok",
+          "message": "506\u00d7505 px."
+        },
+        {
+          "name": "bands",
+          "level": "ok",
+          "message": "2 band(s) of float32."
+        },
+        {
+          "name": "georeference",
+          "level": "ok",
+          "message": "Map coordinates present (EPSG:32644, pixel size 10\u00d710 m)."
+        },
+        {
+          "name": "nodata",
+          "level": "ok",
+          "message": "0.0% nodata."
+        },
+        {
+          "name": "modality",
+          "level": "ok",
+          "message": "Detected sar: band names include radar polarisations (VH, VV)."
+        },
+        {
+          "name": "date",
+          "level": "ok",
+          "message": "Acquired 2026-01-11 (from the file's tag)."
+        }
+      ]
+    }
+  ],
+  "pair": {
+    "mode": "optical_sar",
+    "checks": [
+      {
+        "name": "modalities",
+        "level": "ok",
+        "message": "One optical and one radar image."
+      },
+      {
+        "name": "overlap",
+        "level": "ok",
+        "message": "The images overlap by 95%."
+      },
+      {
+        "name": "crs",
+        "level": "ok",
+        "message": "Different map projections (EPSG:32643 vs EPSG:32644); the second image will be reprojected onto the first."
+      },
+      {
+        "name": "dates",
+        "level": "ok",
+        "message": "Optical and radar images are 29 days apart."
+      }
+    ],
+    "overlap_iou": 0.9507
+  }
+}

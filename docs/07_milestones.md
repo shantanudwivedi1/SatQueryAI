@@ -38,6 +38,7 @@ Python 3.12 via `uv`; `frontend/` (Vite + React + TS + Tailwind + shadcn/ui);
 2. `npm run build` succeeds.
 3. Frontend page shows "backend: ok" from the real health endpoint.
 4. `ollama run qwen3-vl:2b` answers a question about one real satellite image in the terminal. This proves the model runs on this Mac before we build on it. Peak memory is noted from Activity Monitor.
+**Done; see [M0 report](milestones/M0_report.md).**
 
 ### M1 — Input validation and preprocessing
 Build: `validation/` (single image, bi-temporal pair, optical–SAR pair) and
@@ -47,8 +48,11 @@ Synthetic GeoTIFF fixtures in tests. `POST /api/validate` returns a `ValidationR
 1. The test suite covers ≥ 10 bad-input cases (wrong format, corrupt file,
    no overlap, mismatched shape, SAR mislabelled, 16-bit, mostly nodata,
    PNG outside benchmark mode, …), each giving the expected error or warning.
-2. Real files: a Sentinel-2 patch, a Sentinel-1 patch, a CDVQA pair and an
-   RSVQA-LR image each validate. Their rendered previews look correct when you open them.
+2. Real files: a Sentinel-2 patch, a Sentinel-1 patch, a real bi-temporal
+   Sentinel-2 pair and a real Sentinel-1/2 pair each validate; benchmark-mode PNG
+   policy is shown on a real PNG. Their rendered previews look correct when you open them.
+   *(Amended 2026-11-28: CDVQA/RSVQA samples moved to M5/M6, when those datasets are downloaded.)*
+   **Done; see [M1 report](milestones/M1_report.md).**
 
 ### M2 — Registry + VLM adapter
 Build: `registry/` (YAML model cards, loader), `ModelAdapter` interface,
@@ -88,6 +92,7 @@ connected regions with area and % changed. Integration: the change statistics
 plus crops of the largest changed regions (before/after) go to the VLM, which
 answers the change question. UI: swipe/side-by-side view and change-map overlay.
 Task types added: `change_vqa`, `change_describe`.
+Note from M1: dates can differ strongly in brightness (season, sun angle), so histogram matching is required, not optional.
 **Acceptance test:**
 1. Unit tests on synthetic pairs with a known painted change: the detected
    region overlaps the painted region with IoU ≥ 0.8. Identical images → ~0 % change.

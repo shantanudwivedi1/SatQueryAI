@@ -1,0 +1,13 @@
+{
+  "grid_shape": [
+    508,
+    509
+  ],
+  "optical_water_pct": 17.1,
+  "radar_water_pct": 16.4,
+  "water_iou_aligned": 0.897,
+  "water_iou_if_shifted_px": {
+    "3": 0.876,
+    "10": 0.762
+  }
+}

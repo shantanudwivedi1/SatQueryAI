@@ -5,6 +5,9 @@ description = "SatQuery AI backend (FastAPI)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.165.0",
+    "numpy>=2.5.5",
+    "python-multipart>=0.0.34",
+    "rasterio>=1.5.2",
     "uvicorn>=0.54.0",
 ]
 
@@ -27,6 +30,8 @@ testpaths = ["tests"]
 # Make "import satquery" work in tests without relying on the editable-install
 # .pth file (macOS can mark it hidden, and Python then skips it).
 pythonpath = ["."]
+# Test fixtures deliberately write PNGs/TIFFs without map coordinates.
+filterwarnings = ["ignore::rasterio.errors.NotGeoreferencedWarning"]
 
 [tool.ruff]
 line-length = 100

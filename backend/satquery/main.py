@@ -3,7 +3,7 @@
 Run locally (from the backend/ folder):
     uv run uvicorn satquery.main:app --reload --port 8000
 
-M0 scope: a single health endpoint. Nothing else lives here yet.
+Routes: GET /api/health (here), POST /api/validate (satquery/api/validate.py).
 """
 
 from datetime import UTC, datetime
@@ -12,8 +12,10 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from satquery import __version__
+from satquery.api.validate import router as validate_router
 
 app = FastAPI(title="SatQuery AI", version=__version__)
+app.include_router(validate_router)
 
 
 class HealthResponse(BaseModel):

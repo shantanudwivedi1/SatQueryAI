@@ -1,0 +1,78 @@
+{
+  "mode": "single",
+  "valid": true,
+  "images": [
+    {
+      "info": {
+        "filename": "s1_hyd_lake_2026-01-11.tif",
+        "driver": "GTiff",
+        "width": 506,
+        "height": 505,
+        "band_count": 2,
+        "dtype": "float32",
+        "band_descriptions": [
+          "VV",
+          "VH"
+        ],
+        "crs": "EPSG:32644",
+        "pixel_size": [
+          10.0,
+          10.0
+        ],
+        "bounds_wgs84": [
+          78.44984770456645,
+          17.400461201930508,
+          78.49807408533111,
+          17.446668011010885
+        ],
+        "nodata": -32768.0,
+        "nodata_fraction": 0.0,
+        "value_min": 0.0008362549124285579,
+        "value_max": 345.08648681640625,
+        "acquired": "2026-01-11",
+        "acquired_source": "tag",
+        "modality": "sar",
+        "modality_reason": "band names include radar polarisations (VH, VV)",
+        "modality_overridden": false
+      },
+      "checks": [
+        {
+          "name": "format",
+          "level": "ok",
+          "message": "GeoTIFF/TIFF file."
+        },
+        {
+          "name": "dimensions",
+          "level": "ok",
+          "message": "506\u00d7505 px."
+        },
+        {
+          "name": "bands",
+          "level": "ok",
+          "message": "2 band(s) of float32."
+        },
+        {
+          "name": "georeference",
+          "level": "ok",
+          "message": "Map coordinates present (EPSG:32644, pixel size 10\u00d710 m)."
+        },
+        {
+          "name": "nodata",
+          "level": "ok",
+          "message": "0.0% nodata."
+        },
+        {
+          "name": "modality",
+          "level": "ok",
+          "message": "Detected sar: band names include radar polarisations (VH, VV)."
+        },
+        {
+          "name": "date",
+          "level": "ok",
+          "message": "Acquired 2026-01-11 (from the file's tag)."
+        }
+      ]
+    }
+  ],
+  "pair": null
+}

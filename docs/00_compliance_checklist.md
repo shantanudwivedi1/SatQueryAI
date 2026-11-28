@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-11-28 **no code exists**, so every current status is ❌.
+> As of 2026-11-28 (after M1): input acceptance and validation are implemented and tested ([M1 report](milestones/M1_report.md)). No analysis (VLM, change, fusion) exists yet.
 
 ## R1. Remote-sensing adaptation
 
@@ -36,7 +36,7 @@ the gap is stated honestly.
 
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
-| R3.1 | Accept two spatially corresponding images from different dates | Pair validator | M1 | ❌ | ✅ | — |
+| R3.1 | Accept two spatially corresponding images from different dates | Pair validator + `align_pair` (tested on a real 2019/2025 Sentinel-2 pair) | M1 | ✅ | ✅ | — |
 | R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | ❌ | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
 | R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | ❌ | ✅ | — |
 
@@ -44,7 +44,7 @@ the gap is stated honestly.
 
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
-| R4.1 | Accept co-registered optical + SAR | Pair validator | M1 | ❌ | ✅ | Tested on Sentinel-1/2 only |
+| R4.1 | Accept co-registered optical + SAR | Pair validator + `align_pair` (real S1/S2 pair across UTM zones; water-mask IoU 0.90) | M1 | ✅ | ✅ | Tested on Sentinel-1/2 only |
 | R4.2 | Extract complementary information | NDVI/NDWI + SAR dB/Lee/water mask; agreement map | M7 | ❌ | ✅ | — |
 | R4.3 | Genuine multimodal processing, contribution of each shown | Fused classifier + S2/S1/fused ablation | M8 | ❌ | ✅ | Classifier trained on 120×120 BigEarthNet-style patches; other sensors are out of scope |
 
@@ -54,7 +54,7 @@ the gap is stated honestly.
 |---|---|---|---|---|---|---|
 | R5.1 | Interpret query | Rules + VLM JSON fallback → TaskSpec | M3 | ❌ | ✅ | — |
 | R5.2 | Classify task | Same; routing accuracy measured | M3 | ❌ | ✅ | Small query set (≈60) |
-| R5.3 | Validate inputs | Validation module | M1 | ❌ | ✅ | — |
+| R5.3 | Validate inputs | Validation module + `POST /api/validate` (not yet called by an orchestrator: M3) | M1 | 🟡 | ✅ | — |
 | R5.4 | Select specialist tools | Planner templates + registry lookup, with reasons | M3 | ❌ | ✅ | Few tools to choose between (one per capability) |
 | R5.5 | Structured execution | Executor with step records and failure handling | M3 | ❌ | ✅ | Sequential only |
 | R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | ❌ | ✅ | — |
@@ -65,11 +65,11 @@ the gap is stated honestly.
 
 | ID | Requirement | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|
-| R6.1 | GeoTIFF/TIFF | M1 | ❌ | ✅ | — |
-| R6.2 | PNG/JPEG only where benchmarks permit | M1 | ❌ | ✅ | — |
-| R6.3 | Single optical or SAR | M1, M7 | ❌ | 🟡 | Single SAR image: tools only (dB, water mask); the VLM is not trained on SAR and its SAR answers carry a caveat |
-| R6.4 | Optical–SAR pairs | M1, M7 | ❌ | ✅ | — |
-| R6.5 | Bi-temporal pairs | M1, M5 | ❌ | ✅ | — |
+| R6.1 | GeoTIFF/TIFF | M1 | ✅ | ✅ | — |
+| R6.2 | PNG/JPEG only where benchmarks permit | M1 | ✅ | ✅ | — |
+| R6.3 | Single optical or SAR | M1, M7 | 🟡 (accepted and validated; no analysis yet) | 🟡 | Single SAR image: tools only (dB, water mask); the VLM is not trained on SAR and its SAR answers carry a caveat |
+| R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (accepted and validated; no analysis yet) | ✅ | — |
+| R6.5 | Bi-temporal pairs | M1, M5 | 🟡 (accepted and validated; no analysis yet) | ✅ | — |
 
 ## R7. Evaluation
 
