@@ -23,3 +23,21 @@ Known limitations:
   (implicit change wording, imperative "count ...", Hinglish, Hindi), so
   failures are expected and will be reported, not hidden.
 - 60 examples: each error moves accuracy by ~1.7 points.
+
+## m5_routing_queries.jsonl — frozen two-image routing set (M5.2)
+
+40 labelled requests for the two-image (change) routing added in M5.2. **Frozen on
+2026-12-05 and committed before the M5.2 rules were written.** Same rules as above:
+do not edit labels to match the rules.
+
+Labels: `change_detect` (has anything changed / how much / where, answered from the
+change map), `change_describe` (what changed / compare / what's new, map + VLM),
+`needs_clarification` (two images but not a change question), `unsupported` (+ `reason`),
+and single-image `caption` / `vqa_single` regression cases.
+Distribution (40): 14 change_detect, 15 change_describe, 5 needs_clarification,
+4 unsupported (sar 2, change with one image 2), 1 caption, 1 vqa_single.
+
+Known limitations: written by the same developer who designs the rules (the label
+definitions were set in the M5 plan); includes hard cases on purpose (no "change"
+word, e.g. "Is the area the same in both images?", "Which areas were built up?").
+40 examples: one error ≈ 2.5 points.

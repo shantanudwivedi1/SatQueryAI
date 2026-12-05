@@ -1,0 +1,40 @@
+{"id": "c01", "files": 2, "query": "Has anything changed?", "expected": "change_detect"}
+{"id": "c02", "files": 2, "query": "Has anything changed between these two images?", "expected": "change_detect"}
+{"id": "c03", "files": 2, "query": "Is there any change?", "expected": "change_detect"}
+{"id": "c04", "files": 2, "query": "How much has changed?", "expected": "change_detect"}
+{"id": "c05", "files": 2, "query": "What percentage of the area changed?", "expected": "change_detect"}
+{"id": "c06", "files": 2, "query": "How much of the area is different now?", "expected": "change_detect"}
+{"id": "c07", "files": 2, "query": "Where did the changes happen?", "expected": "change_detect"}
+{"id": "c08", "files": 2, "query": "Show me the changes", "expected": "change_detect"}
+{"id": "c09", "files": 2, "query": "Highlight the changed areas", "expected": "change_detect"}
+{"id": "c10", "files": 2, "query": "How many hectares changed?", "expected": "change_detect"}
+{"id": "c11", "files": 2, "query": "Did anything change since 2019?", "expected": "change_detect"}
+{"id": "c12", "files": 2, "query": "Any significant changes?", "expected": "change_detect"}
+{"id": "c13", "files": 2, "query": "Is the area the same in both images?", "expected": "change_detect"}
+{"id": "c14", "files": 2, "query": "Give me the change map", "expected": "change_detect"}
+{"id": "c15", "files": 2, "query": "What changed?", "expected": "change_describe"}
+{"id": "c16", "files": 2, "query": "What has changed between these images?", "expected": "change_describe"}
+{"id": "c17", "files": 2, "query": "Describe the changes", "expected": "change_describe"}
+{"id": "c18", "files": 2, "query": "Compare these two images", "expected": "change_describe"}
+{"id": "c19", "files": 2, "query": "What are the differences between the two dates?", "expected": "change_describe"}
+{"id": "c20", "files": 2, "query": "What's new in the second image?", "expected": "change_describe"}
+{"id": "c21", "files": 2, "query": "Has new construction appeared?", "expected": "change_describe"}
+{"id": "c22", "files": 2, "query": "Did the lake shrink?", "expected": "change_describe"}
+{"id": "c23", "files": 2, "query": "Summarize the changes over time", "expected": "change_describe"}
+{"id": "c24", "files": 2, "query": "What changed since 2019?", "expected": "change_describe"}
+{"id": "c25", "files": 2, "query": "Explain the difference between before and after", "expected": "change_describe"}
+{"id": "c26", "files": 2, "query": "Has the city expanded?", "expected": "change_describe"}
+{"id": "c27", "files": 2, "query": "Did vegetation decrease?", "expected": "change_describe"}
+{"id": "c28", "files": 2, "query": "Which areas were built up?", "expected": "change_describe"}
+{"id": "c29", "files": 2, "query": "Tell me what is different", "expected": "change_describe"}
+{"id": "c30", "files": 2, "query": "Describe both images", "expected": "needs_clarification"}
+{"id": "c31", "files": 2, "query": "Is there water?", "expected": "needs_clarification"}
+{"id": "c32", "files": 2, "query": "Caption the first image", "expected": "needs_clarification"}
+{"id": "c33", "files": 2, "query": "hello", "expected": "needs_clarification"}
+{"id": "c34", "files": 2, "query": "", "expected": "needs_clarification"}
+{"id": "c35", "files": 2, "query": "Is there water in the optical and radar images?", "expected": "unsupported", "reason": "sar"}
+{"id": "c36", "files": 2, "query": "Compare the radar backscatter", "expected": "unsupported", "reason": "sar"}
+{"id": "c37", "files": 1, "query": "What changed?", "expected": "unsupported", "reason": "change"}
+{"id": "c38", "files": 1, "query": "Show me the changes", "expected": "unsupported", "reason": "change"}
+{"id": "c39", "files": 1, "query": "Describe this image", "expected": "caption"}
+{"id": "c40", "files": 1, "query": "Is there water?", "expected": "vqa_single"}
