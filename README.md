@@ -3,20 +3,23 @@
 An agentic vision-language assistant for multimodal remote-sensing analysis
 (ISRO Smart India Hackathon, Problem Statement 26167).
 
-> **Status: Planning, revision 2 (MVP scope). No application code exists yet.**
-> Runs entirely on a MacBook Air M1 (8 GB) at zero cost. Plan:
-> [docs/07_milestones.md](docs/07_milestones.md). Honest status of every
-> requirement: [docs/00_compliance_checklist.md](docs/00_compliance_checklist.md).
+> **Status (2026-12-05): working MVP core.** Done: M0–M4 (validation, model
+> registry, agentic orchestrator with `POST /api/analyze`, web UI), M4.5
+> (sign-up/login) and M5.1 (classical change detector). Next: M5.2–M5.4
+> (two-image change analysis), then M6 (benchmarks), M7 (optical + radar),
+> M8 (remote-sensing fine-tuning). Runs entirely on a MacBook Air M1 (8 GB) at
+> zero cost. Plan: [docs/07_milestones.md](docs/07_milestones.md). Honest
+> status of every requirement:
+> [docs/00_compliance_checklist.md](docs/00_compliance_checklist.md).
 >
 > Plain statement of what is and isn't adapted: the vision-language model
-> (Qwen3-VL-2B) is a general model used **zero-shot**. The remote-sensing
-> adaptation is a **ResNet-18 optical+SAR classifier fine-tuned on a BigEarthNet
-> subset** (milestone M8).
+> (Qwen3-VL-2B) is a general model used **zero-shot**. The planned
+> remote-sensing adaptation is a **ResNet-18 optical+SAR classifier fine-tuned on
+> a BigEarthNet subset** (milestone M8, not built yet).
 >
->
-> Nothing in this repository claims a trained model, an inference result, or an
-> evaluation score. Those claims are added only after they are produced and
-> logged under `results/`.
+> No trained model or benchmark score is claimed. Measured results (latency,
+> routing accuracy, change-detector tests) are logged under `results/` and in
+> the milestone reports.
 
 ## What it will do
 
@@ -42,7 +45,7 @@ Backend (terminal 1):
 cd backend && uv sync && uv run uvicorn satquery.main:app --reload --port 8000
 ```
 
-Frontend (terminal 2), then open http://localhost:5173 (upload an image, ask a question).
+Frontend (terminal 2), then open http://localhost:5173, **create an account** (Sign up), then upload an image and ask a question.
 The frontend calls the backend through the Vite proxy; set `VITE_API_BASE` in
 `frontend/.env.local` only if the backend runs elsewhere (it would then need CORS):
 
@@ -73,7 +76,8 @@ curl http://127.0.0.1:11434/api/version
 | `GET /api/health` | Backend is up |
 | `POST /api/validate` | Check 1–2 images (form: `files`, `mode`, `benchmark_mode`, `modality_1/2`) |
 | `GET /api/models` | Model registry (`?check=true` pings the real models) |
-| `POST /api/analyze` | Ask a question or request a description of one image (form: `files`, `query`, `task` = auto/vqa/caption, `benchmark_mode`, `modality_1`, `include_preview`). Returns status, answer, model, caveats and a trace |
+| `POST /api/auth/register`, `/login`, `/logout`, `GET /api/auth/me` | Accounts and sessions (HttpOnly cookie). **All routes below except `/api/health` need a login.** |
+| `POST /api/analyze` | Ask a question or request a description (form: `files`, `query`, `task` = auto/vqa/caption, `benchmark_mode`, `modality_1`, `include_preview`). Returns status, answer, model, caveats and a trace |
 
 Example:
 
@@ -81,7 +85,9 @@ Example:
 curl -F files=@data/samples/m1/s2_hyd_lake_2025-12-13.tif -F "query=Is there a large water body?" http://127.0.0.1:8000/api/analyze
 ```
 
-Optional settings (environment variables): `SATQUERY_SAVE_TRACES=1` saves
+Note: `curl` calls to protected routes need a session cookie (log in with `curl -c cookies.txt` first, then pass `-b cookies.txt`).
+
+Optional settings (environment variables): `SATQUERY_AUTH_DB` (default `data/auth.db`), `SATQUERY_SESSION_DAYS` (default 7), `SATQUERY_COOKIE_SECURE=1` for HTTPS; `SATQUERY_SAVE_TRACES=1` saves
 traces to `data/traces/` (off by default); `SATQUERY_MAX_WAITING`,
 `SATQUERY_MODEL_WAIT_S` control the model queue; `SATQUERY_ALLOW_MOCKS=1`
 enables the mock model (UI development only).

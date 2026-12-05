@@ -78,17 +78,27 @@ not confident), `planner` (templates per task type, filled from registry),
    caveat); a required step fails (stop with a clear error).
 3. A `curl` call to `/api/analyze` with a real image returns an answer and a
    complete trace JSON (validation → interpret → plan → steps → answer).
-**Implemented, not yet committed; see [M3 report](milestones/M3_report.md).** Routing accuracy 81.7 % initial (untuned), 86.7 % after review fix (tuned).
+**Done (commit `b5214b4`); see [M3 report](milestones/M3_report.md).** Routing accuracy 81.7 % initial (untuned), 86.7 % after review fix (tuned).
 
 ### M4 — Web UI v1
 Build: upload panel with validation badges, image viewer (zoom/pan, canvas),
 chat panel, trace timeline with expandable steps, MOCK badge support.
-**Implemented, not yet committed; see [M4 report](milestones/M4_report.md).**
+**Done (commit `4146575`); see [M4 report](milestones/M4_report.md).**
+
+### M4.5 — Authentication (added after M4)
+Sign up, log in, log out; HttpOnly session cookie; scrypt password hashes in SQLite; analysis endpoints require a login.
+**Done (commit `2ac36dd`); see [M4.5 report](milestones/M4.5_report.md).**
 **Acceptance test (live demo):** upload a real GeoTIFF → see validation → ask a
 question → see the answer and the trace steps. Then ask for a description →
 the trace shows the caption path was chosen. Upload a broken file → a readable error.
 
 ### M5 — Bi-temporal change analysis
+Split into four parts (plan reviewed 2026-11-28):
+- **M5.1** classical change detector, tool only. **Done (commit `342644d`)**; results in `results/m5/README.md`.
+- **M5.2** backend wiring: new frozen routing set first, then interpreter, registry, router, orchestrator, `evidence` in the reply.
+- **M5.3** frontend: before/after slots, pair validation, change-map overlay and statistics.
+- **M5.4** verification and M5 report.
+
 Build: `change` tools: histogram matching between dates → change vector
 analysis (CVA) magnitude → Otsu threshold → morphological clean-up →
 connected regions with area and % changed. Integration: the change statistics

@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-11-28 (after M4, not yet committed): the web UI uploads an image, shows the backend's validation and preview, sends the request to `POST /api/analyze` and shows the answer, caveats and trace ([M4 report](milestones/M4_report.md)). No change or fusion analysis yet.
+> As of 2026-12-05 (M0–M4, M4.5 authentication and M5.1 committed): the web UI uploads an image, shows the backend's validation and preview, sends the request to `POST /api/analyze` and shows the answer, caveats and trace ([M4 report](milestones/M4_report.md)). No change or fusion analysis yet.
 
 ## R1. Remote-sensing adaptation
 
@@ -37,8 +37,8 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R3.1 | Accept two spatially corresponding images from different dates | Pair validator + `align_pair` (tested on a real 2019/2025 Sentinel-2 pair) | M1 | ✅ | ✅ | — |
-| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | ❌ | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
-| R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | ❌ | ✅ | — |
+| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (change detector built and tested, M5.1; not yet reachable through the API) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
+| R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | 🟡 (change-map overlay and region list produced by the tool, M5.1; no UI yet) | ✅ | — |
 
 ## R4. Cross-modal (optical/MS + SAR)
 

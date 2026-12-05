@@ -1,6 +1,6 @@
 # M3 Report — Agentic orchestrator (`POST /api/analyze`)
 
-Date: 2026-11-28 · Status: **implemented and verified; not yet committed** (except the frozen evaluation set, commit `b52acab`).
+Date: 2026-11-28 · Status: **done**: committed as `b5214b4` (frozen evaluation set: `b52acab`).
 
 ## 1. What was built
 

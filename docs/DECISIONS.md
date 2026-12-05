@@ -49,3 +49,9 @@ Format: ID · date · decision · why · status.
   `/api/analyze` is `async` and runs all blocking work through `run_in_threadpool`, so the event loop stays free. Model calls are serialised by a process-wide `threading.Lock` (`agent/gate.py`); at most `SATQUERY_MAX_WAITING` (default 2) requests may wait, each for at most `SATQUERY_MODEL_WAIT_S` (default 300 s); beyond that the reply is `model_busy`. Two statuses were added beyond the plan: `model_busy` (needed for this) and `internal_error` (unexpected exceptions, with details kept in server logs). Status: accepted.
 - **ADR-020 · 2026-11-28 · Interpretation runs before validation.**
   It needs only the text and file count, so out-of-scope and two-image requests are answered immediately and no pair-validation mode is needed for requests M3 cannot serve. Small change from the plan's step diagram. Status: accepted.
+
+## M4.5
+
+- **ADR-021 · 2026-11-28 · Authentication with server-side sessions, scrypt and SQLite, using only the Python standard library.**
+  Passwords: `hashlib.scrypt` (N=2^17, r=8, p=1, per-password salt). Users and sessions: SQLite in `data/auth.db` (gitignored); only a SHA-256 hash of each session token is stored. Session token in an HttpOnly, SameSite=Lax cookie (`Secure` via `SATQUERY_COOKIE_SECURE=1`). Why: no new packages or infrastructure; a server-side session can be revoked on logout, unlike a stateless token kept in the browser. Analysis endpoints require a login; `/api/health` stays public. Known gaps: no rate limiting, no email verification (out of scope). Status: accepted (implemented in `2ac36dd`).
+

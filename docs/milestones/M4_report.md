@@ -1,6 +1,6 @@
 # M4 Report — Web UI connected to the orchestrator
 
-Date: 2026-11-28 · Status: **implemented and checked in the browser against the real backend and model; not yet committed.**
+Date: 2026-11-28 · Status: **done**: committed as `4146575`; checked in the browser against the real backend and model.
 
 ## 1. What was built
 
