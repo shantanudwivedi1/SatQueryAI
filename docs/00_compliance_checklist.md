@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-12-05 (M0–M4, M4.5 authentication and M5.1 committed): the web UI uploads an image, shows the backend's validation and preview, sends the request to `POST /api/analyze` and shows the answer, caveats and trace ([M4 report](milestones/M4_report.md)). No change or fusion analysis yet.
+> As of 2026-12-05 (M0–M5.3 committed, incl. M4.5 authentication; two-image change analysis works end to end in the web UI): the web UI uploads an image, shows the backend's validation and preview, sends the request to `POST /api/analyze` and shows the answer, caveats and trace ([M4 report](milestones/M4_report.md)). No change or fusion analysis yet.
 
 ## R1. Remote-sensing adaptation
 
@@ -37,8 +37,8 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R3.1 | Accept two spatially corresponding images from different dates | Pair validator + `align_pair` (tested on a real 2019/2025 Sentinel-2 pair) | M1 | ✅ | ✅ | — |
-| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (through `/api/analyze`: change_detect answered from the map, change_describe with the VLM; tested on a real Sentinel-2 pair; no UI yet, M5.3) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
-| R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | 🟡 (change-map overlay and region list produced by the tool, M5.1; no UI yet) | ✅ | — |
+| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (end to end in the web UI: change_detect from the map, change_describe with the VLM; tested on a real Sentinel-2 pair; not benchmarked on CDVQA yet, M6) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
+| R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | ✅ (change-map overlay, Before/After views and largest-regions table in the web UI, M5.3; tabs instead of a swipe view) | ✅ | — |
 
 ## R4. Cross-modal (optical/MS + SAR)
 

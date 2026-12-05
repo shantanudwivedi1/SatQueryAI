@@ -52,6 +52,8 @@ export type ValidationResponse = {
   mode: string
   valid: boolean
   images: ImageReport[]
+  /** Two-image checks (overlap, projection, resolution, dates); null for one image. */
+  pair: { mode: string; checks: Check[]; overlap_iou: number | null } | null
 }
 
 export type Health = { status: string; service: string; version: string; time_utc: string }
@@ -81,12 +83,9 @@ export type Trace = {
     matched: string | null
   } | null
   validation: { valid: boolean; modality: Modality | null; errors: string[]; warnings: string[] } | null
-  routing: {
-    capability: string
-    modality: Modality
-    selected: string | null
-    candidates: { id: string; accepted: boolean; reason: string }[]
-  } | null
+  routing: RouteDecision | null
+  /** Every routing decision (M5.2): a change description needs the detector and a model. */
+  routes: RouteDecision[]
   inference: {
     model_id: string
     model_version: string | null
@@ -105,14 +104,40 @@ export type Trace = {
   steps: StepRecord[]
 }
 
+export type RouteDecision = {
+  capability: string
+  modality: Modality
+  selected: string | null
+  candidates: { id: string; accepted: boolean; reason: string }[]
+}
+
+export type TaskType = 'vqa_single' | 'caption' | 'change_detect' | 'change_describe'
+
+/** Measured by the classical change detector (two-image requests only). */
+export type ChangeEvidence = {
+  before: string | null
+  after: string | null
+  order_from: 'dates' | 'upload order'
+  changed_fraction: number
+  changed_pixels: number
+  valid_pixels: number
+  region_count: number
+  largest_regions: { pixels: number; area_m2: number | null; position: string }[]
+  threshold: number
+  threshold_source: string
+  pixel_area_m2: number | null
+  change_map_png_base64: string | null
+}
+
 export type AnalyzeResponse = {
   request_id: string
   status: AnalyzeStatus
-  task_type: 'vqa_single' | 'caption' | null
+  task_type: TaskType | null
   answer: string | null
   message: string | null
   model: { id: string; version: string | null; adapted: boolean; is_mock: boolean; description: string } | null
   caveats: string[]
+  evidence: ChangeEvidence | null
   trace: Trace
 }
 
@@ -232,6 +257,38 @@ export function validateImage(file: File, options: ImageOptions, signal?: AbortS
   const form = imageForm(file, options)
   form.append('mode', 'single')
   return request<ValidationResponse>('/api/validate', { method: 'POST', body: form, signal })
+}
+
+// --- Two images (M5.3) --------------------------------------------------------
+// The first file is sent first; the backend orders them by acquisition date when
+// both dates are known, else it keeps this order (and says so in a caveat).
+
+function pairForm(files: [File, File], benchmarkMode: boolean): FormData {
+  const form = new FormData()
+  form.append('files', files[0])
+  form.append('files', files[1])
+  form.append('benchmark_mode', String(benchmarkMode))
+  return form
+}
+
+/** Check both images and the pair (overlap, dates...) and get a preview of each. */
+export function validatePair(files: [File, File], benchmarkMode: boolean, signal?: AbortSignal) {
+  const form = pairForm(files, benchmarkMode)
+  form.append('mode', 'bitemporal')
+  return request<ValidationResponse>('/api/validate', { method: 'POST', body: form, signal })
+}
+
+/** Ask a change question about two images of the same area. */
+export function analyzePair(
+  files: [File, File],
+  query: string,
+  benchmarkMode: boolean,
+  signal?: AbortSignal,
+) {
+  const form = pairForm(files, benchmarkMode)
+  form.append('query', query)
+  form.append('task', 'auto')
+  return request<AnalyzeResponse>('/api/analyze', { method: 'POST', body: form, signal })
 }
 
 export function analyzeImage(

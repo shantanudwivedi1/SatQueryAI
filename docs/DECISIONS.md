@@ -65,3 +65,8 @@ Format: ID · date · decision · why · status.
   The router finds it by capability like any model, so it can be replaced (e.g. by a learned detector) through `configs/registry.toml`. Status: accepted.
 - **ADR-025 · 2026-12-05 · Scope change: two images are no longer "unsupported".**
   Two-image requests with change wording are now tasks; without it, the user is asked to rephrase. The M3 routing set's three two-image labels (q43–q45) encode the old scope; the M3 set is kept frozen as-is and its re-run is reported with that note. Status: accepted.
+
+## M5.3
+
+- **ADR-026 · 2026-12-05 · Two-image UI: a mode switch, Before/After slots, and an evidence panel with tabs.**
+  Tabs (Before / After / Change map) instead of a swipe slider (simpler; swipe deferred). The evidence panel is labelled "measured, no AI model" and the change map's measured line is shown apart from the model's text, so users can tell measurement from interpretation. A radar notice is added in the UI rather than changing the M1 validator's message. The Vite proxy target is configurable (`SATQUERY_API_TARGET`, default port 8000). Status: accepted.

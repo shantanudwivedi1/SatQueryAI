@@ -13,8 +13,9 @@ export default defineConfig({
   server: {
     // During development the browser calls /api/... on the Vite server,
     // and Vite forwards it to the FastAPI backend. One origin, so no CORS setup.
+    // SATQUERY_API_TARGET overrides the backend address (e.g. when port 8000 is taken).
     proxy: {
-      '/api': 'http://127.0.0.1:8000',
+      '/api': process.env.SATQUERY_API_TARGET ?? 'http://127.0.0.1:8000',
     },
   },
 })

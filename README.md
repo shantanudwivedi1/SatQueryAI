@@ -45,7 +45,7 @@ Backend (terminal 1):
 cd backend && uv sync && uv run uvicorn satquery.main:app --reload --port 8000
 ```
 
-Frontend (terminal 2), then open http://localhost:5173, **create an account** (Sign up), then upload an image and ask a question.
+Frontend (terminal 2), then open http://localhost:5173, **create an account** (Sign up), then either upload one image and ask a question, or switch to **Two images (change)**, choose a Before and an After image of the same area, and ask e.g. “What changed?”. If port 8000 is taken, run the backend on another port and start the frontend with `SATQUERY_API_TARGET=http://127.0.0.1:8001 npm run dev`.
 The frontend calls the backend through the Vite proxy; set `VITE_API_BASE` in
 `frontend/.env.local` only if the backend runs elsewhere (it would then need CORS):
 

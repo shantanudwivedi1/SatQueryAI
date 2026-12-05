@@ -1,5 +1,15 @@
+import { EvidencePanel } from '@/components/EvidencePanel'
 import { Badge } from '@/components/ui/badge'
-import type { AnalyzeResponse, AnalyzeStatus, Trace } from '@/lib/api'
+import type { AnalyzeResponse, AnalyzeStatus, TaskType, Trace } from '@/lib/api'
+
+const TASK_LABEL: Record<TaskType, string> = {
+  vqa_single: 'question',
+  caption: 'description',
+  change_detect: 'change: measured',
+  change_describe: 'change: description',
+}
+// The backend appends the change map's numbers to a model's change description.
+const MEASURED_MARK = '\n\nMeasured by the change map:'
 
 const STATUS: Record<AnalyzeStatus, { label: string; tone: 'ok' | 'notice' | 'error' }> = {
   ok: { label: 'Answer', tone: 'ok' },
@@ -12,8 +22,10 @@ const STATUS: Record<AnalyzeStatus, { label: string; tone: 'ok' | 'notice' | 'er
   internal_error: { label: 'Internal error', tone: 'error' },
 }
 
+type Previews = { before: string | null; after: string | null }
+
 /** The orchestrator's reply: status, answer or message, model, caveats and the trace. */
-export function ResultPanel({ result }: { result: AnalyzeResponse }) {
+export function ResultPanel({ result, previews }: { result: AnalyzeResponse; previews?: Previews }) {
   // Unknown statuses (a newer backend) are shown as notices instead of crashing.
   const status = STATUS[result.status] ?? { label: result.status, tone: 'notice' as const }
   const toneClass = {
@@ -21,6 +33,11 @@ export function ResultPanel({ result }: { result: AnalyzeResponse }) {
     notice: 'border-amber-600/40 bg-amber-50 dark:bg-amber-950/30',
     error: 'border-destructive/40 bg-red-50 dark:bg-red-950/30',
   }[status.tone]
+  const text = result.answer ?? result.message ?? 'No answer.'
+  const cut = text.indexOf(MEASURED_MARK)
+  const modelText = cut >= 0 ? text.slice(0, cut) : text
+  const measured = cut >= 0 ? text.slice(cut + 2) : null
+  const isTool = result.task_type === 'change_detect'
 
   return (
     <div className="flex flex-col gap-4">
@@ -28,18 +45,29 @@ export function ResultPanel({ result }: { result: AnalyzeResponse }) {
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <span className="text-sm font-medium">{status.label}</span>
           {result.task_type && (
-            <Badge variant="secondary">{result.task_type === 'caption' ? 'description' : 'question'}</Badge>
+            <Badge variant="secondary">{TASK_LABEL[result.task_type] ?? result.task_type}</Badge>
           )}
           {result.model?.is_mock && <Badge variant="destructive">MOCK</Badge>}
         </div>
-        <p className="whitespace-pre-wrap">{result.answer ?? result.message ?? 'No answer.'}</p>
+        <p className="whitespace-pre-wrap">{modelText}</p>
+        {measured && (
+          <p className="mt-3 border-t pt-2 text-sm font-medium">{measured}</p>
+        )}
       </div>
+
+      {result.evidence && (
+        <EvidencePanel evidence={result.evidence} previews={previews ?? { before: null, after: null }} />
+      )}
 
       {result.model && (
         <p className="text-sm text-muted-foreground">
-          Model: <span className="font-mono">{result.model.id}</span>
+          {isTool ? 'Tool' : 'Model'}: <span className="font-mono">{result.model.id}</span>
           {result.model.version ? ` (${result.model.version})` : ''} ·{' '}
-          {result.model.adapted ? 'adapted to remote sensing' : 'general model, zero-shot'}
+          {isTool
+            ? 'classical change detector (no AI model)'
+            : result.model.adapted
+              ? 'adapted to remote sensing'
+              : 'general model, zero-shot'}
         </p>
       )}
 
@@ -61,7 +89,9 @@ const STEP_ICON = { ok: '✓', failed: '✗', skipped: '–' } as const
 /** User-safe execution trace: steps, decisions and timings. The backend never includes
  *  model reasoning text, image data or server paths in it. */
 function TraceView({ trace }: { trace: Trace }) {
-  const { interpretation, routing, inference } = trace
+  const { interpretation, inference } = trace
+  // Since M5.2 a request can need several tools/models; older replies have only `routing`.
+  const routes = trace.routes?.length ? trace.routes : trace.routing ? [trace.routing] : []
   return (
     <details className="rounded-lg border p-4 text-sm" open>
       <summary className="cursor-pointer font-medium">
@@ -116,19 +146,23 @@ function TraceView({ trace }: { trace: Trace }) {
             </dd>
           </>
         )}
-        {routing && (
-          <>
-            <dt className="text-muted-foreground">Model choice</dt>
+        {routes.map((route) => (
+          <div key={route.capability} className="contents">
+            <dt className="text-muted-foreground">
+              {routes.length > 1 ? `Choice for ${route.capability}` : 'Model choice'}
+            </dt>
             <dd className="flex flex-col">
-              {routing.candidates.map((c) => (
-                <span key={c.id}>
-                  {c.accepted ? '✓' : '✗'} <span className="font-mono">{c.id}</span>{' '}
-                  <span className="text-muted-foreground">{c.reason}</span>
-                </span>
-              ))}
+              {route.candidates
+                .filter((c) => c.accepted || !c.reason.startsWith('cannot do'))
+                .map((c) => (
+                  <span key={c.id}>
+                    {c.accepted ? '✓' : '✗'} <span className="font-mono">{c.id}</span>{' '}
+                    <span className="text-muted-foreground">{c.reason}</span>
+                  </span>
+                ))}
             </dd>
-          </>
-        )}
+          </div>
+        ))}
         {inference && (
           <>
             <dt className="text-muted-foreground">Model time</dt>
