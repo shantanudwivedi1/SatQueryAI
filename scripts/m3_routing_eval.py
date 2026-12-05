@@ -17,8 +17,9 @@ from satquery.agent.interpreter import interpret
 from satquery.agent.schemas import RequestedTask
 from satquery.core.config import REPO_ROOT
 
-DATA = REPO_ROOT / "backend" / "tests" / "data" / "m3_routing_queries.jsonl"
-LABELS = ["vqa_single", "caption", "unsupported", "needs_clarification"]
+DATA_DIR = REPO_ROOT / "backend" / "tests" / "data"
+BASE_LABELS = ["vqa_single", "caption", "unsupported", "needs_clarification"]
+CHANGE_LABELS = ["change_detect", "change_describe"]
 
 
 def predicted_label(result) -> str:
@@ -30,7 +31,11 @@ def predicted_label(result) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", default="initial")
+    parser.add_argument("--data", default="m3_routing_queries.jsonl",
+                        help="file in backend/tests/data (M5.2: m5_routing_queries.jsonl)")
     args = parser.parse_args()
+    DATA = DATA_DIR / args.data
+    LABELS = BASE_LABELS + (CHANGE_LABELS if args.data.startswith("m5") else [])
 
     rows = [json.loads(line) for line in DATA.read_text().splitlines() if line.strip()]
     confusion: dict[str, Counter] = defaultdict(Counter)
@@ -75,7 +80,8 @@ def main() -> None:
         "confusion": {label: dict(confusion[label]) for label in LABELS},
         "mistakes": mistakes,
     }
-    out = REPO_ROOT / "results" / "m3" / f"routing_eval_{args.tag}.json"
+    folder = "m5" if args.data.startswith("m5") else "m3"
+    out = REPO_ROOT / "results" / folder / f"routing_eval_{args.tag}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False))
 

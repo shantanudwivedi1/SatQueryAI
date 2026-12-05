@@ -29,7 +29,7 @@ class MockVLMAdapter:
                 raise UnsupportedInputError(f"{self.card.id} does not support {image.modality}.")
         return VLMResponse(
             text=f"[MOCK] Placeholder {request.task.value} text. No model looked at this image.",
-            prompt=build_prompt(request.task.value, request.question),
+            prompt=build_prompt(request.task.value, request.question, request.context),
             finish_reason="mock",
             model_id=self.card.id,
             model_version="mock",

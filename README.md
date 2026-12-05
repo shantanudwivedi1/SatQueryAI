@@ -77,7 +77,7 @@ curl http://127.0.0.1:11434/api/version
 | `POST /api/validate` | Check 1–2 images (form: `files`, `mode`, `benchmark_mode`, `modality_1/2`) |
 | `GET /api/models` | Model registry (`?check=true` pings the real models) |
 | `POST /api/auth/register`, `/login`, `/logout`, `GET /api/auth/me` | Accounts and sessions (HttpOnly cookie). **All routes below except `/api/health` need a login.** |
-| `POST /api/analyze` | Ask a question or request a description (form: `files`, `query`, `task` = auto/vqa/caption, `benchmark_mode`, `modality_1`, `include_preview`). Returns status, answer, model, caveats and a trace |
+| `POST /api/analyze` | **Two images (M5.2):** change questions: “Has anything changed? / How much? / Where?” are answered from the change map; “What changed?” adds the model's explanation; the reply carries `evidence` (dates, % changed, regions, change-map PNG). **One image:** ask a question or request a description (form: `files`, `query`, `task` = auto/vqa/caption, `benchmark_mode`, `modality_1`, `include_preview`). Returns status, answer, model, caveats and a trace |
 
 Example:
 

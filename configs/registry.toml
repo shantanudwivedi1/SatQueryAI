@@ -9,7 +9,7 @@
 id = "qwen3-vl-2b-ollama"
 family = "vlm"
 description = "Qwen3-VL-2B (Thinking variant, Q4_K_M), a general vision-language model used zero-shot. Not adapted to remote sensing."
-capabilities = ["vqa_single", "caption"]
+capabilities = ["vqa_single", "caption", "change_describe"]
 modalities = ["optical_rgb", "multispectral"]  # multispectral is shown to it as rendered true colour
 max_images = 2
 input_max_side_px = 1024
@@ -35,6 +35,23 @@ top_p = 0.95
 top_k = 20
 seed = 0
 num_predict = 2048  # safety cap on output tokens (thinking + answer)
+
+# Classical change detector (M5.1): histogram matching, change vector analysis,
+# Otsu threshold, sieve, region outlines. Not an AI model; runs on the CPU.
+[[models]]
+id = "cva-otsu-change"
+family = "algorithm"
+description = "Classical change detector (change vector analysis + Otsu threshold). Not an AI model: it shows where pixel values changed, not why."
+capabilities = ["change_detect"]
+modalities = ["optical_rgb", "multispectral"]
+max_images = 2
+license = "project code"
+license_verified = true
+adapted = false
+is_mock = false
+
+[models.backend]
+kind = "builtin"
 
 # Placeholder for UI development and tests ONLY. Never used unless
 # SATQUERY_ALLOW_MOCKS=1, and every response it gives is flagged is_mock=true.

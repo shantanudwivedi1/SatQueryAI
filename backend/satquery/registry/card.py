@@ -10,7 +10,7 @@ class BackendSpec(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    kind: Literal["ollama", "mock"]
+    kind: Literal["ollama", "mock", "builtin"]  # builtin = in-process tool (M5.2)
     url: str | None = None
     tag: str | None = None
     timeout_s: float = 300

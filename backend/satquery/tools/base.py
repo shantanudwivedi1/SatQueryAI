@@ -30,6 +30,7 @@ class UnsupportedInputError(ValueError):
 class VLMTask(StrEnum):
     VQA = "vqa"  # answer a question about the image(s)
     CAPTION = "caption"  # describe the image
+    CHANGE_DESCRIBE = "change_describe"  # describe what changed between two images (M5.2)
 
 
 class ImageInput(BaseModel):
@@ -46,6 +47,8 @@ class VLMRequest(BaseModel):
     task: VLMTask
     images: list[ImageInput] = Field(min_length=1)
     question: str | None = None
+    # Measured facts given to the model as text (e.g. the change map summary, M5.2).
+    context: str | None = None
 
     @model_validator(mode="after")
     def _question_required_for_vqa(self) -> "VLMRequest":

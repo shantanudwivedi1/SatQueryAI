@@ -55,3 +55,13 @@ Format: ID · date · decision · why · status.
 - **ADR-021 · 2026-11-28 · Authentication with server-side sessions, scrypt and SQLite, using only the Python standard library.**
   Passwords: `hashlib.scrypt` (N=2^17, r=8, p=1, per-password salt). Users and sessions: SQLite in `data/auth.db` (gitignored); only a SHA-256 hash of each session token is stored. Session token in an HttpOnly, SameSite=Lax cookie (`Secure` via `SATQUERY_COOKIE_SECURE=1`). Why: no new packages or infrastructure; a server-side session can be revoked on logout, unlike a stateless token kept in the browser. Analysis endpoints require a login; `/api/health` stays public. Known gaps: no rate limiting, no email verification (out of scope). Status: accepted (implemented in `2ac36dd`).
 
+## M5.2
+
+- **ADR-022 · 2026-12-05 · Two-image requests: numbers from the change map, explanations from the model.**
+  `change_detect` (has it changed / how much / where) is answered by the classical detector alone, with no model call. `change_describe` adds Qwen3-VL, which gets both images and the map's facts as text; the answer appends the measured line. Why: the 2B model is not trusted for counts or areas (ADR-014, M2 findings), and the detector's numbers are reproducible. Status: accepted.
+- **ADR-023 · 2026-12-05 · The orchestrator runs `interpret` as its own first phase, then picks the step list.**
+  The single-image and two-image paths have different steps (`prepare` vs `align` + `detect`, and `infer` only when a model is needed), so traces never show a model step that did not run. The single-image steps are unchanged. Status: accepted.
+- **ADR-024 · 2026-12-05 · Change detection is a registry entry (`cva-otsu-change`, backend kind `builtin`).**
+  The router finds it by capability like any model, so it can be replaced (e.g. by a learned detector) through `configs/registry.toml`. Status: accepted.
+- **ADR-025 · 2026-12-05 · Scope change: two images are no longer "unsupported".**
+  Two-image requests with change wording are now tasks; without it, the user is asked to rephrase. The M3 routing set's three two-image labels (q43–q45) encode the old scope; the M3 set is kept frozen as-is and its re-run is reported with that note. Status: accepted.

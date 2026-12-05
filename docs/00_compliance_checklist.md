@@ -37,7 +37,7 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R3.1 | Accept two spatially corresponding images from different dates | Pair validator + `align_pair` (tested on a real 2019/2025 Sentinel-2 pair) | M1 | ✅ | ✅ | — |
-| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (change detector built and tested, M5.1; not yet reachable through the API) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
+| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (through `/api/analyze`: change_detect answered from the map, change_describe with the VLM; tested on a real Sentinel-2 pair; no UI yet, M5.3) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
 | R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | 🟡 (change-map overlay and region list produced by the tool, M5.1; no UI yet) | ✅ | — |
 
 ## R4. Cross-modal (optical/MS + SAR)

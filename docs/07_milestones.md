@@ -95,7 +95,7 @@ the trace shows the caption path was chosen. Upload a broken file → a readable
 ### M5 — Bi-temporal change analysis
 Split into four parts (plan reviewed 2026-11-28):
 - **M5.1** classical change detector, tool only. **Done (commit `342644d`)**; results in `results/m5/README.md`.
-- **M5.2** backend wiring: new frozen routing set first, then interpreter, registry, router, orchestrator, `evidence` in the reply.
+- **M5.2** backend wiring: new frozen routing set first, then interpreter, registry, router, orchestrator, `evidence` in the reply. **Implemented, not yet committed** (frozen set: `4ee881b`); see [M5.2 report](milestones/M5.2_report.md). Routing 87.5 % initial (untuned).
 - **M5.3** frontend: before/after slots, pair validation, change-map overlay and statistics.
 - **M5.4** verification and M5 report.
 

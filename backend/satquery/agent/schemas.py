@@ -17,6 +17,8 @@ from satquery.tools.base import Timings
 class TaskType(StrEnum):
     VQA_SINGLE = "vqa_single"
     CAPTION = "caption"
+    CHANGE_DETECT = "change_detect"  # two images: has it changed / how much / where (map only)
+    CHANGE_DESCRIBE = "change_describe"  # two images: what changed (map + VLM)
 
 
 class RequestedTask(StrEnum):
@@ -110,7 +112,8 @@ class Trace(BaseModel):
     file_count: int
     interpretation: Interpretation | None = None
     validation: ValidationSummary | None = None
-    routing: RouteDecision | None = None
+    routing: RouteDecision | None = None  # the main choice (the model, or the tool if no model)
+    routes: list[RouteDecision] = Field(default_factory=list)  # every choice made (M5.2)
     inference: InferenceRecord | None = None
     steps: list[StepRecord] = Field(default_factory=list)
 
@@ -121,6 +124,29 @@ class ModelInfo(BaseModel):
     adapted: bool
     is_mock: bool
     description: str
+
+
+class ChangeRegion(BaseModel):
+    pixels: int
+    area_m2: float | None = None  # only for grids in metres
+    position: str  # e.g. "top-right"
+
+
+class ChangeEvidence(BaseModel):
+    """Measured by the classical change detector (M5.1), not by a model."""
+
+    before: str | None = None  # acquisition dates when known
+    after: str | None = None
+    order_from: str  # "dates" or "upload order"
+    changed_fraction: float
+    changed_pixels: int
+    valid_pixels: int
+    region_count: int
+    largest_regions: list[ChangeRegion] = Field(default_factory=list)  # up to 5
+    threshold: float
+    threshold_source: str
+    pixel_area_m2: float | None = None
+    change_map_png_base64: str | None = None  # red overlay on the later image
 
 
 class AnalyzeResponse(BaseModel):
@@ -135,4 +161,5 @@ class AnalyzeResponse(BaseModel):
     caveats: list[str] = Field(default_factory=list)
     validation: ValidationResponse | None = None
     preview_png_base64: str | None = None
+    evidence: ChangeEvidence | None = None  # two-image requests only (M5.2)
     trace: Trace

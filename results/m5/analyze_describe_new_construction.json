@@ -1,0 +1,260 @@
+{
+  "request_id": "c62ddc34464446baa3daa07b9fbf9857",
+  "status": "ok",
+  "task_type": "change_describe",
+  "answer": "Between Image 1 and Image 2, new construction appears in the top, top-right, and middle-left regions, with more defined structures and infrastructure visible in Image 2 compared to Image 1. These changes include new built-up areas and likely roads or developments in the identified regions, suggesting urban or residential expansion.\n\nMeasured by the change map: about 20.3% of the area covered by both images changed (507 separate regions).",
+  "message": null,
+  "model": {
+    "id": "qwen3-vl-2b-ollama",
+    "version": "0635d9d857d4",
+    "adapted": false,
+    "is_mock": false,
+    "description": "Qwen3-VL-2B (Thinking variant, Q4_K_M), a general vision-language model used zero-shot. Not adapted to remote sensing."
+  },
+  "caveats": [
+    "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+    "Explanation from a general vision-language model used zero-shot (not trained on remote sensing). Verify important details.",
+    "The images are from different times of year (2019-03-30 vs 2025-12-28); seasonal differences in crops, vegetation and water are counted as change."
+  ],
+  "preview_png_base64": null,
+  "evidence": {
+    "before": "2019-03-30",
+    "after": "2025-12-28",
+    "order_from": "dates",
+    "changed_fraction": 0.2027,
+    "changed_pixels": 52322,
+    "valid_pixels": 258063,
+    "region_count": 507,
+    "largest_regions": [
+      {
+        "pixels": 3617,
+        "area_m2": 361700.0,
+        "position": "top"
+      },
+      {
+        "pixels": 2841,
+        "area_m2": 284100.0,
+        "position": "top-right"
+      },
+      {
+        "pixels": 1546,
+        "area_m2": 154600.0,
+        "position": "middle-left"
+      },
+      {
+        "pixels": 1276,
+        "area_m2": 127600.0,
+        "position": "bottom-left"
+      },
+      {
+        "pixels": 1232,
+        "area_m2": 123200.0,
+        "position": "centre"
+      }
+    ],
+    "threshold": 0.6449,
+    "threshold_source": "otsu",
+    "pixel_area_m2": 100.0,
+    "change_map_png_base64": "<532928 base64 chars omitted>"
+  },
+  "trace": {
+    "request_id": "c62ddc34464446baa3daa07b9fbf9857",
+    "started_at": "2026-12-05T07:53:45.996061+00:00",
+    "total_ms": 11284.5,
+    "query": "Has new construction appeared?",
+    "requested_task": "auto",
+    "file_count": 2,
+    "interpretation": {
+      "outcome": "task",
+      "task_type": "change_describe",
+      "unsupported_reason": null,
+      "source": "rules",
+      "rule": "change_wording",
+      "matched": "new construction",
+      "message": null
+    },
+    "validation": {
+      "valid": true,
+      "modality": "multispectral",
+      "errors": [],
+      "warnings": []
+    },
+    "routing": {
+      "capability": "change_describe",
+      "modality": "multispectral",
+      "selected": "qwen3-vl-2b-ollama",
+      "candidates": [
+        {
+          "id": "qwen3-vl-2b-ollama",
+          "accepted": true,
+          "reason": "supports change_describe on multispectral"
+        },
+        {
+          "id": "cva-otsu-change",
+          "accepted": false,
+          "reason": "cannot do change_describe"
+        },
+        {
+          "id": "mock-vlm",
+          "accepted": false,
+          "reason": "cannot do change_describe"
+        }
+      ]
+    },
+    "routes": [
+      {
+        "capability": "change_detect",
+        "modality": "multispectral",
+        "selected": "cva-otsu-change",
+        "candidates": [
+          {
+            "id": "qwen3-vl-2b-ollama",
+            "accepted": false,
+            "reason": "cannot do change_detect"
+          },
+          {
+            "id": "cva-otsu-change",
+            "accepted": true,
+            "reason": "supports change_detect on multispectral"
+          },
+          {
+            "id": "mock-vlm",
+            "accepted": false,
+            "reason": "cannot do change_detect"
+          }
+        ]
+      },
+      {
+        "capability": "change_describe",
+        "modality": "multispectral",
+        "selected": "qwen3-vl-2b-ollama",
+        "candidates": [
+          {
+            "id": "qwen3-vl-2b-ollama",
+            "accepted": true,
+            "reason": "supports change_describe on multispectral"
+          },
+          {
+            "id": "cva-otsu-change",
+            "accepted": false,
+            "reason": "cannot do change_describe"
+          },
+          {
+            "id": "mock-vlm",
+            "accepted": false,
+            "reason": "cannot do change_describe"
+          }
+        ]
+      }
+    ],
+    "inference": {
+      "model_id": "qwen3-vl-2b-ollama",
+      "model_version": "0635d9d857d4",
+      "prompt": "These are two satellite images of the same area. Image 1 is the earlier one, image 2 the later one.\nAn automatic change detector (not an AI model) found that about 20.3% of the area changed, in 507 separate regions; the largest are in the top, top-right, middle-left of the image.\nThe user asks: Has new construction appeared?\nDescribe what changed between image 1 and image 2 in 2-4 sentences, for example new buildings or roads, cleared land, or differences in water and vegetation. Describe only changes you can see. If the differences look seasonal (crops, vegetation, water level), say so. Do not give numbers, areas or percentages.",
+      "finish_reason": "stop",
+      "reasoning_chars": 1318,
+      "waited_for_model_s": 0.0,
+      "timings": {
+        "wall_s": 10.753,
+        "load_s": 0.066,
+        "prompt_eval_s": 0.254,
+        "generation_s": 10.069,
+        "prompt_tokens": 2276,
+        "output_tokens": 359
+      }
+    },
+    "steps": [
+      {
+        "name": "interpret",
+        "required": true,
+        "status": "ok",
+        "ms": 0.0,
+        "summary": {
+          "task_type": "change_describe",
+          "rule": "change_wording",
+          "source": "rules"
+        },
+        "error": null
+      },
+      {
+        "name": "validate",
+        "required": true,
+        "status": "ok",
+        "ms": 89.3,
+        "summary": {
+          "valid": true,
+          "modalities": [
+            "multispectral",
+            "multispectral"
+          ],
+          "warnings": 0
+        },
+        "error": null
+      },
+      {
+        "name": "route",
+        "required": true,
+        "status": "ok",
+        "ms": 0.0,
+        "summary": {
+          "selected": [
+            "cva-otsu-change",
+            "qwen3-vl-2b-ollama"
+          ]
+        },
+        "error": null
+      },
+      {
+        "name": "align",
+        "required": true,
+        "status": "ok",
+        "ms": 59.0,
+        "summary": {
+          "grid": [
+            507,
+            509
+          ],
+          "bands": 4,
+          "order_from": "dates",
+          "before": "2019-03-30",
+          "after": "2025-12-28"
+        },
+        "error": null
+      },
+      {
+        "name": "detect",
+        "required": true,
+        "status": "ok",
+        "ms": 147.5,
+        "summary": {
+          "changed_fraction": 0.2027,
+          "regions": 507,
+          "threshold": 0.6449,
+          "threshold_source": "otsu"
+        },
+        "error": null
+      },
+      {
+        "name": "infer",
+        "required": true,
+        "status": "ok",
+        "ms": 10844.7,
+        "summary": {
+          "wall_s": 10.753,
+          "waited_s": 0.0
+        },
+        "error": null
+      },
+      {
+        "name": "integrate",
+        "required": true,
+        "status": "ok",
+        "ms": 142.0,
+        "summary": {
+          "caveats": 3
+        },
+        "error": null
+      }
+    ]
+  }
+}

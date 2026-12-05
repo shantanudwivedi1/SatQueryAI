@@ -1,0 +1,109 @@
+{
+  "tag": "initial",
+  "dataset": "backend/tests/data/m5_routing_queries.jsonl",
+  "n": 40,
+  "accuracy_strict": 0.875,
+  "accuracy_label_only": 0.875,
+  "unsupported_reason_accuracy": 1.0,
+  "per_label": {
+    "vqa_single": {
+      "n": 1,
+      "correct": 1
+    },
+    "caption": {
+      "n": 1,
+      "correct": 1
+    },
+    "unsupported": {
+      "n": 4,
+      "correct": 4
+    },
+    "needs_clarification": {
+      "n": 5,
+      "correct": 5
+    },
+    "change_detect": {
+      "n": 14,
+      "correct": 12
+    },
+    "change_describe": {
+      "n": 15,
+      "correct": 12
+    }
+  },
+  "confusion": {
+    "vqa_single": {
+      "vqa_single": 1
+    },
+    "caption": {
+      "caption": 1
+    },
+    "unsupported": {
+      "unsupported": 4
+    },
+    "needs_clarification": {
+      "needs_clarification": 5
+    },
+    "change_detect": {
+      "change_detect": 12,
+      "change_describe": 1,
+      "needs_clarification": 1
+    },
+    "change_describe": {
+      "change_describe": 12,
+      "needs_clarification": 3
+    }
+  },
+  "mistakes": [
+    {
+      "id": "c06",
+      "query": "How much of the area is different now?",
+      "expected": "change_detect",
+      "expected_reason": null,
+      "got": "change_describe",
+      "got_reason": null,
+      "rule": "change_wording",
+      "matched": "different"
+    },
+    {
+      "id": "c13",
+      "query": "Is the area the same in both images?",
+      "expected": "change_detect",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "two_images_no_change",
+      "matched": null
+    },
+    {
+      "id": "c22",
+      "query": "Did the lake shrink?",
+      "expected": "change_describe",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "two_images_no_change",
+      "matched": null
+    },
+    {
+      "id": "c27",
+      "query": "Did vegetation decrease?",
+      "expected": "change_describe",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "two_images_no_change",
+      "matched": null
+    },
+    {
+      "id": "c28",
+      "query": "Which areas were built up?",
+      "expected": "change_describe",
+      "expected_reason": null,
+      "got": "needs_clarification",
+      "got_reason": null,
+      "rule": "two_images_no_change",
+      "matched": null
+    }
+  ]
+}

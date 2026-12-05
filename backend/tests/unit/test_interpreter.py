@@ -98,10 +98,10 @@ def test_no_guessing_when_nothing_matches(query):
     assert "Ask a question" in result.message
 
 
-def test_two_files_are_unsupported_regardless_of_text():
+def test_two_files_without_change_wording_ask_to_rephrase():
+    # M5.2: two images are now supported for change questions only.
     result = run("Describe this image", files=2)
-    assert result.unsupported_reason == UnsupportedReason.TWO_IMAGES
-    assert "M5" in result.message and "M7" in result.message
+    assert result.outcome == "clarify" and "changes between them" in result.message
 
 
 def test_explicit_task_skips_the_rules():

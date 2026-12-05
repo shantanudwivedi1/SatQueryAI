@@ -102,15 +102,16 @@ def test_unsupported_change_question_never_reaches_the_model(make_raster, settin
     registry, fake = make_registry()
     response = run([make_raster("rgb.tif")], "What changed since 2019?", registry, settings)
     assert response.status == AnalyzeStatus.UNSUPPORTED_TASK
-    assert response.answer is None and "M5" in response.message
+    assert response.answer is None and "two images" in response.message  # M5.2 wording
     assert fake.requests == []
     assert step_status(response)["validate"] == StepStatus.SKIPPED
 
 
-def test_two_files_unsupported(make_raster, settings):
+def test_two_files_without_change_question_ask_to_rephrase(make_raster, settings):
+    # M5.2: two images are supported for change questions; "Describe" alone is unclear.
     registry, fake = make_registry()
     response = run([make_raster("a.tif"), make_raster("b.tif")], "Describe", registry, settings)
-    assert response.status == AnalyzeStatus.UNSUPPORTED_TASK and fake.requests == []
+    assert response.status == AnalyzeStatus.NEEDS_CLARIFICATION and fake.requests == []
 
 
 def test_unclear_request_needs_clarification(make_raster, settings):

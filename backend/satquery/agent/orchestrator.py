@@ -10,8 +10,10 @@ Steps (run in order by agent.executor):
   7 preview    (optional)  only if include_preview; failure becomes a caveat
 
 Interpretation runs before validation (a small change from the plan's diagram):
-it needs only the text and the file count, so two-image and out-of-scope
-requests are answered at once without needing a pair-validation mode.
+it needs only the text and the file count, so out-of-scope requests are answered
+at once. Since M5.2 it runs as its own first phase: the remaining steps are then
+chosen from its result: the single-image steps above, or the two-image (change)
+steps in agent/pair.py.
 
 There is no fallback anywhere: a failure of the chosen model fails the request.
 """
@@ -31,10 +33,11 @@ from satquery.agent.errors import (
     ModelUnavailable,
     UnsupportedTask,
 )
-from satquery.agent.executor import Step, run_steps
+from satquery.agent.executor import RunResult, Step, run_steps
 from satquery.agent.gate import DEFAULT_GATE, InferenceGate
 from satquery.agent.inputs import prepare_vlm_image
 from satquery.agent.interpreter import interpret
+from satquery.agent.pair import pair_steps
 from satquery.agent.router import select_model
 from satquery.agent.schemas import (
     AnalyzeResponse,
@@ -42,6 +45,8 @@ from satquery.agent.schemas import (
     InferenceRecord,
     ModelInfo,
     RequestedTask,
+    StepRecord,
+    StepStatus,
     TaskType,
     Trace,
     ValidationSummary,
@@ -213,18 +218,43 @@ def analyze(
         ctx["preview"] = base64.b64encode(png).decode()
         return {"bytes": len(png)}
 
-    steps = [
-        Step("interpret", step_interpret),
-        Step("validate", step_validate),
-        Step("route", step_route),
-        Step("prepare", step_prepare),
-        Step("infer", step_infer),
-        Step("integrate", step_integrate),
-    ]
-    if include_preview:
-        steps.append(Step("preview", step_preview, required=False))
+    def later_steps(task: TaskType | None) -> list[Step]:
+        if len(files) == 2:
+            return pair_steps(
+                task=task,
+                files=files,
+                query=query,
+                registry=registry,
+                settings=settings,
+                gate=gate,
+                trace=trace,
+                ctx=ctx,
+                benchmark_mode=benchmark_mode,
+                modality_override=modality_override,
+            )
+        steps = [
+            Step("validate", step_validate),
+            Step("route", step_route),
+            Step("prepare", step_prepare),
+            Step("infer", step_infer),
+            Step("integrate", step_integrate),
+        ]
+        if include_preview:
+            steps.append(Step("preview", step_preview, required=False))
+        return steps
 
-    result = run_steps(steps)
+    first = run_steps([Step("interpret", step_interpret)])
+    if first.failure is not None:  # nothing else runs; list the planned steps as skipped
+        skipped = [
+            StepRecord(name=s.name, required=s.required, status=StepStatus.SKIPPED)
+            for s in later_steps(None)
+        ]
+        result = RunResult(records=first.records + skipped, failure=first.failure)
+    else:
+        rest = run_steps(later_steps(ctx["task"]))
+        result = RunResult(
+            records=first.records + rest.records, failure=rest.failure, caveats=rest.caveats
+        )
     trace.steps = result.records
     trace.total_ms = round((time.perf_counter() - started) * 1000, 1)
 
@@ -233,12 +263,13 @@ def analyze(
         request_id=request_id,
         status=failure.status if failure else AnalyzeStatus.OK,
         task_type=ctx.get("task"),
-        answer=None if failure else ctx["response"].text,
+        answer=None if failure else (ctx.get("answer") or ctx["response"].text),
         message=failure.message if failure else None,
         model=None if failure else ctx["model"],
         caveats=[] if failure else ctx["caveats"] + result.caveats,
         validation=ctx.get("validation"),
         preview_png_base64=None if failure else ctx.get("preview"),
+        evidence=None if failure else ctx.get("evidence"),
         trace=trace,
     )
     if settings.save_traces:

@@ -1,21 +1,41 @@
-"""Choose a model for a task and image modality, using only the registry's model cards.
+"""Choose models/tools for a task and image modality, using only the registry's cards.
 
-The choice is the first card returned by `registry.find(capability, modality)`:
-registry order, real models before mocks, mocks only when explicitly allowed.
-Every card is listed in the decision with the reason it was accepted or not, so
-the trace shows why a model was (or was not) chosen. There is no fallback: if
-nothing fits, the request is unsupported.
+Each needed capability is resolved to the first card returned by
+`registry.find(capability, modality)`: registry order, real models before mocks,
+mocks only when explicitly allowed. Every card is listed in the decision with the
+reason it was accepted or not, so the trace shows why something was (or was not)
+chosen. There is no fallback: if a needed capability has no card, the request is
+unsupported.
+
+M5.2: a task can need more than one capability. Describing changes needs the
+change detector ("change_detect") AND a model that can explain them
+("change_describe").
 """
 
 from satquery.agent.schemas import Candidate, RouteDecision, TaskType
 from satquery.core.schemas import Modality
 from satquery.registry.registry import ModelRegistry
 
-CAPABILITY = {TaskType.VQA_SINGLE: "vqa_single", TaskType.CAPTION: "caption"}
+# The main capability of each task (shown as the trace's `routing`).
+CAPABILITY = {
+    TaskType.VQA_SINGLE: "vqa_single",
+    TaskType.CAPTION: "caption",
+    TaskType.CHANGE_DETECT: "change_detect",
+    TaskType.CHANGE_DESCRIBE: "change_describe",
+}
+
+# Every capability a task needs, in the order they run.
+REQUIRED = {
+    TaskType.VQA_SINGLE: ["vqa_single"],
+    TaskType.CAPTION: ["caption"],
+    TaskType.CHANGE_DETECT: ["change_detect"],
+    TaskType.CHANGE_DESCRIBE: ["change_detect", "change_describe"],
+}
 
 
-def select_model(registry: ModelRegistry, task: TaskType, modality: Modality) -> RouteDecision:
-    capability = CAPABILITY[task]
+def select_capability(
+    registry: ModelRegistry, capability: str, modality: Modality
+) -> RouteDecision:
     usable = registry.find(capability, modality.value)
     selected = usable[0].id if usable else None
 
@@ -38,3 +58,15 @@ def select_model(registry: ModelRegistry, task: TaskType, modality: Modality) ->
     return RouteDecision(
         capability=capability, modality=modality, selected=selected, candidates=candidates
     )
+
+
+def select_model(registry: ModelRegistry, task: TaskType, modality: Modality) -> RouteDecision:
+    """The card for a task's main capability (single-image tasks need only this one)."""
+    return select_capability(registry, CAPABILITY[task], modality)
+
+
+def select_routes(
+    registry: ModelRegistry, task: TaskType, modality: Modality
+) -> list[RouteDecision]:
+    """One decision per capability the task needs, in run order."""
+    return [select_capability(registry, cap, modality) for cap in REQUIRED[task]]

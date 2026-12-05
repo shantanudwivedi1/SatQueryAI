@@ -70,7 +70,11 @@ def test_understood_failures_are_http_200_with_status(make_raster, make_file):
         ({"query": "Where is the lake?"}, [make_raster("a.tif")], "unsupported_task"),
         ({"query": "roads"}, [make_raster("b.tif")], "needs_clarification"),
         ({"query": "Is it ok?"}, [make_file("x.tif", b"junk")], "invalid_input"),
-        ({"query": "Describe"}, [make_raster("c.tif"), make_raster("d.tif")], "unsupported_task"),
+        (
+            {"query": "Describe"},
+            [make_raster("c.tif"), make_raster("d.tif")],
+            "needs_clarification",
+        ),
     ]
     for data, paths, expected in cases:
         response = client.post("/api/analyze", data=data, files=upload(*paths))
@@ -180,3 +184,22 @@ async def test_full_queue_returns_model_busy(make_raster, monkeypatch):
     assert first.json()["status"] == "ok"
     assert second.json()["status"] == "model_busy" and second.json()["answer"] is None
     assert len(fake.requests) == 1  # the rejected request never reached the model
+
+
+def test_two_image_change_question_over_http(make_raster):
+    from ..unit.test_change import painted, scene
+    from ..unit.test_orchestrator_pair import registry_with
+
+    registry, fake = registry_with()
+    use(registry)
+    size = {"width": 256, "height": 256, "dtype": "uint16"}
+    base = scene()
+    files = upload(
+        make_raster("a_20251201.tif", data=base, **size),
+        make_raster("b_20251228.tif", data=painted(base), **size),
+    )
+    body = client.post("/api/analyze", data={"query": "Has anything changed?"}, files=files).json()
+    assert body["status"] == "ok" and body["task_type"] == "change_detect"
+    assert body["answer"].startswith("Yes: about 3.7%")
+    assert body["evidence"]["change_map_png_base64"] and body["evidence"]["region_count"] == 1
+    assert fake.requests == []

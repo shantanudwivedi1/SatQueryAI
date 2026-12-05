@@ -100,7 +100,7 @@ class OllamaVLMAdapter:
         if self.version is None:
             self.load()  # first call only; later calls reuse self.version
 
-        prompt = build_prompt(request.task.value, request.question)
+        prompt = build_prompt(request.task.value, request.question, request.context)
         body = {
             "model": self.tag,
             "messages": [

@@ -68,7 +68,10 @@ _UNSUPPORTED: list[tuple[str, UnsupportedReason, re.Pattern[str]]] = [
 ]
 
 _UNSUPPORTED_MESSAGES = {
-    UnsupportedReason.CHANGE: "Change analysis between two dates is not available yet (planned for M5).",
+    UnsupportedReason.CHANGE: (
+        "Change analysis needs two images of the same area (before and after). "
+        "Upload both images and ask again."
+    ),
     UnsupportedReason.SAR: "Radar (SAR) analysis is not available yet (planned for M7).",
     UnsupportedReason.GROUNDING: (
         "Locating or highlighting objects in the image is not available yet (grounding is deferred)."
@@ -93,6 +96,80 @@ _QUESTION_START = re.compile(
     r"will|would|should)\b"
 )
 
+# --- Two images (M5.2). Written after the frozen set in commit 4ee881b. ---------------
+# Order: radar wording -> unsupported; "has it changed / how much / where" ->
+# change_detect (answered from the change map); other change wording ->
+# change_describe (map + VLM); anything else -> ask to rephrase.
+_CHANGE_WORD = r"chang(e|es|ed|ing)"
+_DETECT: list[tuple[str, re.Pattern[str]]] = [
+    (
+        "change_existence",
+        re.compile(
+            rf"\b(has|have|did) (anything|something|much|the area|the scene|it) (really )?{_CHANGE_WORD}"
+            rf"|\b(any|is there (any|a)) (significant |visible |major )?{_CHANGE_WORD}|\bno {_CHANGE_WORD}"
+        ),
+    ),
+    (
+        "change_amount",
+        re.compile(
+            rf"\bhow much\b.*\b{_CHANGE_WORD}|\b(what|which) (percentage|percent|fraction|proportion|share)\b"
+            r"|\b(percentage|percent|hectares?|acres?|km²|km2|sq ?km|square (kilo)?met(er|re)s?)\b"
+            r"|\bhow (big|large|extensive)\b"
+        ),
+    ),
+    (
+        "change_where",
+        re.compile(
+            rf"\bwhere\b.*\b{_CHANGE_WORD}|\b(show|highlight|map|locate|mark)\b.*\b{_CHANGE_WORD}"
+            r"|\bchange map\b"
+        ),
+    ),
+]
+_DESCRIBE = re.compile(
+    rf"\b{_CHANGE_WORD}\b|\bcompar(e|ed|es|ing|ison)\b|\bdifferen(t|ce|ces)\b"
+    r"|\bwhat'?s new\b|\bwhat is new\b|\bnew(ly)? (construction|built|constructed|buildings?|roads?)\b"
+    r"|\b(dis)?appeared\b|\bbefore and after\b|\bover time\b|\bsince (19|20)\d\d\b"
+    r"|\b(grown|grew|expanded|shrunk|shrank|increased|decreased)\b"
+)
+TWO_IMAGE_CLARIFY = (
+    "With two images, ask about the changes between them, e.g. 'Has anything changed?', "
+    "'How much changed?' or 'What changed?'. To ask about a single image, upload only that image."
+)
+_SAR = next(p for rule_id, _, p in _UNSUPPORTED if rule_id == "sar")
+
+
+def _interpret_pair(text: str) -> Interpretation:
+    if match := _SAR.search(text):
+        return Interpretation(
+            outcome="unsupported",
+            unsupported_reason=UnsupportedReason.SAR,
+            source="rules",
+            rule="sar",
+            matched=match.group(0),
+            message=_UNSUPPORTED_MESSAGES[UnsupportedReason.SAR],
+        )
+    for rule_id, pattern in _DETECT:
+        if match := pattern.search(text):
+            return Interpretation(
+                outcome="task",
+                task_type=TaskType.CHANGE_DETECT,
+                source="rules",
+                rule=rule_id,
+                matched=match.group(0),
+            )
+    if match := _DESCRIBE.search(text):
+        return Interpretation(
+            outcome="task",
+            task_type=TaskType.CHANGE_DESCRIBE,
+            source="rules",
+            rule="change_wording",
+            matched=match.group(0),
+        )
+    return Interpretation(
+        outcome="clarify", source="rules", rule="two_images_no_change", message=TWO_IMAGE_CLARIFY
+    )
+
+
 CLARIFY_MESSAGE = (
     "I could not tell what you want. Ask a question about the image "
     "(e.g. 'Is there a river?') or ask for a description (e.g. 'Describe this image')."
@@ -104,6 +181,15 @@ def _normalise(text: str) -> str:
 
 
 def interpret(query: str, requested: RequestedTask, file_count: int) -> Interpretation:
+    if file_count == 2:
+        if requested != RequestedTask.AUTO:  # question/caption tasks are single-image
+            return Interpretation(
+                outcome="clarify",
+                source="user",
+                rule="user_task_two_images",
+                message=TWO_IMAGE_CLARIFY,
+            )
+        return _interpret_pair(_normalise(query))
     if requested == RequestedTask.CAPTION:
         return Interpretation(
             outcome="task", task_type=TaskType.CAPTION, source="user", rule="user_task"
