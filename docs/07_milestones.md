@@ -117,6 +117,7 @@ Note from M1: dates can differ strongly in brightness (season, sun angle), so hi
 Build: `eval/` runner (refuses mocks), loaders for small subsets: RSVQA-LR
 test (300 questions), CDVQA test-1 (300), VRSBench captions (100 images).
 Fixed random seed; subset stratified by question type.
+- **M6.1** licences and frozen subsets. **Done**: RSVQA-LR CC-BY-4.0; VRSBench non-commercial use (annotation licence stated inconsistently, DOTA images academic only); CDVQA as in M5.4 (see `02_models_and_licenses.md`). Subsets drawn with seed 0 by `scripts/m6_make_subsets.py` and frozen as IDs in `eval/subsets/m6_subsets.json` (RSVQA-LR 4 × 75; VRSBench 100 captions + 100 existence + 100 quantity; CDVQA test-1 300 over 8 types), committed **before** any evaluation code. Data in `~/Datasets` (never committed): RSVQA checksums match Zenodo; VRSBench images fetched selectively (`scripts/m6_fetch_vrsbench_images.py`, 299 of 9,350).
 **Acceptance test:** `results/m6/*.json` + a generated `EVALUATION_REPORT.md`
 with per-type accuracy (RSVQA, CDVQA) and BLEU/ROUGE-L/CIDEr (VRSBench captions),
 each clearly marked **"zero-shot, subset of n=…"**. No comparison with published

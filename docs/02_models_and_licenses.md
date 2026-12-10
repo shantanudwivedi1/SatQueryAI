@@ -36,9 +36,9 @@ needed for a subset fine-tune).
 | Dataset | Used for | Amount we download | License status |
 |---|---|---|---|
 | A few real Sentinel-1/2 scenes (from the BigEarthNet subset or Copernicus Browser, free) | Demo inputs, integration tests | < 100 MB | Copernicus data: free and open |
-| RSVQA-LR (Zenodo 6344334) | M6: 300 test questions | Full LR archive if small; size checked first | **Unknown**, check Zenodo record |
+| RSVQA-LR (Zenodo 6344334) | M6: 300 test questions | `Images_LR.zip` (95 MB) + `LR_split_test_{questions,answers,images}.json` (4.8 MB) | **CC-BY-4.0** ✅ (Zenodo record metadata, checked 2026-12-10; authors Lobry, Marcos, Murray, Tuia). Images are Sentinel-2 (Copernicus, open); answers derived from OpenStreetMap (ODbL). Cite the RSVQA paper |
 | CDVQA (GitHub YZHJessica/CDVQA) | M5 demo pairs, M6: 300 test questions | Test split only if separable | Questions/answers (JSON): **Apache-2.0** (LICENSE read 2026-12-10). **Images are not in the repo**: they come from SECOND, **no licence stated**; used for evaluation on the basis in the SECOND row |
-| VRSBench (HF xiang709/VRSBench) | M6: 100 captions + 200 closed-form QA | Test annotations + only the needed images | CC-BY-4.0 *reported* |
+| VRSBench (HF xiang709/VRSBench) | M6: 100 captions + 200 closed-form QA | `VRSBench_EVAL_Cap.json` (4.8 MB), `VRSBench_EVAL_vqa.json` (9.4 MB), and only the needed images from `Images_val.zip` (4.0 GB) | **Non-commercial use permitted** (checked 2026-12-10). Sources disagree on the annotation licence: Hugging Face metadata and the GitHub README say **CC-BY-4.0**; the Hugging Face README text says **CC BY-NC 4.0**. The GitHub README adds that some images come from **DOTA: academic use only, no commercial use**. Our use (non-commercial evaluation, images not redistributed) fits all of these |
 | BigEarthNet subset: **GFM-Bench/BigEarthNet** on Hugging Face (S1 VV/VH + 12 S2 bands, 19 classes) | M7 demo pairs, M8 training | ~14k patches via streaming, stored as float16 ≈ 2–4 GB | **Unknown**, check card. Fallback: GEO-Bench m-bigearthnet (6.5 GB, CDLA-P-1.0, **S2 only**, which would break the fusion study) or selected tiles of BigEarthNet v2 |
 
 ---
@@ -118,8 +118,8 @@ to the `TaskSpec` schema, used when the rules are not confident.
 | Dataset | Use | License | Notes |
 |---|---|---|---|
 | BigEarthNet v2 / reBEN (S1 + S2, 549,488 pairs) | Fusion fine-tune, R1 + R4 | **Unknown**, check Zenodo/bigearth.net; CORINE label terms may also apply | Very large; start with a subset |
-| RSVQA-LR (Sentinel-2, NL) / RSVQA-HR (15 cm aerial, USA) | VQA eval + optional LoRA training | **Unknown**: Zenodo records exist, one page says "unlicensed" | HR is large |
-| VRSBench (29,614 images, captions, 52k refs, 123k QA) | Caption / grounding / VQA eval + LoRA training | CC-BY-4.0 **reported** (NeurIPS supplement) | Open VQA uses a GPT-based judge in the paper |
+| RSVQA-LR (Sentinel-2, NL) / RSVQA-HR (15 cm aerial, USA) | VQA eval + optional LoRA training | **CC-BY-4.0** for both (Zenodo 6344334 and 6344367, checked 2026-12-10) | HR images are 13.5 GB (`Images.tar`); not planned |
+| VRSBench (29,614 images, captions, 52k refs, 123k QA) | Caption / grounding / VQA eval + LoRA training | Annotations CC-BY-4.0 (GitHub, HF metadata) or CC BY-NC 4.0 (HF README text); DOTA-derived images academic use only. **Non-commercial use only, to be safe** | Open VQA uses a GPT-based judge in the paper |
 | CDVQA (2,968 pairs, ~122k QA) | Change-VQA eval + LoRA training | Q/A JSON: **Apache-2.0** (read 2026-12-10); images from SECOND: **not verified** | Aerial RGB PNG pairs, no georeference |
 | LEVIR-CD / SECOND | Change-detection model | LEVIR-CD: **unknown**. SECOND: **not verified**. The official page https://captain-whu.github.io/SCD/ states no licence or terms (checked 2026-12-10); its GitHub repo `CAPTAIN-WHU/SCD` has an unfilled Apache-2.0 template covering the web page and code, and the data is on Google Drive outside the repo. **Used anyway for non-commercial evaluation** (decision 2026-12-10): CDVQA is prescribed by ISRO PS 26167; images kept outside the repo, never committed or redistributed; authors' permission requested by e-mail 2026-12-10, pending | See leakage note |
 
