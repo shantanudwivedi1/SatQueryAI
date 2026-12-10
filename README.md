@@ -7,8 +7,9 @@ An agentic vision-language assistant for multimodal remote-sensing analysis
 > Done: M0–M4 (validation, model registry, agentic orchestrator with
 > `POST /api/analyze`, web UI), M4.5 (sign-up/login) and M5 (two-image change
 > analysis: classical change detector, backend wiring, web UI, verification;
-> see [M5.4 report](docs/milestones/M5.4_report.md)). The CDVQA demo is still
-> open: the SECOND images it needs have no verified licence (the PNG-pair path is ready). Next: M6 (benchmarks),
+> see [M5.4 report](docs/milestones/M5.4_report.md)). Demo on 3 real CDVQA pairs:
+> runs end to end, but the classical detector agrees poorly with expert labels
+> (IoU 0.19–0.34). Next: M6 (benchmarks),
 > M7 (optical + radar), M8 (remote-sensing fine-tuning). Runs entirely on a MacBook Air M1 (8 GB) at
 > zero cost. Plan: [docs/07_milestones.md](docs/07_milestones.md). Honest
 > status of every requirement:

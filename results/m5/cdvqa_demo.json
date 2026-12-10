@@ -1,0 +1,2301 @@
+{
+  "what": "M5.4 acceptance test 2: real CDVQA test pairs through the real orchestrator",
+  "data": {
+    "cdvqa": "Test split, github.com/YZHJessica/CDVQA (Apache-2.0)",
+    "images": "SECOND train set (CDVQA test pairs are drawn from it); no licence stated"
+  },
+  "selection": {
+    "rule": "CDVQA test pairs with a change_ratio question, numpy default_rng",
+    "seed": 0,
+    "n": 3,
+    "pairs": [
+      "03530.png",
+      "04717.png",
+      "08644.png"
+    ]
+  },
+  "pairs": [
+    {
+      "pair": "03530.png",
+      "cdvqa_change_ratio_question": {
+        "id": 5007,
+        "type": "change_ratio",
+        "question": "What is the percentage of changed regions?",
+        "answer": "20_to_30"
+      },
+      "detector": {
+        "changed_percent": 30.56,
+        "matches_served_evidence": true,
+        "bucket": "30_to_40",
+        "regions": 203,
+        "threshold": 0.5112,
+        "threshold_source": "otsu"
+      },
+      "truth_from_labels": {
+        "changed_percent": 23.45,
+        "bucket": "20_to_30"
+      },
+      "mask_vs_labels": {
+        "iou": 0.26,
+        "precision": 0.364,
+        "recall": 0.475
+      },
+      "other_cdvqa_questions_for_this_pair": [
+        {
+          "id": 4990,
+          "type": "increase_or_not",
+          "question": "Did the areas of non-vegetated ground surface increase?",
+          "answer": "no"
+        },
+        {
+          "id": 4991,
+          "type": "increase_or_not",
+          "question": "Did the regions of trees increase?",
+          "answer": "yes"
+        },
+        {
+          "id": 4992,
+          "type": "increase_or_not",
+          "question": "Have the areas of low vegetation increased?",
+          "answer": "yes"
+        },
+        {
+          "id": 4993,
+          "type": "increase_or_not",
+          "question": "Did the areas of water increase?",
+          "answer": "no"
+        },
+        {
+          "id": 4994,
+          "type": "increase_or_not",
+          "question": "Did the regions of buildings increase?",
+          "answer": "yes"
+        },
+        {
+          "id": 4995,
+          "type": "decrease_or_not",
+          "question": "Have the areas of non-vegetated ground surface decreased?",
+          "answer": "yes"
+        },
+        {
+          "id": 4996,
+          "type": "decrease_or_not",
+          "question": "Have the regions of trees decreased?",
+          "answer": "no"
+        },
+        {
+          "id": 4997,
+          "type": "decrease_or_not",
+          "question": "Did the regions of water decrease?",
+          "answer": "no"
+        }
+      ],
+      "replies": {
+        "detect": {
+          "request_id": "d434eb4177714931b7f1ca4f19a5ce67",
+          "status": "ok",
+          "task_type": "change_detect",
+          "answer": "Yes: about 30.6% of the area covered by both images changed (203 separate regions). The largest change is about 28,783 pixels, in the bottom-right of the image.",
+          "message": null,
+          "model": {
+            "id": "cva-otsu-change",
+            "version": null,
+            "adapted": false,
+            "is_mock": false,
+            "description": "Classical change detector (change vector analysis + Otsu threshold). Not an AI model: it shows where pixel values changed, not why."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.3056,
+            "changed_pixels": 80111,
+            "valid_pixels": 262144,
+            "region_count": 203,
+            "largest_regions": [
+              {
+                "pixels": 28783,
+                "area_m2": null,
+                "position": "bottom-right"
+              },
+              {
+                "pixels": 9334,
+                "area_m2": null,
+                "position": "middle-left"
+              },
+              {
+                "pixels": 5504,
+                "area_m2": null,
+                "position": "top"
+              },
+              {
+                "pixels": 3771,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2726,
+                "area_m2": null,
+                "position": "middle-right"
+              }
+            ],
+            "threshold": 0.5112,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<316460 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "d434eb4177714931b7f1ca4f19a5ce67",
+            "started_at": "2026-12-10T11:48:19.721184+00:00",
+            "total_ms": 373.3,
+            "query": "Has anything changed?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_detect",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_existence",
+              "matched": "has anything change",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_detect",
+              "modality": "optical_rgb",
+              "selected": "cva-otsu-change",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": true,
+                  "reason": "supports change_detect on optical_rgb"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              }
+            ],
+            "inference": null,
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "task_type": "change_detect",
+                  "rule": "change_existence",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 118.4,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 14.2,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 152.0,
+                "summary": {
+                  "changed_fraction": 0.3056,
+                  "regions": 203,
+                  "threshold": 0.5112,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 86.8,
+                "summary": {
+                  "caveats": 6
+                },
+                "error": null
+              }
+            ]
+          }
+        },
+        "cdvqa_change_ratio": {
+          "request_id": "3cb5075ba09045338e979aee008aabfe",
+          "status": "ok",
+          "task_type": "change_detect",
+          "answer": "About 30.6% of the area covered by both images changed (203 separate regions). The largest change is about 28,783 pixels, in the bottom-right of the image.",
+          "message": null,
+          "model": {
+            "id": "cva-otsu-change",
+            "version": null,
+            "adapted": false,
+            "is_mock": false,
+            "description": "Classical change detector (change vector analysis + Otsu threshold). Not an AI model: it shows where pixel values changed, not why."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.3056,
+            "changed_pixels": 80111,
+            "valid_pixels": 262144,
+            "region_count": 203,
+            "largest_regions": [
+              {
+                "pixels": 28783,
+                "area_m2": null,
+                "position": "bottom-right"
+              },
+              {
+                "pixels": 9334,
+                "area_m2": null,
+                "position": "middle-left"
+              },
+              {
+                "pixels": 5504,
+                "area_m2": null,
+                "position": "top"
+              },
+              {
+                "pixels": 3771,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2726,
+                "area_m2": null,
+                "position": "middle-right"
+              }
+            ],
+            "threshold": 0.5112,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<316460 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "3cb5075ba09045338e979aee008aabfe",
+            "started_at": "2026-12-10T11:48:20.095273+00:00",
+            "total_ms": 188.6,
+            "query": "What is the percentage of changed regions?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_detect",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_amount",
+              "matched": "percentage",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_detect",
+              "modality": "optical_rgb",
+              "selected": "cva-otsu-change",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": true,
+                  "reason": "supports change_detect on optical_rgb"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              }
+            ],
+            "inference": null,
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "task_type": "change_detect",
+                  "rule": "change_amount",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 10.9,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 9.5,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 94.7,
+                "summary": {
+                  "changed_fraction": 0.3056,
+                  "regions": 203,
+                  "threshold": 0.5112,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 73.2,
+                "summary": {
+                  "caveats": 6
+                },
+                "error": null
+              }
+            ]
+          }
+        },
+        "describe": {
+          "request_id": "8deb3a3a8af04fefa095a2e82cc495b9",
+          "status": "ok",
+          "task_type": "change_describe",
+          "answer": "Between the images, new construction infrastructure appears in the bottom-right and middle-left areas, including grid-like foundations for buildings and expanded road networks. Additionally, some structures in the top area seem to have been reconfigured or newly built, suggesting adjustments to the layout.\n\nMeasured by the change map: about 30.6% of the area covered by both images changed (203 separate regions).",
+          "message": null,
+          "model": {
+            "id": "qwen3-vl-2b-ollama",
+            "version": "0635d9d857d4",
+            "adapted": false,
+            "is_mock": false,
+            "description": "Qwen3-VL-2B (Thinking variant, Q4_K_M), a general vision-language model used zero-shot. Not adapted to remote sensing."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Explanation from a general vision-language model used zero-shot (not trained on remote sensing). Verify important details.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.3056,
+            "changed_pixels": 80111,
+            "valid_pixels": 262144,
+            "region_count": 203,
+            "largest_regions": [
+              {
+                "pixels": 28783,
+                "area_m2": null,
+                "position": "bottom-right"
+              },
+              {
+                "pixels": 9334,
+                "area_m2": null,
+                "position": "middle-left"
+              },
+              {
+                "pixels": 5504,
+                "area_m2": null,
+                "position": "top"
+              },
+              {
+                "pixels": 3771,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2726,
+                "area_m2": null,
+                "position": "middle-right"
+              }
+            ],
+            "threshold": 0.5112,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<316460 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "8deb3a3a8af04fefa095a2e82cc495b9",
+            "started_at": "2026-12-10T11:48:20.284036+00:00",
+            "total_ms": 22525.3,
+            "query": "What changed between these images?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_describe",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_wording",
+              "matched": "changed",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_describe",
+              "modality": "optical_rgb",
+              "selected": "qwen3-vl-2b-ollama",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": true,
+                  "reason": "supports change_describe on optical_rgb"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": false,
+                  "reason": "cannot do change_describe"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_describe"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              },
+              {
+                "capability": "change_describe",
+                "modality": "optical_rgb",
+                "selected": "qwen3-vl-2b-ollama",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": true,
+                    "reason": "supports change_describe on optical_rgb"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": false,
+                    "reason": "cannot do change_describe"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_describe"
+                  }
+                ]
+              }
+            ],
+            "inference": {
+              "model_id": "qwen3-vl-2b-ollama",
+              "model_version": "0635d9d857d4",
+              "prompt": "These are two satellite images of the same area. Image 1 is the earlier one, image 2 the later one.\nAn automatic change detector (not an AI model) found that about 30.6% of the area changed, in 203 separate regions; the largest are in the bottom-right, middle-left, top of the image.\nThe user asks: What changed between these images?\nDescribe what changed between image 1 and image 2 in 2-4 sentences, for example new buildings or roads, cleared land, or differences in water and vegetation. Describe only changes you can see. If the differences look seasonal (crops, vegetation, water level), say so. Do not give numbers, areas or percentages.",
+              "finish_reason": "stop",
+              "reasoning_chars": 1983,
+              "waited_for_model_s": 0.0,
+              "timings": {
+                "wall_s": 21.049,
+                "load_s": 0.137,
+                "prompt_eval_s": 0.179,
+                "generation_s": 15.888,
+                "prompt_tokens": 2213,
+                "output_tokens": 496
+              }
+            },
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "task_type": "change_describe",
+                  "rule": "change_wording",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 11.1,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change",
+                    "qwen3-vl-2b-ollama"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 8.8,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 87.3,
+                "summary": {
+                  "changed_fraction": 0.3056,
+                  "regions": 203,
+                  "threshold": 0.5112,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "infer",
+                "required": true,
+                "status": "ok",
+                "ms": 21544.8,
+                "summary": {
+                  "wall_s": 21.049,
+                  "waited_s": 0.0
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 852.5,
+                "summary": {
+                  "caveats": 7
+                },
+                "error": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pair": "04717.png",
+      "cdvqa_change_ratio_question": {
+        "id": 18864,
+        "type": "change_ratio",
+        "question": "How much of the area has changed?",
+        "answer": "60_to_70"
+      },
+      "detector": {
+        "changed_percent": 31.22,
+        "matches_served_evidence": true,
+        "bucket": "30_to_40",
+        "regions": 252,
+        "threshold": 0.4979,
+        "threshold_source": "otsu"
+      },
+      "truth_from_labels": {
+        "changed_percent": 64.45,
+        "bucket": "60_to_70"
+      },
+      "mask_vs_labels": {
+        "iou": 0.343,
+        "precision": 0.782,
+        "recall": 0.379
+      },
+      "other_cdvqa_questions_for_this_pair": [
+        {
+          "id": 18843,
+          "type": "increase_or_not",
+          "question": "Did the areas of non-vegetated ground surface increase?",
+          "answer": "no"
+        },
+        {
+          "id": 18844,
+          "type": "increase_or_not",
+          "question": "Have the regions of trees increased?",
+          "answer": "yes"
+        },
+        {
+          "id": 18845,
+          "type": "increase_or_not",
+          "question": "Did the regions of low vegetation increase?",
+          "answer": "no"
+        },
+        {
+          "id": 18846,
+          "type": "increase_or_not",
+          "question": "Did the regions of water increase?",
+          "answer": "no"
+        },
+        {
+          "id": 18847,
+          "type": "increase_or_not",
+          "question": "Have the regions of buildings increased?",
+          "answer": "yes"
+        },
+        {
+          "id": 18848,
+          "type": "increase_or_not",
+          "question": "Have the areas of playgrounds increased?",
+          "answer": "no"
+        },
+        {
+          "id": 18849,
+          "type": "decrease_or_not",
+          "question": "Did the areas of trees decrease?",
+          "answer": "no"
+        },
+        {
+          "id": 18850,
+          "type": "decrease_or_not",
+          "question": "Have the regions of low vegetation decreased?",
+          "answer": "yes"
+        }
+      ],
+      "replies": {
+        "detect": {
+          "request_id": "5614b84e37b84331bbb4d0766a859415",
+          "status": "ok",
+          "task_type": "change_detect",
+          "answer": "Yes: about 31.2% of the area covered by both images changed (252 separate regions). The largest change is about 10,942 pixels, in the centre of the image.",
+          "message": null,
+          "model": {
+            "id": "cva-otsu-change",
+            "version": null,
+            "adapted": false,
+            "is_mock": false,
+            "description": "Classical change detector (change vector analysis + Otsu threshold). Not an AI model: it shows where pixel values changed, not why."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.3122,
+            "changed_pixels": 81839,
+            "valid_pixels": 262144,
+            "region_count": 252,
+            "largest_regions": [
+              {
+                "pixels": 10942,
+                "area_m2": null,
+                "position": "centre"
+              },
+              {
+                "pixels": 10334,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 5752,
+                "area_m2": null,
+                "position": "middle-right"
+              },
+              {
+                "pixels": 4089,
+                "area_m2": null,
+                "position": "bottom"
+              },
+              {
+                "pixels": 3228,
+                "area_m2": null,
+                "position": "top-left"
+              }
+            ],
+            "threshold": 0.4979,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<431080 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "5614b84e37b84331bbb4d0766a859415",
+            "started_at": "2026-12-10T11:48:43.563179+00:00",
+            "total_ms": 580.3,
+            "query": "Has anything changed?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_detect",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_existence",
+              "matched": "has anything change",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_detect",
+              "modality": "optical_rgb",
+              "selected": "cva-otsu-change",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": true,
+                  "reason": "supports change_detect on optical_rgb"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              }
+            ],
+            "inference": null,
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 5.3,
+                "summary": {
+                  "task_type": "change_detect",
+                  "rule": "change_existence",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 49.4,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 12.1,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 433.2,
+                "summary": {
+                  "changed_fraction": 0.3122,
+                  "regions": 252,
+                  "threshold": 0.4979,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 68.9,
+                "summary": {
+                  "caveats": 6
+                },
+                "error": null
+              }
+            ]
+          }
+        },
+        "cdvqa_change_ratio": {
+          "request_id": "4093e46d40de47ee9546fe213b83868d",
+          "status": "ok",
+          "task_type": "change_detect",
+          "answer": "About 31.2% of the area covered by both images changed (252 separate regions). The largest change is about 10,942 pixels, in the centre of the image.",
+          "message": null,
+          "model": {
+            "id": "cva-otsu-change",
+            "version": null,
+            "adapted": false,
+            "is_mock": false,
+            "description": "Classical change detector (change vector analysis + Otsu threshold). Not an AI model: it shows where pixel values changed, not why."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.3122,
+            "changed_pixels": 81839,
+            "valid_pixels": 262144,
+            "region_count": 252,
+            "largest_regions": [
+              {
+                "pixels": 10942,
+                "area_m2": null,
+                "position": "centre"
+              },
+              {
+                "pixels": 10334,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 5752,
+                "area_m2": null,
+                "position": "middle-right"
+              },
+              {
+                "pixels": 4089,
+                "area_m2": null,
+                "position": "bottom"
+              },
+              {
+                "pixels": 3228,
+                "area_m2": null,
+                "position": "top-left"
+              }
+            ],
+            "threshold": 0.4979,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<431080 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "4093e46d40de47ee9546fe213b83868d",
+            "started_at": "2026-12-10T11:48:44.140539+00:00",
+            "total_ms": 177.4,
+            "query": "How much of the area has changed?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_detect",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_amount",
+              "matched": "how much of the area has change",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_detect",
+              "modality": "optical_rgb",
+              "selected": "cva-otsu-change",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": true,
+                  "reason": "supports change_detect on optical_rgb"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              }
+            ],
+            "inference": null,
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "task_type": "change_detect",
+                  "rule": "change_amount",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 9.4,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 9.5,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 89.1,
+                "summary": {
+                  "changed_fraction": 0.3122,
+                  "regions": 252,
+                  "threshold": 0.4979,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 69.1,
+                "summary": {
+                  "caveats": 6
+                },
+                "error": null
+              }
+            ]
+          }
+        },
+        "describe": {
+          "request_id": "f9f3ee0918024f98a47efe494cae1c0c",
+          "status": "inference_failed",
+          "task_type": "change_describe",
+          "answer": null,
+          "message": "The model hit its output limit before finishing (it was still reasoning).",
+          "model": null,
+          "caveats": [],
+          "preview_png_base64": null,
+          "evidence": null,
+          "trace": {
+            "request_id": "f9f3ee0918024f98a47efe494cae1c0c",
+            "started_at": "2026-12-10T11:48:44.318002+00:00",
+            "total_ms": 77800.4,
+            "query": "What changed between these images?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_describe",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_wording",
+              "matched": "changed",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_describe",
+              "modality": "optical_rgb",
+              "selected": "qwen3-vl-2b-ollama",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": true,
+                  "reason": "supports change_describe on optical_rgb"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": false,
+                  "reason": "cannot do change_describe"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_describe"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              },
+              {
+                "capability": "change_describe",
+                "modality": "optical_rgb",
+                "selected": "qwen3-vl-2b-ollama",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": true,
+                    "reason": "supports change_describe on optical_rgb"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": false,
+                    "reason": "cannot do change_describe"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_describe"
+                  }
+                ]
+              }
+            ],
+            "inference": null,
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "task_type": "change_describe",
+                  "rule": "change_wording",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 9.7,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change",
+                    "qwen3-vl-2b-ollama"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 9.0,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 86.1,
+                "summary": {
+                  "changed_fraction": 0.3122,
+                  "regions": 252,
+                  "threshold": 0.4979,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "infer",
+                "required": true,
+                "status": "failed",
+                "ms": 77683.2,
+                "summary": {},
+                "error": "The model hit its output limit before finishing (it was still reasoning)."
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "skipped",
+                "ms": null,
+                "summary": {},
+                "error": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pair": "08644.png",
+      "cdvqa_change_ratio_question": {
+        "id": 32445,
+        "type": "change_ratio",
+        "question": "What is the percentage of changed areas?",
+        "answer": "10_to_20"
+      },
+      "detector": {
+        "changed_percent": 23.71,
+        "matches_served_evidence": true,
+        "bucket": "20_to_30",
+        "regions": 392,
+        "threshold": 0.5036,
+        "threshold_source": "otsu"
+      },
+      "truth_from_labels": {
+        "changed_percent": 13.66,
+        "bucket": "10_to_20"
+      },
+      "mask_vs_labels": {
+        "iou": 0.194,
+        "precision": 0.256,
+        "recall": 0.444
+      },
+      "other_cdvqa_questions_for_this_pair": [
+        {
+          "id": 32427,
+          "type": "increase_or_not",
+          "question": "Did the regions of low vegetation increase?",
+          "answer": "no"
+        },
+        {
+          "id": 32428,
+          "type": "increase_or_not",
+          "question": "Have the regions of water increased?",
+          "answer": "no"
+        },
+        {
+          "id": 32429,
+          "type": "increase_or_not",
+          "question": "Have the regions of buildings increased?",
+          "answer": "yes"
+        },
+        {
+          "id": 32430,
+          "type": "increase_or_not",
+          "question": "Have the areas of playgrounds increased?",
+          "answer": "no"
+        },
+        {
+          "id": 32431,
+          "type": "decrease_or_not",
+          "question": "Did the regions of non-vegetated ground surface decrease?",
+          "answer": "no"
+        },
+        {
+          "id": 32432,
+          "type": "decrease_or_not",
+          "question": "Did the areas of low vegetation decrease?",
+          "answer": "no"
+        },
+        {
+          "id": 32433,
+          "type": "decrease_or_not",
+          "question": "Have the regions of water decreased?",
+          "answer": "yes"
+        },
+        {
+          "id": 32434,
+          "type": "decrease_or_not",
+          "question": "Did the regions of buildings decrease?",
+          "answer": "no"
+        }
+      ],
+      "replies": {
+        "detect": {
+          "request_id": "e90a8ed26ed0477ea1b3137602fd6681",
+          "status": "ok",
+          "task_type": "change_detect",
+          "answer": "Yes: about 23.7% of the area covered by both images changed (392 separate regions). The largest change is about 3,681 pixels, in the bottom-right of the image.",
+          "message": null,
+          "model": {
+            "id": "cva-otsu-change",
+            "version": null,
+            "adapted": false,
+            "is_mock": false,
+            "description": "Classical change detector (change vector analysis + Otsu threshold). Not an AI model: it shows where pixel values changed, not why."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.2371,
+            "changed_pixels": 62147,
+            "valid_pixels": 262144,
+            "region_count": 392,
+            "largest_regions": [
+              {
+                "pixels": 3681,
+                "area_m2": null,
+                "position": "bottom-right"
+              },
+              {
+                "pixels": 3427,
+                "area_m2": null,
+                "position": "top"
+              },
+              {
+                "pixels": 3021,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2712,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2243,
+                "area_m2": null,
+                "position": "centre"
+              }
+            ],
+            "threshold": 0.5036,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<400820 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "e90a8ed26ed0477ea1b3137602fd6681",
+            "started_at": "2026-12-10T11:50:03.585016+00:00",
+            "total_ms": 682.8,
+            "query": "Has anything changed?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_detect",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_existence",
+              "matched": "has anything change",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_detect",
+              "modality": "optical_rgb",
+              "selected": "cva-otsu-change",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": true,
+                  "reason": "supports change_detect on optical_rgb"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              }
+            ],
+            "inference": null,
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 2.5,
+                "summary": {
+                  "task_type": "change_detect",
+                  "rule": "change_existence",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 33.9,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.1,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 124.3,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 247.7,
+                "summary": {
+                  "changed_fraction": 0.2371,
+                  "regions": 392,
+                  "threshold": 0.5036,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 262.0,
+                "summary": {
+                  "caveats": 6
+                },
+                "error": null
+              }
+            ]
+          }
+        },
+        "cdvqa_change_ratio": {
+          "request_id": "a1d05198961242ca93bf834edff50f2b",
+          "status": "ok",
+          "task_type": "change_detect",
+          "answer": "About 23.7% of the area covered by both images changed (392 separate regions). The largest change is about 3,681 pixels, in the bottom-right of the image.",
+          "message": null,
+          "model": {
+            "id": "cva-otsu-change",
+            "version": null,
+            "adapted": false,
+            "is_mock": false,
+            "description": "Classical change detector (change vector analysis + Otsu threshold). Not an AI model: it shows where pixel values changed, not why."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.2371,
+            "changed_pixels": 62147,
+            "valid_pixels": 262144,
+            "region_count": 392,
+            "largest_regions": [
+              {
+                "pixels": 3681,
+                "area_m2": null,
+                "position": "bottom-right"
+              },
+              {
+                "pixels": 3427,
+                "area_m2": null,
+                "position": "top"
+              },
+              {
+                "pixels": 3021,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2712,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2243,
+                "area_m2": null,
+                "position": "centre"
+              }
+            ],
+            "threshold": 0.5036,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<400820 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "a1d05198961242ca93bf834edff50f2b",
+            "started_at": "2026-12-10T11:50:04.268859+00:00",
+            "total_ms": 374.2,
+            "query": "What is the percentage of changed areas?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_detect",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_amount",
+              "matched": "percentage",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_detect",
+              "modality": "optical_rgb",
+              "selected": "cva-otsu-change",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": true,
+                  "reason": "supports change_detect on optical_rgb"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_detect"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              }
+            ],
+            "inference": null,
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 0.1,
+                "summary": {
+                  "task_type": "change_detect",
+                  "rule": "change_amount",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 24.4,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 19.0,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 203.6,
+                "summary": {
+                  "changed_fraction": 0.2371,
+                  "regions": 392,
+                  "threshold": 0.5036,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 126.0,
+                "summary": {
+                  "caveats": 6
+                },
+                "error": null
+              }
+            ]
+          }
+        },
+        "describe": {
+          "request_id": "72afc69602b84d0e9a57bd89ebb80f94",
+          "status": "ok",
+          "task_type": "change_describe",
+          "answer": "In Image 1, there are visible buildings and roads; in Image 2, new structures appear in the bottom-right and top-right areas, along with a more prominent road in the bottom-right, suggesting recent construction or infrastructure development. Additionally, some areas show changes in land use, likely due to new development or road expansion, with distinct differences in the layout of buildings and open space between the two images.\n\nMeasured by the change map: about 23.7% of the area covered by both images changed (392 separate regions).",
+          "message": null,
+          "model": {
+            "id": "qwen3-vl-2b-ollama",
+            "version": "0635d9d857d4",
+            "adapted": false,
+            "is_mock": false,
+            "description": "Qwen3-VL-2B (Thinking variant, Q4_K_M), a general vision-language model used zero-shot. Not adapted to remote sensing."
+          },
+          "caveats": [
+            "Change map from a classical detector (no AI model): it shows where pixel values changed, not why. Seasons, crops, clouds and shadows also count as change.",
+            "Explanation from a general vision-language model used zero-shot (not trained on remote sensing). Verify important details.",
+            "Acquisition dates unknown: the first uploaded image was treated as the earlier one.",
+            "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+            "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+            "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+          ],
+          "preview_png_base64": null,
+          "evidence": {
+            "before": null,
+            "after": null,
+            "order_from": "upload order",
+            "changed_fraction": 0.2371,
+            "changed_pixels": 62147,
+            "valid_pixels": 262144,
+            "region_count": 392,
+            "largest_regions": [
+              {
+                "pixels": 3681,
+                "area_m2": null,
+                "position": "bottom-right"
+              },
+              {
+                "pixels": 3427,
+                "area_m2": null,
+                "position": "top"
+              },
+              {
+                "pixels": 3021,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2712,
+                "area_m2": null,
+                "position": "top-right"
+              },
+              {
+                "pixels": 2243,
+                "area_m2": null,
+                "position": "centre"
+              }
+            ],
+            "threshold": 0.5036,
+            "threshold_source": "otsu",
+            "pixel_area_m2": null,
+            "change_map_png_base64": "<400820 base64 chars omitted>"
+          },
+          "trace": {
+            "request_id": "72afc69602b84d0e9a57bd89ebb80f94",
+            "started_at": "2026-12-10T11:50:04.643060+00:00",
+            "total_ms": 40600.0,
+            "query": "What changed between these images?",
+            "requested_task": "auto",
+            "file_count": 2,
+            "interpretation": {
+              "outcome": "task",
+              "task_type": "change_describe",
+              "unsupported_reason": null,
+              "source": "rules",
+              "rule": "change_wording",
+              "matched": "changed",
+              "message": null
+            },
+            "validation": {
+              "valid": true,
+              "modality": "optical_rgb",
+              "errors": [],
+              "warnings": [
+                "Image 1: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Image 2: PNG/JPEG accepted in benchmark mode. It has no map coordinates, so there is no map view and no area in km².",
+                "Neither image has map coordinates. They are the same size, so we assume they are already aligned pixel for pixel.",
+                "Acquisition date unknown for at least one image, so we cannot confirm they were taken at different times."
+              ]
+            },
+            "routing": {
+              "capability": "change_describe",
+              "modality": "optical_rgb",
+              "selected": "qwen3-vl-2b-ollama",
+              "candidates": [
+                {
+                  "id": "qwen3-vl-2b-ollama",
+                  "accepted": true,
+                  "reason": "supports change_describe on optical_rgb"
+                },
+                {
+                  "id": "cva-otsu-change",
+                  "accepted": false,
+                  "reason": "cannot do change_describe"
+                },
+                {
+                  "id": "mock-vlm",
+                  "accepted": false,
+                  "reason": "cannot do change_describe"
+                }
+              ]
+            },
+            "routes": [
+              {
+                "capability": "change_detect",
+                "modality": "optical_rgb",
+                "selected": "cva-otsu-change",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": true,
+                    "reason": "supports change_detect on optical_rgb"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_detect"
+                  }
+                ]
+              },
+              {
+                "capability": "change_describe",
+                "modality": "optical_rgb",
+                "selected": "qwen3-vl-2b-ollama",
+                "candidates": [
+                  {
+                    "id": "qwen3-vl-2b-ollama",
+                    "accepted": true,
+                    "reason": "supports change_describe on optical_rgb"
+                  },
+                  {
+                    "id": "cva-otsu-change",
+                    "accepted": false,
+                    "reason": "cannot do change_describe"
+                  },
+                  {
+                    "id": "mock-vlm",
+                    "accepted": false,
+                    "reason": "cannot do change_describe"
+                  }
+                ]
+              }
+            ],
+            "inference": {
+              "model_id": "qwen3-vl-2b-ollama",
+              "model_version": "0635d9d857d4",
+              "prompt": "These are two satellite images of the same area. Image 1 is the earlier one, image 2 the later one.\nAn automatic change detector (not an AI model) found that about 23.7% of the area changed, in 392 separate regions; the largest are in the bottom-right, top, top-right of the image.\nThe user asks: What changed between these images?\nDescribe what changed between image 1 and image 2 in 2-4 sentences, for example new buildings or roads, cleared land, or differences in water and vegetation. Describe only changes you can see. If the differences look seasonal (crops, vegetation, water level), say so. Do not give numbers, areas or percentages.",
+              "finish_reason": "stop",
+              "reasoning_chars": 3519,
+              "waited_for_model_s": 0.0,
+              "timings": {
+                "wall_s": 39.752,
+                "load_s": 0.127,
+                "prompt_eval_s": 0.191,
+                "generation_s": 31.004,
+                "prompt_tokens": 2213,
+                "output_tokens": 912
+              }
+            },
+            "steps": [
+              {
+                "name": "interpret",
+                "required": true,
+                "status": "ok",
+                "ms": 0.5,
+                "summary": {
+                  "task_type": "change_describe",
+                  "rule": "change_wording",
+                  "source": "rules"
+                },
+                "error": null
+              },
+              {
+                "name": "validate",
+                "required": true,
+                "status": "ok",
+                "ms": 22.1,
+                "summary": {
+                  "valid": true,
+                  "modalities": [
+                    "optical_rgb",
+                    "optical_rgb"
+                  ],
+                  "warnings": 4
+                },
+                "error": null
+              },
+              {
+                "name": "route",
+                "required": true,
+                "status": "ok",
+                "ms": 0.0,
+                "summary": {
+                  "selected": [
+                    "cva-otsu-change",
+                    "qwen3-vl-2b-ollama"
+                  ]
+                },
+                "error": null
+              },
+              {
+                "name": "align",
+                "required": true,
+                "status": "ok",
+                "ms": 18.0,
+                "summary": {
+                  "grid": [
+                    512,
+                    512
+                  ],
+                  "bands": 3,
+                  "order_from": "upload order",
+                  "before": null,
+                  "after": null
+                },
+                "error": null
+              },
+              {
+                "name": "detect",
+                "required": true,
+                "status": "ok",
+                "ms": 204.3,
+                "summary": {
+                  "changed_fraction": 0.2371,
+                  "regions": 392,
+                  "threshold": 0.5036,
+                  "threshold_source": "otsu"
+                },
+                "error": null
+              },
+              {
+                "name": "infer",
+                "required": true,
+                "status": "ok",
+                "ms": 40103.8,
+                "summary": {
+                  "wall_s": 39.752,
+                  "waited_s": 0.0
+                },
+                "error": null
+              },
+              {
+                "name": "integrate",
+                "required": true,
+                "status": "ok",
+                "ms": 246.1,
+                "summary": {
+                  "caveats": 7
+                },
+                "error": null
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

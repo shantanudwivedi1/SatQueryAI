@@ -37,7 +37,7 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R3.1 | Accept two spatially corresponding images from different dates | Pair validator + `align_pair` (tested on a real 2019/2025 Sentinel-2 pair) | M1 | ✅ | ✅ | — |
-| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (end to end in the web UI: change_detect from the map, change_describe with the VLM; tested on a real Sentinel-2 pair; not benchmarked on CDVQA yet, M6) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
+| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (end to end in the web UI: change_detect from the map, change_describe with the VLM; tested on a real Sentinel-2 pair and 3 real CDVQA pairs, where agreement with expert labels was poor: IoU 0.19–0.34, 0/3 ratio buckets (M5.4); no CDVQA score yet, M6) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
 | R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | ✅ (change-map overlay, Before/After views and largest-regions table in the web UI, M5.3; tabs instead of a swipe view) | ✅ | — |
 
 ## R4. Cross-modal (optical/MS + SAR)
@@ -69,7 +69,7 @@ the gap is stated honestly.
 | R6.2 | PNG/JPEG only where benchmarks permit | M1 | ✅ | ✅ | — |
 | R6.3 | Single optical or SAR | M1, M7 | 🟡 (accepted and validated; no analysis yet) | 🟡 | Single SAR image: tools only (dB, water mask); the VLM is not trained on SAR and its SAR answers carry a caveat |
 | R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (accepted and validated; no analysis yet) | ✅ | — |
-| R6.5 | Bi-temporal pairs | M1, M5 | ✅ (validated, aligned and analysed end to end: GeoTIFF pairs, and same-size PNG pairs in benchmark mode with areas in pixels) | ✅ | Real CDVQA/SECOND pairs not run yet (image licence unverified) |
+| R6.5 | Bi-temporal pairs | M1, M5 | ✅ (validated, aligned and analysed end to end: GeoTIFF pairs, and same-size PNG pairs in benchmark mode with areas in pixels; run on 3 real CDVQA pairs, M5.4) | ✅ | — |
 
 ## R7. Evaluation
 

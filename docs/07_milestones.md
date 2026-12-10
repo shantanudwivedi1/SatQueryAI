@@ -97,7 +97,7 @@ Split into four parts (plan reviewed 2026-11-28):
 - **M5.1** classical change detector, tool only. **Done (commit `342644d`)**; results in `results/m5/README.md`.
 - **M5.2** backend wiring: new frozen routing set first, then interpreter, registry, router, orchestrator, `evidence` in the reply. **Done (commit `053041c`**; frozen set `4ee881b`); see [M5.2 report](milestones/M5.2_report.md). Routing 87.5 % initial (untuned).
 - **M5.3** frontend: before/after slots, pair validation, change-map overlay and statistics. **Done (commit `ebe16ca`)**; see [M5.3 report](milestones/M5.3_report.md).
-- **M5.4** verification and M5 report. **Done, except acceptance test 2** (CDVQA demo: the CDVQA repository has no images; they come from SECOND, which states no licence, so they were not downloaded; the PNG-pair path the demo needs exists and is tested); see [M5.4 report](milestones/M5.4_report.md).
+- **M5.4** verification and M5 report. **Done** (all three acceptance tests ran; on 3 real CDVQA pairs the detector's change ratio missed the reference bucket 3/3 and mask IoU was 0.19–0.34: an honest negative result); see [M5.4 report](milestones/M5.4_report.md).
 
 Build: `change` tools: histogram matching between dates → change vector
 analysis (CVA) magnitude → Otsu threshold → morphological clean-up →
