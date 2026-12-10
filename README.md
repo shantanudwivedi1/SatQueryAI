@@ -3,11 +3,13 @@
 An agentic vision-language assistant for multimodal remote-sensing analysis
 (ISRO Smart India Hackathon, Problem Statement 26167).
 
-> **Status (2026-12-05): working MVP core.** Done: M0–M4 (validation, model
-> registry, agentic orchestrator with `POST /api/analyze`, web UI), M4.5
-> (sign-up/login) and M5.1 (classical change detector). Next: M5.2–M5.4
-> (two-image change analysis), then M6 (benchmarks), M7 (optical + radar),
-> M8 (remote-sensing fine-tuning). Runs entirely on a MacBook Air M1 (8 GB) at
+> **Status (2026-12-10): working MVP core with two-image change analysis.**
+> Done: M0–M4 (validation, model registry, agentic orchestrator with
+> `POST /api/analyze`, web UI), M4.5 (sign-up/login) and M5 (two-image change
+> analysis: classical change detector, backend wiring, web UI, verification;
+> see [M5.4 report](docs/milestones/M5.4_report.md)). The CDVQA demo is still
+> open: the SECOND images it needs have no verified licence (the PNG-pair path is ready). Next: M6 (benchmarks),
+> M7 (optical + radar), M8 (remote-sensing fine-tuning). Runs entirely on a MacBook Air M1 (8 GB) at
 > zero cost. Plan: [docs/07_milestones.md](docs/07_milestones.md). Honest
 > status of every requirement:
 > [docs/00_compliance_checklist.md](docs/00_compliance_checklist.md).

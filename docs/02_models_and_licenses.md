@@ -37,7 +37,7 @@ needed for a subset fine-tune).
 |---|---|---|---|
 | A few real Sentinel-1/2 scenes (from the BigEarthNet subset or Copernicus Browser, free) | Demo inputs, integration tests | < 100 MB | Copernicus data: free and open |
 | RSVQA-LR (Zenodo 6344334) | M6: 300 test questions | Full LR archive if small; size checked first | **Unknown**, check Zenodo record |
-| CDVQA (GitHub YZHJessica/CDVQA) | M5 demo pairs, M6: 300 test questions | Test split only if separable | **Unknown**, read LICENSE |
+| CDVQA (GitHub YZHJessica/CDVQA) | M5 demo pairs, M6: 300 test questions | Test split only if separable | Questions/answers (JSON): **Apache-2.0** (LICENSE read 2026-12-10). **Images are not in the repo**: they come from SECOND, **no licence stated** (see SECOND row) |
 | VRSBench (HF xiang709/VRSBench) | M6: 100 captions + 200 closed-form QA | Test annotations + only the needed images | CC-BY-4.0 *reported* |
 | BigEarthNet subset: **GFM-Bench/BigEarthNet** on Hugging Face (S1 VV/VH + 12 S2 bands, 19 classes) | M7 demo pairs, M8 training | ~14k patches via streaming, stored as float16 ≈ 2–4 GB | **Unknown**, check card. Fallback: GEO-Bench m-bigearthnet (6.5 GB, CDLA-P-1.0, **S2 only**, which would break the fusion study) or selected tiles of BigEarthNet v2 |
 
@@ -120,8 +120,8 @@ to the `TaskSpec` schema, used when the rules are not confident.
 | BigEarthNet v2 / reBEN (S1 + S2, 549,488 pairs) | Fusion fine-tune, R1 + R4 | **Unknown**, check Zenodo/bigearth.net; CORINE label terms may also apply | Very large; start with a subset |
 | RSVQA-LR (Sentinel-2, NL) / RSVQA-HR (15 cm aerial, USA) | VQA eval + optional LoRA training | **Unknown**: Zenodo records exist, one page says "unlicensed" | HR is large |
 | VRSBench (29,614 images, captions, 52k refs, 123k QA) | Caption / grounding / VQA eval + LoRA training | CC-BY-4.0 **reported** (NeurIPS supplement) | Open VQA uses a GPT-based judge in the paper |
-| CDVQA (2,968 pairs, ~122k QA) | Change-VQA eval + LoRA training | **Unknown**: GitHub repo has a LICENSE file, not read yet | Aerial RGB PNG pairs |
-| LEVIR-CD / SECOND | Change-detection model | **Unknown** | See leakage note |
+| CDVQA (2,968 pairs, ~122k QA) | Change-VQA eval + LoRA training | Q/A JSON: **Apache-2.0** (read 2026-12-10); images from SECOND: **not verified** | Aerial RGB PNG pairs, no georeference |
+| LEVIR-CD / SECOND | Change-detection model | LEVIR-CD: **unknown**. SECOND: **not verified**. The official page https://captain-whu.github.io/SCD/ states no licence or terms (checked 2026-12-10); its GitHub repo `CAPTAIN-WHU/SCD` has an unfilled Apache-2.0 template covering the web page and code, and the data is on Google Drive outside the repo. Do not download until the authors confirm | See leakage note |
 
 ## 3. About "BigEarthNet.txt"
 

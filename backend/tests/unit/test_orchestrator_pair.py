@@ -7,6 +7,7 @@ which records what it was sent; the real model is tested in test_change_real.py.
 import base64
 from dataclasses import replace
 
+import numpy as np
 import pytest
 
 from satquery.agent.gate import InferenceGate
@@ -165,6 +166,47 @@ def test_different_seasons_get_a_caveat(make_raster, settings):
     paths = pair(make_raster, before_name="s_20190330.tif", after_name="s_20251228.tif")
     response = run(paths, "Has anything changed?", registry, settings)
     assert any("different times of year" in c for c in response.caveats)
+
+
+# --- Benchmark PNG pairs (no map coordinates), e.g. CDVQA/SECOND (M5.4) ----------------------------
+
+
+def test_benchmark_png_pair_reports_pixels_not_area(make_raster, settings):
+    registry, fake = registry_with()
+    rng = np.random.default_rng(0)
+    before_data = rng.normal(120, 12, (3, 256, 256)).clip(0, 255)
+    after_data = before_data.copy()
+    after_data[:, 100:140, 60:120] = np.array([30, 160, 40])[:, None, None]  # 40 x 60 px
+    png = {"driver": "PNG", "crs": None, "width": 256, "height": 256}
+    paths = [
+        make_raster("before.png", data=before_data, **png),
+        make_raster("after.png", data=after_data, **png),
+    ]
+    files = [(str(p), p.name) for p in paths]
+
+    refused = analyze(
+        files, "How much has changed?", registry, settings=settings, gate=InferenceGate()
+    )
+    assert refused.status == AnalyzeStatus.INVALID_INPUT  # PNG only in benchmark mode
+    assert refused.evidence is None
+
+    response = analyze(
+        files,
+        "How much has changed?",
+        registry,
+        benchmark_mode=True,
+        settings=settings,
+        gate=InferenceGate(),
+    )
+    assert response.status == AnalyzeStatus.OK, response.message
+    assert response.evidence.changed_fraction == pytest.approx(40 * 60 / 256**2, abs=0.002)
+    region = response.evidence.largest_regions[0]
+    assert region.area_m2 is None  # no map coordinates: no m² / km²
+    assert region.pixels == pytest.approx(40 * 60, rel=0.05)
+    assert "pixels" in response.answer and "km²" not in response.answer
+    assert response.evidence.order_from == "upload order"
+    assert any("assume they are already aligned" in c for c in response.caveats)
+    assert fake.requests == []
 
 
 # --- Refusals ---------------------------------------------------------------------------------------

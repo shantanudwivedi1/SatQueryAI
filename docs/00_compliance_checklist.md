@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-12-05 (M0–M5.3 committed, incl. M4.5 authentication; two-image change analysis works end to end in the web UI): the web UI uploads an image, shows the backend's validation and preview, sends the request to `POST /api/analyze` and shows the answer, caveats and trace ([M4 report](milestones/M4_report.md)). No change or fusion analysis yet.
+> As of 2026-12-10 (M0–M5.4, incl. M4.5 authentication): the web UI analyses one image (question or description) or two images of the same area from different dates (change detected by a classical detector, optionally described by the VLM), and shows the answer, caveats, change map and trace ([M5.3 report](milestones/M5.3_report.md), [M5.4 report](milestones/M5.4_report.md)). No optical–SAR fusion analysis yet (M7); no benchmark numbers yet (M6).
 
 ## R1. Remote-sensing adaptation
 
@@ -57,8 +57,8 @@ the gap is stated honestly.
 | R5.3 | Validate inputs | Validation module, called by the orchestrator's `validate` step | M1, M3 | ✅ | ✅ | — |
 | R5.4 | Select specialist tools | Router: registry lookup by capability + modality, every candidate with a reason | M3 | ✅ (only one real model to choose so far) | ✅ | Few tools to choose between (one per capability) |
 | R5.5 | Structured execution | Executor: ordered steps, required/optional, skipped steps, statuses | M3 | ✅ | ✅ | Sequential only |
-| R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | 🟡 (answer + caveats from one model; multi-tool integration comes with M5/M7) | ✅ | — |
-| R5.7 | Visual + textual evidence | Overlays + answer text | M4, M5, M7 | 🟡 (answer text + image preview in the UI; overlays come with M5/M7) | ✅ | — |
+| R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | 🟡 (two-image analysis combines the change detector's measurements with the VLM's description and adds consistency caveats, M5; optical–SAR integration comes with M7) | ✅ | — |
+| R5.7 | Visual + textual evidence | Overlays + answer text | M4, M5, M7 | 🟡 (answer text + image preview; change-map overlay and largest-regions table for two images, M5.3; SAR/fusion overlays come with M7) | ✅ | — |
 | R5.8 | Observable execution trace | Trace JSON + UI timeline | M3, M4 | ✅ (trace in every reply; step timeline, decisions and timings shown in the UI) | ✅ | — |
 
 ## R6. Supported inputs
@@ -69,7 +69,7 @@ the gap is stated honestly.
 | R6.2 | PNG/JPEG only where benchmarks permit | M1 | ✅ | ✅ | — |
 | R6.3 | Single optical or SAR | M1, M7 | 🟡 (accepted and validated; no analysis yet) | 🟡 | Single SAR image: tools only (dB, water mask); the VLM is not trained on SAR and its SAR answers carry a caveat |
 | R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (accepted and validated; no analysis yet) | ✅ | — |
-| R6.5 | Bi-temporal pairs | M1, M5 | 🟡 (accepted and validated; no analysis yet) | ✅ | — |
+| R6.5 | Bi-temporal pairs | M1, M5 | ✅ (validated, aligned and analysed end to end: GeoTIFF pairs, and same-size PNG pairs in benchmark mode with areas in pixels) | ✅ | Real CDVQA/SECOND pairs not run yet (image licence unverified) |
 
 ## R7. Evaluation
 
