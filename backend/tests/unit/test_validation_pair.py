@@ -124,3 +124,17 @@ def test_pair_in_different_utm_zones_still_overlaps(make_raster):
 def test_pair_blocked_when_an_image_has_errors(make_raster, make_file):
     r = run(PairMode.BITEMPORAL, make_raster("a.tif"), make_file("b.tif", b"junk"))
     assert pair_level(r, "pair") == Level.ERROR
+
+
+def test_realignment_note_names_the_image_that_is_moved(make_raster):
+    """The radar image is moved onto the optical one, whichever was uploaded first."""
+    optical = make_raster("o_20250101.tif", count=4, dtype="uint16")
+    radar = make_raster(
+        "s_20250102.tif", count=2, dtype="float32", descriptions=["VV", "VH"], crs="EPSG:32643",
+        origin=(858_000.0, 1_932_000.0), width=300, height=300, pixel=30.0,
+    )  # fmt: skip
+    for pair in ((optical, radar), (radar, optical)):
+        text = " ".join(c.message for c in run(PairMode.OPTICAL_SAR, *pair).pair.checks)
+        assert "the radar image will be reprojected onto the optical one" in text
+        assert "the radar image will be resampled" in text
+        assert "second image" not in text

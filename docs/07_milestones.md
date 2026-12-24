@@ -130,7 +130,7 @@ full-test numbers except as context, labelled as such.
 - **M7.1** tools only: indices, Lee filter, radar water map, per-pixel comparison on valid pixels, caveats. **Done**; see [M7.1 report](milestones/M7.1_report.md). On the one local real pair the two water maps overlap with IoU 0.917 (agreement, not accuracy). The radar vegetation map is experimental and agrees only modestly with the optical one (IoU 0.400, kappa 0.37).
 - **M7.2** backend: sensor-aware rules, comparison steps, `optical_sar` in the reply; no language model. **Done**; see [M7.2 report](milestones/M7.2_report.md). Frozen set `29b8c5f`: 64/68 routes on the first, untuned run; 30/30 input cases.
 - **M7.3** web UI: "Optical + radar" mode, maps with legend, area tables, warnings. **Done**; see [M7.3 report](milestones/M7.3_report.md).
-- **Next (proposed, as in M5):** M7.4 verification and report.
+- **M7.4** verification and closing report. **Done, M7 closed**: acceptance test met on two real pairs. On the second (Brahmaputra, 2016-08-12, chosen without looking) the water overlap falls to 0.683 and the radar vegetation map takes rough water for plants; settings not tuned. See [M7.4 report](milestones/M7.4_report.md).
 
 Build: SAR tools (dB, Lee filter, VV/VH ratio, Otsu water mask); optical tools
 (NDVI, NDWI); a fusion integrator that compares them per pixel (agree / optical-only /

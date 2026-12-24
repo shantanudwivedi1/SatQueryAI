@@ -62,7 +62,7 @@ def _modality_checks(mode: PairMode, a: Modality, b: Modality) -> list[Check]:
 
 
 def _geometry_checks(
-    src_a: DatasetReader, src_b: DatasetReader
+    src_a: DatasetReader, src_b: DatasetReader, mode: PairMode
 ) -> tuple[list[Check], float | None]:
     geo_a, geo_b = is_georeferenced(src_a), is_georeferenced(src_b)
 
@@ -95,6 +95,12 @@ def _geometry_checks(
             )
         ], None
 
+    # Which image is moved: always the radar one, or the later date; never "the second upload".
+    moved, kept = (
+        ("the radar image", "the optical one")
+        if mode == PairMode.OPTICAL_SAR
+        else ("one image", "the other")
+    )
     checks = []
     iou, _ = box_iou(tuple(src_a.bounds), bounds_in(src_b, src_a.crs))
     if iou == 0:
@@ -126,8 +132,8 @@ def _geometry_checks(
             _check(
                 "crs",
                 Level.OK,
-                f"Different map projections ({src_a.crs} vs {src_b.crs}); the second image will "
-                "be reprojected onto the first.",
+                f"Different map projections ({src_a.crs} vs {src_b.crs}); {moved} will be "
+                f"reprojected onto {kept}.",
             )
         )
 
@@ -139,7 +145,7 @@ def _geometry_checks(
                 _check(
                     "resolution",
                     Level.WARNING,
-                    f"Pixel sizes differ ({pa:g} m vs {pb:g} m); the second image will be resampled.",
+                    f"Pixel sizes differ ({pa:g} m vs {pb:g} m); {moved} will be resampled.",
                 )
             )
     return checks, round(iou, 4)
@@ -197,7 +203,7 @@ def validate_pair(
     info_a, info_b = report_a.info, report_b.info
     assert info_a is not None and info_b is not None
     checks = _modality_checks(mode, info_a.modality, info_b.modality)
-    geometry, iou = _geometry_checks(src_a, src_b)
+    geometry, iou = _geometry_checks(src_a, src_b, mode)
     checks += geometry
     checks += _date_checks(mode, info_a.acquired, info_b.acquired)
     return PairReport(mode=mode, checks=checks, overlap_iou=iou)

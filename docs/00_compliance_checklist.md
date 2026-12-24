@@ -45,7 +45,7 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R4.1 | Accept co-registered optical + SAR | Pair validator + `align_pair` (real S1/S2 pair across UTM zones; water-mask IoU 0.90) | M1 | ✅ | ✅ | Tested on Sentinel-1/2 only |
-| R4.2 | Extract complementary information | NDVI/NDWI + SAR dB/Lee/water mask; agreement map | M7 | 🟡 (works in the web UI; run on one real pair, radar vegetation map experimental; [M7.1 report](milestones/M7.1_report.md), [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
+| R4.2 | Extract complementary information | NDVI/NDWI + SAR dB/Lee/water mask; agreement map | M7 | 🟡 (works in the web UI; run on two real pairs, water overlap 0.92 and 0.68, radar vegetation map experimental and weak ([M7.4 report](milestones/M7.4_report.md)); [M7.1 report](milestones/M7.1_report.md), [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
 | R4.3 | Genuine multimodal processing, contribution of each shown | Fused classifier + S2/S1/fused ablation | M8 | ❌ | ✅ | Classifier trained on 120×120 BigEarthNet-style patches; other sensors are out of scope |
 
 ## R5. Agentic orchestration
@@ -68,7 +68,7 @@ the gap is stated honestly.
 | R6.1 | GeoTIFF/TIFF | M1 | ✅ | ✅ | — |
 | R6.2 | PNG/JPEG only where benchmarks permit | M1 | ✅ | ✅ | — |
 | R6.3 | Single optical or SAR | M1, M7 | 🟡 (accepted and validated; no analysis yet) | 🟡 | Single SAR image: tools only (dB, water mask); the VLM is not trained on SAR and its SAR answers carry a caveat |
-| R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (validated and analysed end to end in the web UI, for water and vegetation; one real pair; [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
+| R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (validated and analysed end to end in the web UI, for water and vegetation; two real pairs; [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
 | R6.5 | Bi-temporal pairs | M1, M5 | ✅ (validated, aligned and analysed end to end: GeoTIFF pairs, and same-size PNG pairs in benchmark mode with areas in pixels; run on 3 real CDVQA pairs, M5.4) | ✅ | — |
 
 ## R7. Evaluation

@@ -13,8 +13,11 @@ An agentic vision-language assistant for multimodal remote-sensing analysis
 > results are weak: RSVQA-LR 50.7 % (n=300), VRSBench VQA 66.5 % (n=200), CDVQA
 > 8.3 % for the full pipeline against 26.7 % for the model alone (n=300). Always
 > giving the most common answer would score 56.7 %, 58.5 % and 47.3 %. See the
-> [evaluation report](results/EVALUATION_REPORT.md). Next:
-> M7 (optical + radar), M8 (remote-sensing fine-tuning). Runs entirely on a MacBook Air M1 (8 GB) at
+> [evaluation report](results/EVALUATION_REPORT.md). M7 (optical + radar) works in the
+> web UI: it measures water and vegetation per sensor and shows where they agree. On two real
+> pairs the water maps overlap 0.92 (calm lake) and 0.68 (river in the monsoon); this is agreement,
+> not accuracy, and the radar vegetation map is experimental and weak
+> ([M7.4 report](docs/milestones/M7.4_report.md)). Next: M8 (remote-sensing fine-tuning). Runs entirely on a MacBook Air M1 (8 GB) at
 > zero cost. Plan: [docs/07_milestones.md](docs/07_milestones.md). Honest
 > status of every requirement:
 > [docs/00_compliance_checklist.md](docs/00_compliance_checklist.md).

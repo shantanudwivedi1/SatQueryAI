@@ -1,0 +1,224 @@
+{
+  "inputs": {
+    "s2": {
+      "file": "s2_assam_2016-08-12.tif",
+      "sha256": "632210970ac9c614001a6a426637ca81a64ca8d9bee06f2306bb430882309a04",
+      "crs": "EPSG:32646",
+      "size": [
+        460,
+        512
+      ],
+      "pixel_m": 10.0,
+      "nodata": null,
+      "ACQUISITION_DATE": "2016-08-12",
+      "LICENSE": "Copernicus Sentinel data, free and open",
+      "SCENE_ID": "S2A_MSIL2A_20160812T041552_R090_T46REQ_20210212T132947",
+      "SOURCE": "sentinel-2-l2a via Microsoft Planetary Computer",
+      "AREA_OR_POINT": "Area"
+    },
+    "s1": {
+      "file": "s1_assam_2016-08-12.tif",
+      "sha256": "ffebefe9fadcc5470b8adb3c7a099933e9b60a92dac29a15cd63a5588af81a4d",
+      "crs": "EPSG:32646",
+      "size": [
+        460,
+        512
+      ],
+      "pixel_m": 10.0,
+      "nodata": -32768.0,
+      "ACQUISITION_DATE": "2016-08-12",
+      "LICENSE": "CC-BY-4.0",
+      "SCENE_ID": "S1A_IW_GRDH_1SDV_20160812T234622_20160812T234651_012574_013B43_rtc",
+      "SOURCE": "sentinel-1-rtc via Microsoft Planetary Computer",
+      "AREA_OR_POINT": "Area"
+    },
+    "scl": {
+      "file": "scl_assam_2016-08-12.tif",
+      "sha256": "6588692140ea72ef6adfff9179b4768f3da3e80fc8c98747ab00f9aeaa7f00cd"
+    }
+  },
+  "config": {
+    "max_pixels": 4194304,
+    "min_valid_pixels": 1024,
+    "ndwi_water": 0.0,
+    "ndvi_vegetation": 0.3,
+    "lee_window": 7,
+    "looks": 4.4,
+    "sar_otsu_range_db": [
+      -20.0,
+      -13.0
+    ],
+    "sar_water_fallback_db": -15.0,
+    "rvi_vegetation": 0.5,
+    "sar_building_db": -5.0,
+    "min_region_px": 16
+  },
+  "pixels_total": 235520,
+  "cloud_mask_share": 0.0064,
+  "scl_classes": {
+    "0": 512,
+    "2": 8476,
+    "3": 120,
+    "4": 15890,
+    "5": 69080,
+    "6": 108220,
+    "7": 32346,
+    "8": 844,
+    "9": 32
+  },
+  "runs": {
+    "no_mask": {
+      "pixels_compared": 235520,
+      "sar_threshold_db": -15.0,
+      "sar_threshold_source": "fixed",
+      "sar_otsu_db": -12.03,
+      "offset_suspected": false,
+      "water": {
+        "km2": {
+          "not_compared": 0.0,
+          "both": 8.266,
+          "optical_only": 3.721,
+          "sar_only": 0.108,
+          "neither": 11.457,
+          "sar_without_optical": 0.0,
+          "optical_without_sar": 0.0
+        },
+        "optical_km2": 11.987,
+        "radar_km2": 8.374,
+        "overlap_iou": 0.6834,
+        "agreement_fraction": 0.8374,
+        "kappa": 0.6765
+      },
+      "vegetation_experimental": {
+        "km2": {
+          "not_compared": 0.0,
+          "both": 3.939,
+          "optical_only": 0.329,
+          "sar_only": 8.722,
+          "neither": 10.563,
+          "sar_without_optical": 0.0,
+          "optical_without_sar": 0.0
+        },
+        "optical_km2": 4.268,
+        "radar_km2": 12.66,
+        "overlap_iou": 0.3032,
+        "agreement_fraction": 0.6157,
+        "kappa": 0.2665
+      },
+      "caveats": [
+        "Radar 'water' means a smooth surface: runways, wide roads, flat bare soil and radar shadow can look the same. Rough or plant-covered water can be missed.",
+        "The radar vegetation map is experimental: its limits are not calibrated on labelled data, and it can confuse plants with built-up or rough ground. Prefer the optical vegetation map where the optical image is clear.",
+        "No cloud mask was given, so clouds and their shadows in the optical image are not excluded.",
+        "The radar values did not split clearly into water and land, so a fixed limit of -15 dB was used."
+      ],
+      "water_medians": {
+        "both": {
+          "ndwi": 0.129,
+          "vv_db": -17.04
+        },
+        "optical_only": {
+          "ndwi": 0.117,
+          "vv_db": -12.3
+        },
+        "sar_only": {
+          "ndwi": -0.048,
+          "vv_db": -15.95
+        },
+        "neither": {
+          "ndwi": -0.244,
+          "vv_db": -7.3
+        }
+      }
+    },
+    "cloud_mask": {
+      "pixels_compared": 234012,
+      "sar_threshold_db": -15.0,
+      "sar_threshold_source": "fixed",
+      "sar_otsu_db": -12.03,
+      "offset_suspected": false,
+      "water": {
+        "km2": {
+          "not_compared": 0.117,
+          "both": 8.233,
+          "optical_only": 3.654,
+          "sar_only": 0.107,
+          "neither": 11.408,
+          "sar_without_optical": 0.034,
+          "optical_without_sar": 0.0
+        },
+        "optical_km2": 11.887,
+        "radar_km2": 8.34,
+        "overlap_iou": 0.6865,
+        "agreement_fraction": 0.8393,
+        "kappa": 0.6801
+      },
+      "vegetation_experimental": {
+        "km2": {
+          "not_compared": 0.055,
+          "both": 3.915,
+          "optical_only": 0.327,
+          "sar_only": 8.65,
+          "neither": 10.509,
+          "sar_without_optical": 0.096,
+          "optical_without_sar": 0.0
+        },
+        "optical_km2": 4.242,
+        "radar_km2": 12.565,
+        "overlap_iou": 0.3036,
+        "agreement_fraction": 0.6164,
+        "kappa": 0.2672
+      },
+      "caveats": [
+        "Radar 'water' means a smooth surface: runways, wide roads, flat bare soil and radar shadow can look the same. Rough or plant-covered water can be missed.",
+        "The radar vegetation map is experimental: its limits are not calibrated on labelled data, and it can confuse plants with built-up or rough ground. Prefer the optical vegetation map where the optical image is clear.",
+        "The radar values did not split clearly into water and land, so a fixed limit of -15 dB was used.",
+        "0.6% of the area has no usable data in at least one image and is left out of the comparison."
+      ],
+      "water_medians": {
+        "both": {
+          "ndwi": 0.129,
+          "vv_db": -17.05
+        },
+        "optical_only": {
+          "ndwi": 0.118,
+          "vv_db": -12.28
+        },
+        "sar_only": {
+          "ndwi": -0.048,
+          "vv_db": -15.94
+        },
+        "neither": {
+          "ndwi": -0.244,
+          "vv_db": -7.3
+        }
+      }
+    }
+  },
+  "diagnosis_after_the_fact": {
+    "water_only_optical_share_with_vv_-15_to_-13_db": 0.413,
+    "vegetation_only_radar_share_on_optical_water": 0.33,
+    "radar_water_pixels_under_flagged_cloud": 212,
+    "radar_water_pixels_where_the_cloud_layer_is_missing": 127,
+    "flagged_cloud_pixels": 996,
+    "note": "By eye the flagged cloud pixels are mostly edges of bright sandbanks; no cloud is visible. This pair is not a test of radar under clouds.",
+    "water_overlap_with_other_radar_limits": {
+      "-17.0": 0.3496,
+      "-13.0": 0.7965,
+      "-12.0": 0.8199
+    }
+  },
+  "app": {
+    "Is there water?": {
+      "status": "ok",
+      "reply": "Yes: both the optical and the radar image show water. The optical image shows 11.99 km² (50.9%) of water and the radar image 8.37 km² (35.6%), as a share of the area both cover. The optical image shows more."
+    },
+    "Compare the two sensors": {
+      "status": "ok",
+      "reply": "Water: both show water on 8.27 km²; only optical on 3.72 km² (mostly top); only radar on 0.11 km² (mostly bottom-left and centre). The two maps overlap by 0.68 (1 = identical, 0 = no overlap). Vegetation: both show vegetation on 3.94 km²; only optical on 0.33 km² (mostly bottom-right and bottom-left); only radar on 8.72 km² (mostly bottom). The two maps overlap by 0.30 (1 = identical, 0 = no overlap)."
+    },
+    "Is the area flooded?": {
+      "status": "needs_clarification",
+      "reply": "One optical and one radar image can show where there is water, but not whether it is flooding or normal water. Ask 'Where is the water?', or compare two dates from the same sensor type."
+    }
+  }
+}
