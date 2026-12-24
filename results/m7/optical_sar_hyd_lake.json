@@ -1,0 +1,283 @@
+{
+  "inputs": {
+    "optical": {
+      "file": "s2_hyd_lake_2025-12-13.tif",
+      "sha256": "cc05d8437e0cf0caf2646b1f03ef172b9be7328755c9b5b9b6b12d5dc485afd0",
+      "scene": "S2B_43QHV_20251213_1_L2A",
+      "date": "2025-12-13",
+      "date_source": "tag",
+      "crs": "EPSG:32643",
+      "size": [
+        509,
+        508
+      ],
+      "pixel_m": 10.0,
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08"
+      ],
+      "nodata": 0.0,
+      "licence": "Copernicus Sentinel data, free and open"
+    },
+    "radar": {
+      "file": "s1_hyd_lake_2026-01-11.tif",
+      "sha256": "f7f63fe25dee282960039d926295e439da9c6bf65eb02f48568366aa786885e1",
+      "scene": "S1A_IW_GRDH_1SDV_20260111T003859_20260111T003924_062712_07DD09_rtc",
+      "date": "2026-01-11",
+      "date_source": "tag",
+      "crs": "EPSG:32644",
+      "size": [
+        506,
+        505
+      ],
+      "pixel_m": 10.0,
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "nodata": -32768.0,
+      "licence": "CC-BY-4.0"
+    }
+  },
+  "grid": {
+    "size": [
+      509,
+      508
+    ],
+    "crs": "EPSG:32643"
+  },
+  "config": {
+    "max_pixels": 4194304,
+    "min_valid_pixels": 1024,
+    "ndwi_water": 0.0,
+    "ndvi_vegetation": 0.3,
+    "lee_window": 7,
+    "looks": 4.4,
+    "sar_otsu_range_db": [
+      -20.0,
+      -13.0
+    ],
+    "sar_water_fallback_db": -15.0,
+    "rvi_vegetation": 0.5,
+    "sar_building_db": -5.0,
+    "min_region_px": 16
+  },
+  "pixels_total": 258572,
+  "pixels_compared": 253222,
+  "pixels_without_radar": 5350,
+  "pixels_without_optical": 0,
+  "sar_threshold_db": -15.0,
+  "sar_threshold_source": "fixed",
+  "sar_otsu_db": -10.87,
+  "water_km2_on_compared_area": {
+    "optical": 4.278,
+    "radar": 3.998
+  },
+  "water": {
+    "counts": {
+      "not_compared": 5350,
+      "both": 39582,
+      "optical_only": 3199,
+      "sar_only": 396,
+      "neither": 210045,
+      "sar_without_optical": 0,
+      "optical_without_sar": 0
+    },
+    "area_km2": {
+      "not_compared": 0.535,
+      "both": 3.958,
+      "optical_only": 0.32,
+      "sar_only": 0.04,
+      "neither": 21.005,
+      "sar_without_optical": 0.0,
+      "optical_without_sar": 0.0
+    },
+    "iou": 0.9167,
+    "agreement_fraction": 0.9858,
+    "kappa": 0.9481,
+    "share_of_radar_confirmed_by_optical": 0.9901,
+    "share_of_optical_found_by_radar": 0.9252
+  },
+  "vegetation_experimental": {
+    "counts": {
+      "not_compared": 3650,
+      "both": 46277,
+      "optical_only": 30080,
+      "sar_only": 39209,
+      "neither": 137656,
+      "sar_without_optical": 0,
+      "optical_without_sar": 1700
+    },
+    "area_km2": {
+      "not_compared": 0.365,
+      "both": 4.628,
+      "optical_only": 3.008,
+      "sar_only": 3.921,
+      "neither": 13.766,
+      "sar_without_optical": 0.0,
+      "optical_without_sar": 0.17
+    },
+    "iou": 0.4004,
+    "agreement_fraction": 0.7264,
+    "kappa": 0.3717,
+    "share_of_radar_confirmed_by_optical": 0.5413,
+    "share_of_optical_found_by_radar": 0.6061
+  },
+  "vegetation_km2_on_compared_area": {
+    "optical": 7.636,
+    "radar": 8.549
+  },
+  "medians_by_class": {
+    "both_water": {
+      "pixels": 39582,
+      "ndwi": 0.23,
+      "ndvi": -0.068,
+      "vv_db": -18.817,
+      "share_within_2px_of_agreed_water": 1.0
+    },
+    "optical_only": {
+      "pixels": 3199,
+      "ndwi": 0.136,
+      "ndvi": 0.008,
+      "vv_db": -12.421,
+      "share_within_2px_of_agreed_water": 0.704
+    },
+    "sar_only": {
+      "pixels": 396,
+      "ndwi": -0.268,
+      "ndvi": 0.175,
+      "vv_db": -15.522,
+      "share_within_2px_of_agreed_water": 0.316
+    },
+    "neither": {
+      "pixels": 210045,
+      "ndwi": -0.235,
+      "ndvi": 0.203,
+      "vv_db": -4.463,
+      "share_within_2px_of_agreed_water": 0.005
+    }
+  },
+  "radar_vs_ndvi_vegetation_on_land": {
+    "note": "separation: 0.5 = no better than chance, 1.0 = perfect",
+    "rvi_median_vegetation": 0.672,
+    "rvi_median_other": 0.487,
+    "vv_minus_vh_db_median_vegetation": 6.948,
+    "vv_minus_vh_db_median_other": 8.578,
+    "rvi_separation": 0.659
+  },
+  "sensitivity": [
+    {
+      "variant": "as configured",
+      "sar_threshold_db": -15.0,
+      "threshold_source": "fixed",
+      "water_iou": 0.9167
+    },
+    {
+      "variant": "fixed -13 dB",
+      "sar_threshold_db": -13.0,
+      "threshold_source": "fixed",
+      "water_iou": 0.9233
+    },
+    {
+      "variant": "fixed -15 dB",
+      "sar_threshold_db": -15.0,
+      "threshold_source": "fixed",
+      "water_iou": 0.9167
+    },
+    {
+      "variant": "fixed -17 dB",
+      "sar_threshold_db": -17.0,
+      "threshold_source": "fixed",
+      "water_iou": 0.8558
+    },
+    {
+      "variant": "NDWI > -0.1",
+      "sar_threshold_db": -15.0,
+      "threshold_source": "fixed",
+      "water_iou": 0.7708
+    },
+    {
+      "variant": "NDWI > 0.1",
+      "sar_threshold_db": -15.0,
+      "threshold_source": "fixed",
+      "water_iou": 0.9308
+    }
+  ],
+  "vegetation_sensitivity": [
+    {
+      "variant": "as configured",
+      "iou": 0.4004,
+      "agreement_fraction": 0.7264,
+      "kappa": 0.3717,
+      "share_of_radar_confirmed_by_optical": 0.5413,
+      "share_of_optical_found_by_radar": 0.6061
+    },
+    {
+      "variant": "index > 0.4",
+      "iou": 0.4064,
+      "agreement_fraction": 0.721,
+      "kappa": 0.3719,
+      "share_of_radar_confirmed_by_optical": 0.5313,
+      "share_of_optical_found_by_radar": 0.6337
+    },
+    {
+      "variant": "index > 0.6",
+      "iou": 0.3713,
+      "agreement_fraction": 0.7286,
+      "kappa": 0.3489,
+      "share_of_radar_confirmed_by_optical": 0.5519,
+      "share_of_optical_found_by_radar": 0.5316
+    },
+    {
+      "variant": "index > 0.7",
+      "iou": 0.3076,
+      "agreement_fraction": 0.7234,
+      "kappa": 0.2893,
+      "share_of_radar_confirmed_by_optical": 0.5564,
+      "share_of_optical_found_by_radar": 0.4075
+    },
+    {
+      "variant": "VV < -7 dB",
+      "iou": 0.247,
+      "agreement_fraction": 0.7276,
+      "kappa": 0.2452,
+      "share_of_radar_confirmed_by_optical": 0.5974,
+      "share_of_optical_found_by_radar": 0.2963
+    },
+    {
+      "variant": "VV < -3 dB",
+      "iou": 0.4047,
+      "agreement_fraction": 0.6816,
+      "kappa": 0.3368,
+      "share_of_radar_confirmed_by_optical": 0.4812,
+      "share_of_optical_found_by_radar": 0.718
+    },
+    {
+      "variant": "no VV limit",
+      "iou": 0.3943,
+      "agreement_fraction": 0.6562,
+      "kappa": 0.3068,
+      "share_of_radar_confirmed_by_optical": 0.4568,
+      "share_of_optical_found_by_radar": 0.7424
+    }
+  ],
+  "registration": {
+    "note": "not applied; the image border is left out, so IoU differs slightly",
+    "iou_unshifted": 0.917,
+    "best_shift_px_right_down": [
+      1,
+      1
+    ],
+    "iou_best": 0.9209
+  },
+  "caveats": [
+    "The optical image (2025-12-13) and the radar image (2026-01-11) are 29 days apart. Water level, plants and fields can change in that time, so a disagreement does not show that one sensor is wrong.",
+    "Radar 'water' means a smooth surface: runways, wide roads, flat bare soil and radar shadow can look the same. Rough or plant-covered water can be missed.",
+    "The radar vegetation map is experimental: its limits are not calibrated on labelled data, and it can confuse plants with built-up or rough ground. Prefer the optical vegetation map where the optical image is clear.",
+    "No cloud mask was given, so clouds and their shadows in the optical image are not excluded.",
+    "The radar values did not split clearly into water and land, so a fixed limit of -15 dB was used.",
+    "2.1% of the area has no usable data in at least one image and is left out of the comparison."
+  ]
+}

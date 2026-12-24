@@ -127,6 +127,9 @@ each clearly marked **"zero-shot, subset of n=…"**. No comparison with publish
 full-test numbers except as context, labelled as such.
 
 ### M7 — Optical–SAR analysis (deterministic)
+- **M7.1** tools only: indices, Lee filter, radar water map, per-pixel comparison on valid pixels, caveats. **Done**; see [M7.1 report](milestones/M7.1_report.md). On the one local real pair the two water maps overlap with IoU 0.917 (agreement, not accuracy). The radar vegetation map is experimental and agrees only modestly with the optical one (IoU 0.400, kappa 0.37).
+- **Next (proposed, as in M5):** M7.2 backend wiring, M7.3 web UI, M7.4 verification and report.
+
 Build: SAR tools (dB, Lee filter, VV/VH ratio, Otsu water mask); optical tools
 (NDVI, NDWI); a fusion integrator that compares them per pixel (agree / optical-only /
 SAR-only) and reports where each modality adds information (e.g. clouds in

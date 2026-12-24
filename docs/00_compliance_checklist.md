@@ -45,7 +45,7 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R4.1 | Accept co-registered optical + SAR | Pair validator + `align_pair` (real S1/S2 pair across UTM zones; water-mask IoU 0.90) | M1 | ✅ | ✅ | Tested on Sentinel-1/2 only |
-| R4.2 | Extract complementary information | NDVI/NDWI + SAR dB/Lee/water mask; agreement map | M7 | ❌ | ✅ | — |
+| R4.2 | Extract complementary information | NDVI/NDWI + SAR dB/Lee/water mask; agreement map | M7 | 🟡 (tools built and run on one real pair, not in the app yet, [M7.1 report](milestones/M7.1_report.md)) | ✅ | — |
 | R4.3 | Genuine multimodal processing, contribution of each shown | Fused classifier + S2/S1/fused ablation | M8 | ❌ | ✅ | Classifier trained on 120×120 BigEarthNet-style patches; other sensors are out of scope |
 
 ## R5. Agentic orchestration
