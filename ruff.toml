@@ -1,0 +1,4 @@
+# Settings for scripts/. The backend has its own in backend/pyproject.toml.
+line-length = 100
+target-version = "py312"
+src = ["backend"]

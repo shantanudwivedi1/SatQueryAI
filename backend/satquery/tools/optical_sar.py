@@ -228,7 +228,7 @@ def compare_optical_sar(
     crs: CRS | None = None,
     config: OpticalSarConfig = OpticalSarConfig(),
 ) -> OpticalSarResult:
-    """Map water and vegetation per sensor and compare the water maps pixel by pixel.
+    """Map water and vegetation per sensor and compare the maps pixel by pixel.
 
     green/red/nir: reflectance in any common scale (the ratios cancel it), WITHOUT an additive
     offset. vv/vh: calibrated backscatter, linear or dB. cloud_mask: True = optical unusable.
@@ -264,6 +264,13 @@ def compare_optical_sar(
             f"Only {common_pixels} pixels have usable data in both images; at least "
             f"{config.min_valid_pixels} are needed."
         )
+    if vh_power is not None:
+        usable_vh = int((common & np.isfinite(vh_power)).sum())
+        if usable_vh < config.min_valid_pixels:
+            raise OpticalSarInputError(
+                f"The radar image's VH band has only {usable_vh} usable pixels in the compared area; "
+                f"at least {config.min_valid_pixels} are needed. Remove the band or use another file."
+            )
     middle = float(np.median(to_db(vv_power[sar_valid])))
     if not -35 <= middle <= 10:
         raise OpticalSarInputError(

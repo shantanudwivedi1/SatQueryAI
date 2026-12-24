@@ -1,6 +1,6 @@
 """M2 review: does repeated inference leak memory or reload the model?
 
-Run from the repository root (Ollama running):
+Run from the repository root (Ollama running; macOS only, uses sysctl):
 
     uv run --project backend python scripts/m2_memory_check.py
 
@@ -30,9 +30,7 @@ def rss_mb(pid_filter: str) -> float:
     total = 0
     for line in out.splitlines():
         pid, rss, cmd = line.split(None, 2)
-        if pid_filter == "self" and int(pid) == os.getpid():
-            total += int(rss)
-        elif pid_filter != "self" and pid_filter in cmd:
+        if int(pid) == os.getpid() if pid_filter == "self" else pid_filter in cmd:
             total += int(rss)
     return round(total / 1024, 1)
 

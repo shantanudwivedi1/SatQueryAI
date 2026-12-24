@@ -56,6 +56,7 @@ class AuthStore:
     def __init__(self, path: Path) -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.touch(mode=0o600)  # a new file is readable by its owner only
         with closing(self._connect()) as db, db:
             db.executescript(_SCHEMA)
 

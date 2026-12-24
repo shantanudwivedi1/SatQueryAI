@@ -113,7 +113,7 @@ export function ImagePanel(props: Props) {
                 <Badge variant="secondary">{MODALITY_LABELS[info.modality]}</Badge>
                 <span className="text-muted-foreground">
                   {info.width}×{info.height} px · {info.band_count} band(s) · {info.dtype}
-                  {info.pixel_size ? ` · ${info.pixel_size[0]} m pixels` : ''}
+                  {info.pixel_size ? ` · ${info.pixel_size[0]}${info.crs === 'EPSG:4326' ? '°' : ' m'} pixels` : ''}
                   {info.acquired ? ` · ${info.acquired}` : ''}
                 </span>
               </>

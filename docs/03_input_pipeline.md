@@ -1,5 +1,9 @@
 # Input Validation and Geospatial Preprocessing
 
+> **Design document.** Built: formats, single-image and pair checks, sensor detection, alignment, previews.
+> **Not built:** tiling, cloud fraction, phase-correlation checks, saturation check. Large images are refused for
+> pair analysis (2048 × 2048 px) instead of tiled. Rotated or flipped images are refused for pairs.
+
 **Why this module matters:** most wrong answers in remote sensing come from bad
 inputs, not bad models: mismatched CRS, a SAR file treated as RGB, two dates that
 don't overlap, 16-bit reflectance fed to a model expecting 0–255. This module

@@ -51,3 +51,13 @@ def test_invalid_mode_rejected(make_raster):
         "/api/validate", data={"mode": "nonsense"}, files=upload(make_raster("a.tif"))
     )
     assert response.status_code == 422
+
+
+def test_the_client_filename_is_only_a_label(make_raster):
+    data = make_raster("rgb.tif").read_bytes()
+    for name in ("a" * 300 + ".tif", "../../etc/x.tif", "a\x00b.tif"):
+        response = client.post("/api/validate", files=[("files", (name, data, "image/tiff"))])
+        assert response.status_code == 200, name
+        body = response.json()
+        assert body["valid"] is True
+        assert "/" not in body["images"][0]["info"]["filename"]

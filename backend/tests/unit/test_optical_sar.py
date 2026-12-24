@@ -268,6 +268,12 @@ def test_unusable_inputs_are_refused():
         compare_optical_sar(**(s | {"vv": s["vv"] * 1e5}))  # raw, uncalibrated values
 
 
+def test_an_empty_vh_band_is_refused_with_a_message():
+    s = scene()
+    with pytest.raises(OpticalSarInputError, match="VH band"):
+        compare_optical_sar(**(s | {"vh": np.zeros_like(s["vh"])}))
+
+
 def test_aligned_files_in_different_map_zones(make_raster):
     """Through real files and align_pair, including pixels the radar does not cover."""
     s = scene()

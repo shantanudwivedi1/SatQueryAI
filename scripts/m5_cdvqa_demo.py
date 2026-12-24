@@ -30,6 +30,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+
 from satquery.agent.orchestrator import analyze
 from satquery.core.config import REPO_ROOT
 from satquery.registry.registry import ModelRegistry

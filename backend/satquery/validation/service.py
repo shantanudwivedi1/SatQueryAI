@@ -48,12 +48,12 @@ def validate_inputs(
                     try:
                         png = render_preview(src, report.info.modality)
                         report.preview_png_base64 = base64.b64encode(png).decode()
-                    except (RasterioError, ValueError) as exc:
+                    except (RasterioError, ValueError):
                         report.checks.append(
                             Check(
                                 name="preview",
                                 level=Level.WARNING,
-                                message=f"Preview could not be made: {exc}",
+                                message="A preview could not be made from this file.",
                             )
                         )
             reports.append(report)

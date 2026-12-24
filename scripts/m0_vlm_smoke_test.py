@@ -1,6 +1,6 @@
 """M0: measure Qwen3-VL-2B (via Ollama) on real Sentinel-2 crops.
 
-Not part of the application. Standard library only:
+Not part of the application. macOS only (uses ps, sysctl and sips). Standard library only:
 
     uv run --no-project --python 3.12 python scripts/m0_vlm_smoke_test.py
 
@@ -34,7 +34,7 @@ PROMPTS = {
 
 def ollama_rss_mb() -> float:
     """Total resident memory (MB) of all processes whose command contains 'ollama'."""
-    out = subprocess.run(["ps", "-A", "-o", "rss=,command="], capture_output=True, text=True)
+    out = subprocess.run(["ps", "-A", "-o", "rss=,command="], capture_output=True, text=True, check=True)
     total_kb = sum(
         int(line.split(None, 1)[0])
         for line in out.stdout.splitlines()
@@ -44,7 +44,7 @@ def ollama_rss_mb() -> float:
 
 
 def swap_used_mb() -> float:
-    out = subprocess.run(["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True).stdout
+    out = subprocess.run(["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True, check=True).stdout
     # e.g. "total = 2048.00M  used = 1093.25M  free = 954.75M  (encrypted)"
     used = out.split("used =")[1].split()[0]
     return float(used.rstrip("M"))
@@ -89,9 +89,8 @@ def chat(images: list[Path], prompt: str) -> dict:
     )
     swap_before = swap_used_mb()
     t0 = time.perf_counter()
-    with PeakMemory() as mem:
-        with urllib.request.urlopen(req, timeout=900) as resp:
-            data = json.loads(resp.read())
+    with PeakMemory() as mem, urllib.request.urlopen(req, timeout=900) as resp:
+        data = json.loads(resp.read())
     wall = time.perf_counter() - t0
     ns = 1e9
     eval_s = data.get("eval_duration", 0) / ns
@@ -121,7 +120,7 @@ def resized(path: Path, max_side: int) -> Path:
 
 def ollama_ps() -> str:
     exe = "/Applications/Ollama.app/Contents/Resources/ollama"
-    return subprocess.run([exe, "ps"], capture_output=True, text=True).stdout
+    return subprocess.run([exe, "ps"], capture_output=True, text=True, check=True).stdout
 
 
 def main() -> None:

@@ -9,7 +9,7 @@ Results: results/m6/<benchmark>[_vlm_only].jsonl (+ .runs.jsonl with git commit,
 Re-running continues where it stopped. Ollama must be running.
 
 --smoke N: a quick check on N questions per type that are NOT in the frozen subsets
-(written to --out, default the scratch folder you pass). Used to test the pipeline end to
+(written to the file given with --out). Used to test the pipeline end to
 end without seeing any frozen-subset answer.
 """
 

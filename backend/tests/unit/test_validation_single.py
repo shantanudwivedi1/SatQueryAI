@@ -1,6 +1,7 @@
 """Single-image validation: bad inputs give the right error or warning."""
 
 import numpy as np
+import rasterio
 
 from satquery.core.schemas import Level, Modality
 from satquery.validation.single import validate_image
@@ -154,3 +155,53 @@ def test_date_from_filename(make_raster):
 def test_impossible_date_in_filename_is_ignored(make_raster):
     report = run(make_raster("scene_20259999.tif"))
     assert report.info.acquired is None
+
+
+# --- Files that must be refused with a message, never a crash (release review) ---------------
+
+
+def test_a_file_that_points_to_another_file_is_refused(make_raster, make_file):
+    """A VRT is text naming other files. Named .tif, it must not make the server read them."""
+    server_file = make_raster("server_only.tif", count=1)
+    vrt = (
+        '<VRTDataset rasterXSize="64" rasterYSize="64"><VRTRasterBand dataType="Byte" band="1">'
+        f'<SimpleSource><SourceFilename relativeToVRT="0">{server_file}</SourceFilename>'
+        "<SourceBand>1</SourceBand></SimpleSource></VRTRasterBand></VRTDataset>"
+    )
+    with rasterio.open(make_file("plain.vrt", vrt.encode())) as src:
+        assert src.read().any()  # the attack file itself works; only our check stops it
+    report = run(make_file("innocent.tif", vrt.encode()))
+    assert level_of(report, "readable") == Level.ERROR
+    assert report.info is None
+
+
+def test_cut_off_tiff_is_reported(make_raster, make_file):
+    whole = make_raster("whole.tif", width=512, height=512).read_bytes()
+    report = run(make_file("half.tif", whole[: len(whole) // 2]))
+    assert level_of(report, "readable") == Level.ERROR
+
+
+def test_complex_radar_is_refused(make_raster):
+    data = np.full((1, 64, 64), 1 + 1j)
+    report = run(make_raster("slc.tif", count=1, dtype="complex64", data=data))
+    assert any("SLC" in c.message and c.level == Level.ERROR for c in report.checks)
+
+
+def test_too_many_bands_are_refused(make_raster):
+    report = run(make_raster("many.tif", count=21))
+    assert level_of(report, "bands") == Level.ERROR
+
+
+def test_projection_without_a_place_on_earth_is_refused(make_raster):
+    report = run(make_raster("local.tif", crs='LOCAL_CS["site grid",UNIT["metre",1]]'))
+    assert level_of(report, "georeference") == Level.ERROR
+
+
+def test_nan_counts_as_missing_even_when_not_declared(make_raster):
+    data = np.full((3, 64, 64), np.nan)
+    assert (
+        level_of(run(make_raster("nan.tif", dtype="float32", data=data)), "nodata") == Level.ERROR
+    )
+    data[:, :, 32:] = 0.2
+    report = run(make_raster("half_nan.tif", dtype="float32", data=data))
+    assert report.info.nodata_fraction == 0.5

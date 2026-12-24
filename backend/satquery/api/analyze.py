@@ -1,7 +1,7 @@
 """POST /api/analyze: ask a question about an image, or ask for a description.
 
-Example (repository root, backend running):
-    curl -F files=@data/samples/m1/s2_hyd_lake_2025-12-13.tif \
+Example (repository root, backend running, logged in with `curl -c "$HOME/.satquery-cookies"`):
+    curl -b "$HOME/.satquery-cookies" -F files=@data/samples/m1/s2_hyd_lake_2025-12-13.tif \
          -F "query=Is there a large water body?" http://127.0.0.1:8000/api/analyze
 
 Concurrency: this route is `async`, but all blocking work (saving the upload,
@@ -11,9 +11,6 @@ while a request waits for, or uses, the model. The one-at-a-time rule for model
 calls is enforced by agent.gate inside that worker thread.
 """
 
-import shutil
-import tempfile
-from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
@@ -21,6 +18,7 @@ from starlette.concurrency import run_in_threadpool
 
 from satquery.agent.orchestrator import analyze
 from satquery.agent.schemas import AnalyzeResponse, RequestedTask
+from satquery.api.uploads import saved_uploads
 from satquery.core.schemas import Modality
 from satquery.registry import get_registry
 from satquery.registry.registry import ModelRegistry
@@ -41,14 +39,7 @@ def _run(
     registry: ModelRegistry,
 ) -> AnalyzeResponse:
     """Blocking part, executed in a worker thread."""
-    with tempfile.TemporaryDirectory(prefix="satquery_") as tmp:
-        saved: list[tuple[str, str]] = []
-        for i, upload in enumerate(uploads):
-            original = Path(upload.filename or f"upload_{i}").name  # never trust client paths
-            target = Path(tmp) / f"{i}_{original}"
-            with target.open("wb") as out:
-                shutil.copyfileobj(upload.file, out)
-            saved.append((str(target), original))
+    with saved_uploads(uploads) as saved:
         return analyze(
             saved,
             query,

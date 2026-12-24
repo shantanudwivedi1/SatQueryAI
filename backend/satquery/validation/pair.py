@@ -5,7 +5,13 @@ from datetime import date
 from rasterio.io import DatasetReader
 
 from satquery.core.schemas import Check, ImageReport, Level, Modality, PairMode, PairReport
-from satquery.geo.raster import bounds_in, box_iou, is_georeferenced, pixel_size
+from satquery.geo.raster import (
+    bounds_in,
+    box_iou,
+    is_georeferenced,
+    is_north_up,
+    pixel_size,
+)
 
 MIN_IOU = 0.10  # below this the pair is rejected
 FULL_IOU = 0.90  # below this we warn that only the overlap is analysed
@@ -92,6 +98,16 @@ def _geometry_checks(
                 "overlap",
                 Level.ERROR,
                 "Only one of the two images has map coordinates, so they cannot be lined up.",
+            )
+        ], None
+
+    if not (is_north_up(src_a) and is_north_up(src_b)):
+        return [
+            _check(
+                "overlap",
+                Level.ERROR,
+                "At least one image is rotated or flipped on the map, so the two cannot be lined up "
+                "reliably. Export both north-up and try again.",
             )
         ], None
 

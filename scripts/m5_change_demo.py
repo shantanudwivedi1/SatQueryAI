@@ -2,7 +2,7 @@
 
     PYTHONPATH=backend uv run --project backend python scripts/m5_change_demo.py
 
-(PYTHONPATH is needed while macOS hides the editable-install .pth file; see M0 report.)
+(PYTHONPATH makes the import work even where the editable install is not picked up; see M0 report.)
 
 Uses data/samples/m1/s2_periurban_2019-03-30.tif and ..._2025-12-28.tif
 (from scripts/m1_fetch_real_samples.py). Writes:

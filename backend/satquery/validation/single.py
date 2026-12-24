@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 import numpy as np
-from rasterio.errors import RasterioIOError
+from rasterio.errors import RasterioError, RasterioIOError
 from rasterio.io import DatasetReader
 from rasterio.warp import transform_bounds
 
@@ -88,6 +88,17 @@ def check_file(path: str, filename: str, benchmark_mode: bool) -> list[Check]:
     return checks
 
 
+class UnknownProjectionError(ValueError):
+    """The file has a projection that cannot be placed on Earth."""
+
+
+def _lonlat_bounds(src: DatasetReader) -> tuple[float, float, float, float]:
+    try:
+        return tuple(transform_bounds(src.crs, "EPSG:4326", *src.bounds))
+    except Exception as exc:  # GDAL's own error classes are private to rasterio
+        raise UnknownProjectionError(str(src.crs)) from exc
+
+
 def describe(src: DatasetReader, filename: str) -> tuple[ImageInfo, list[Check], np.ma.MaskedArray]:
     """Read facts about an open raster and run the content checks."""
     checks: list[Check] = []
@@ -108,7 +119,7 @@ def describe(src: DatasetReader, filename: str) -> tuple[ImageInfo, list[Check],
         band_descriptions=list(src.descriptions),
         crs=src.crs.to_string() if georef else None,
         pixel_size=pixel_size(src) if georef else None,
-        bounds_wgs84=tuple(transform_bounds(src.crs, "EPSG:4326", *src.bounds)) if georef else None,
+        bounds_wgs84=_lonlat_bounds(src) if georef else None,
         nodata=src.nodata,
         nodata_fraction=round(nd_fraction, 4),
         value_min=float(values.min()) if values.size else None,
@@ -146,13 +157,7 @@ def describe(src: DatasetReader, filename: str) -> tuple[ImageInfo, list[Check],
     else:
         checks.append(_check("dimensions", Level.OK, f"{src.width}×{src.height} px."))
 
-    # Bands
-    if src.count > MAX_BANDS:
-        checks.append(
-            _check("bands", Level.ERROR, f"{src.count} bands; at most {MAX_BANDS} are supported.")
-        )
-    else:
-        checks.append(_check("bands", Level.OK, f"{src.count} band(s) of {src.dtypes[0]}."))
+    checks.append(_check("bands", Level.OK, f"{src.count} band(s) of {src.dtypes[0]}."))
 
     # Georeferencing
     if georef:
@@ -203,6 +208,23 @@ def describe(src: DatasetReader, filename: str) -> tuple[ImageInfo, list[Check],
     return info, checks, sample
 
 
+def _refused_before_reading(src: DatasetReader) -> Check | None:
+    """Files whose pixels must not be read: too many bands would exhaust memory, and complex
+    numbers (unprocessed radar) fit none of the later steps."""
+    if src.count > MAX_BANDS:
+        return _check(
+            "bands", Level.ERROR, f"{src.count} bands; at most {MAX_BANDS} are supported."
+        )
+    if any("complex" in dtype for dtype in src.dtypes):
+        return _check(
+            "bands",
+            Level.ERROR,
+            "Complex-valued (SLC) radar data is not supported. Use a detected, calibrated "
+            "product, e.g. Sentinel-1 GRD or RTC.",
+        )
+    return None
+
+
 def _value_scale_message(info: ImageInfo) -> str | None:
     """Explain the numeric scale of optical data, which matters for models later."""
     if info.value_max is None:
@@ -250,7 +272,32 @@ def validate_image(
         )
         return ImageReport(checks=checks), None
 
-    info, content_checks, sample = describe(src, filename)
+    if refused := _refused_before_reading(src):
+        src.close()
+        return ImageReport(checks=[*checks, refused]), None
+    try:
+        info, content_checks, sample = describe(src, filename)
+    except RasterioError:  # the header is fine but the pixels are not (e.g. a cut-off upload)
+        src.close()
+        checks.append(
+            _check(
+                "readable",
+                Level.ERROR,
+                "The file opens, but its pixels could not be read. It may be incomplete or corrupt.",
+            )
+        )
+        return ImageReport(checks=checks), None
+    except UnknownProjectionError:
+        src.close()
+        checks.append(
+            _check(
+                "georeference",
+                Level.ERROR,
+                "The map projection could not be converted to longitude/latitude. Save the image "
+                "in a standard (EPSG) projection.",
+            )
+        )
+        return ImageReport(checks=checks), None
     checks.extend(content_checks)
 
     detected, reason = detect_modality(src, sample)

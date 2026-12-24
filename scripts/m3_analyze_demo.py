@@ -2,6 +2,9 @@
 
     uv run --project backend python scripts/m3_analyze_demo.py
 
+Needs a login since M4.5: log in once with curl and pass the value of the `satquery_session`
+cookie in the environment variable SATQUERY_SESSION (see "API" in the README).
+
 Saves each full reply (answer, status, caveats, trace; preview images stripped)
 to results/m3/demo/<case>.json and prints a summary. Also:
 - sends two caption requests AT THE SAME TIME to show they queue for the model;
@@ -10,6 +13,8 @@ to results/m3/demo/<case>.json and prints a summary. Also:
 """
 
 import json
+import os
+import sys
 import threading
 from dataclasses import replace
 from pathlib import Path
@@ -49,7 +54,9 @@ CASES = {
 
 def post(paths: list[Path], data: dict) -> dict:
     files = [("files", (p.name, p.read_bytes(), "application/octet-stream")) for p in paths]
-    response = httpx.post(API, data=data, files=files, timeout=600)
+    session = os.environ.get("SATQUERY_SESSION") or sys.exit("Set SATQUERY_SESSION (see above).")
+    cookies = {"satquery_session": session}
+    response = httpx.post(API, data=data, files=files, cookies=cookies, timeout=600)
     response.raise_for_status()
     body = response.json()
     if body.get("preview_png_base64"):

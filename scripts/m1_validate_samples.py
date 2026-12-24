@@ -4,13 +4,18 @@ Needs the backend running on :8000. Run from the repository root:
 
     uv run --project backend python scripts/m1_validate_samples.py
 
+Needs a login since M4.5: log in once with curl and pass the value of the `satquery_session`
+cookie in the environment variable SATQUERY_SESSION (see "API" in the README).
+
 Writes each JSON report (previews stripped) to results/m1/<case>.json and each
 preview to results/m1/previews/<case>_<n>.png, and prints a short summary.
 """
 
 import base64
 import json
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 API = "http://127.0.0.1:8000/api/validate"
@@ -37,7 +42,8 @@ CASES = {
 
 
 def post(mode: str, files: list[str], fields: dict) -> dict:
-    cmd = ["curl", "-s", "--form-string", f"mode={mode}"]
+    session = os.environ.get("SATQUERY_SESSION") or sys.exit("Set SATQUERY_SESSION (see above).")
+    cmd = ["curl", "-sS", "-b", f"satquery_session={session}", "--fail-with-body", "--form-string", f"mode={mode}"]
     for key, value in fields.items():
         cmd += ["--form-string", f"{key}={value}"]
     for f in files:

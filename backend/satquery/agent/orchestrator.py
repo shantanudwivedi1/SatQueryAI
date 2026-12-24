@@ -1,4 +1,4 @@
-"""The M3 orchestrator: one request -> structured answer + user-safe trace.
+"""The orchestrator: one request -> structured answer + user-safe trace.
 
 Steps (run in order by agent.executor):
   1 interpret  (required)  query + file count -> task, unsupported, or clarification

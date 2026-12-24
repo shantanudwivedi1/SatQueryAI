@@ -13,7 +13,7 @@ import numpy as np
 import rasterio
 from rasterio.crs import CRS
 from rasterio.enums import ColorInterp
-from rasterio.errors import NotGeoreferencedWarning
+from rasterio.errors import NotGeoreferencedWarning, RasterioIOError
 from rasterio.io import DatasetReader
 from rasterio.warp import transform_bounds
 
@@ -29,13 +29,16 @@ def read_sample(src: DatasetReader, max_side: int = 1024) -> np.ma.MaskedArray:
     """Read all bands, downsampled so the longest side is <= max_side.
 
     Used for statistics (value range, nodata fraction) so huge files stay fast.
-    Pixels marked as nodata (or outside the file's mask) come back masked.
+    Pixels marked as nodata (or outside the file's mask) come back masked, and so do
+    NaN and infinite values, which many files use for "no data" without declaring it.
     """
     scale = max(src.width, src.height) / max_side
     if scale > 1:
         shape = (src.count, max(1, round(src.height / scale)), max(1, round(src.width / scale)))
-        return src.read(masked=True, out_shape=shape)
-    return src.read(masked=True)
+        sample = src.read(masked=True, out_shape=shape)
+    else:
+        sample = src.read(masked=True)
+    return np.ma.masked_invalid(sample, copy=False) if sample.dtype.kind == "f" else sample
 
 
 def nodata_fraction(sample: np.ma.MaskedArray) -> float:
@@ -63,6 +66,12 @@ def box_iou(a: Box, b: Box) -> tuple[float, Box | None]:
     area_a = (a[2] - a[0]) * (a[3] - a[1])
     area_b = (b[2] - b[0]) * (b[3] - b[1])
     return inter / (area_a + area_b - inter), (left, bottom, right, top)
+
+
+def is_north_up(src: DatasetReader) -> bool:
+    """True if rows run north to south and columns west to east (no rotation, no flip)."""
+    t = src.transform
+    return t.b == 0 and t.d == 0 and t.a > 0 and t.e < 0
 
 
 _DATE_PATTERNS = [
@@ -129,12 +138,31 @@ def rgb_band_indexes(src: DatasetReader) -> tuple[tuple[int, int, int], bool]:
     return (1, 1, 1), True
 
 
+# How each accepted format starts. GDAL recognises files by content, not by name, and also knows
+# formats that only POINT to other files or web addresses (e.g. VRT). So the format is decided
+# here: otherwise an uploaded "image.tif" could make the server read its own files.
+_SIGNATURES = {
+    b"II*\x00": "GTiff",
+    b"MM\x00*": "GTiff",
+    b"II+\x00": "GTiff",  # BigTIFF
+    b"MM\x00+": "GTiff",
+    b"\x89PNG": "PNG",
+    b"\xff\xd8\xff": "JPEG",
+}
+
+
 def open_raster(path: str) -> DatasetReader:
-    """Open a file read-only. Raises rasterio.errors.RasterioIOError if unreadable.
+    """Open a TIFF, PNG or JPEG read-only. Raises rasterio.errors.RasterioIOError for anything
+    else, and for files that cannot be read.
 
     rasterio warns when a file has no map coordinates; we silence that because the
     validator reports it to the user as a proper check instead.
     """
+    with open(path, "rb") as f:
+        start = f.read(4)
+    driver = next((d for sig, d in _SIGNATURES.items() if start.startswith(sig)), None)
+    if driver is None:
+        raise RasterioIOError("Not a TIFF, PNG or JPEG file.")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", NotGeoreferencedWarning)
-        return rasterio.open(path)
+        return rasterio.open(path, driver=driver)

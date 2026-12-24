@@ -16,7 +16,7 @@ from rasterio.transform import Affine
 from rasterio.warp import reproject
 from rasterio.windows import from_bounds
 
-from satquery.geo.raster import bounds_in, box_iou, is_georeferenced
+from satquery.geo.raster import bounds_in, box_iou, is_georeferenced, is_north_up
 
 
 @dataclass
@@ -56,6 +56,9 @@ def align_pair(
         )
     if not (is_georeferenced(reference) and is_georeferenced(other)):
         raise AlignmentError("Only one of the two images has map coordinates.")
+
+    if not (is_north_up(reference) and is_north_up(other)):
+        raise AlignmentError("Rotated or flipped images cannot be aligned; export them north-up.")
 
     _, overlap = box_iou(tuple(reference.bounds), bounds_in(other, reference.crs))
     if overlap is None:

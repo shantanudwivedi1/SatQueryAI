@@ -29,7 +29,9 @@ results/**/*.npy
 .vscode/
 .idea/
 
-# Secrets
+# Secrets and login data (accounts, session cookies)
+*.db
+*cookies*.txt
 .env
 .env.*
 !.env.example

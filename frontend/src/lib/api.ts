@@ -1,13 +1,11 @@
 // The only place the frontend talks to the backend.
 //
-// API_BASE is empty by default: requests go to "/api/..." on the Vite dev server,
-// which forwards them to FastAPI (see vite.config.ts). Set VITE_API_BASE (e.g. in
-// frontend/.env.local) only if the backend runs somewhere else.
+// Requests go to "/api/..." on the page's own address; the Vite server forwards them to
+// FastAPI (see vite.config.ts; SATQUERY_API_TARGET changes the target). One address for
+// both is required: the login cookie is not sent to another origin.
 //
 // Types mirror backend/satquery/agent/schemas.py and core/schemas.py. Only fields
 // the UI uses are listed; the backend never sends model reasoning text or server paths.
-
-export const API_BASE: string = import.meta.env.VITE_API_BASE ?? ''
 
 // --- Types -------------------------------------------------------------------
 
@@ -201,7 +199,7 @@ export function setSessionExpiredHandler(handler: (() => void) | null) {
 async function request<T>(path: string, init: RequestInit): Promise<T> {
   let response: Response
   try {
-    response = await fetch(`${API_BASE}${path}`, init)
+    response = await fetch(path, init)
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err
     throw new ApiError('Cannot reach the backend. Is it running on port 8000?')

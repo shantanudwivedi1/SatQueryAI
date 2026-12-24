@@ -60,8 +60,10 @@ CASES = [
         Modality.SAR,
         "Is there a water body in this image?",
         "rejected",
-        "SAR input: the VLM card does not list 'sar', so the adapter must refuse it "
-        "before calling the model (the pre-review run showed the VLM misreads SAR false colour).",
+        (
+            "SAR input: the VLM card does not list 'sar', so the adapter must refuse it "
+            "before calling the model (the pre-review run showed the VLM misreads SAR false colour)."
+        ),
     ),
 ]
 

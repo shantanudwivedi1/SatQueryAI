@@ -1,5 +1,9 @@
 # Frontend User Experience
 
+> **Design document.** Built: login, three modes (one image, two dates, optical + radar), validation messages, result
+> with maps in tabs, caveats and trace. **Not built:** chat history, zoom viewer, swipe view, live steps, example gallery,
+> downloads. What exists is described in the M4, M5.3 and M7.3 reports.
+
 Stack: React + TypeScript + Vite + Tailwind CSS + shadcn/ui.
 
 **MVP (revision 2):** one plain canvas/zoom viewer for all inputs. When a CRS

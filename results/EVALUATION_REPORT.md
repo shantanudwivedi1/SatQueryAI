@@ -332,7 +332,9 @@ Details and sources: `docs/02_models_and_licenses.md` (checked 2026-12-10).
 
 ## 9. Reproduce
 
-From the repository folder. No model, network or dataset is needed.
+From the repository folder. No model, network or dataset is needed, but the saved records are.
+They contain third-party benchmark text and are **not in the public repository** (`results/m6/` is
+gitignored), so a fresh clone cannot rebuild this report. The hashes in section 2 identify them.
 
 Rebuild this report:
 
@@ -345,10 +347,6 @@ Check that the committed report matches the saved records (exit code 1 if not):
 ```bash
 PYTHONPATH=backend uv run --project backend python scripts/m6_report.py --check
 ```
-
-If `backend/.venv` hangs because iCloud has offloaded it, put
-`UV_PROJECT_ENVIRONMENT=$HOME/.venvs/satquery-backend` in front of either command to use an environment
-outside iCloud.
 
 The official-toolkit values are read from `results/m6_official_metrics.json`. To redo them, see
 `scripts/m6_official_metrics.py` (needs Java and a 104 MB download, SHA-256

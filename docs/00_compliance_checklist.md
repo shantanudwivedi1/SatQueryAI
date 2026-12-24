@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-12-24 (M0–M6, incl. M4.5 authentication): the web UI analyses one image (question or description) or two images of the same area from different dates (change detected by a classical detector, optionally described by the VLM), and shows the answer, caveats, change map and trace ([M5.3 report](milestones/M5.3_report.md), [M5.4 report](milestones/M5.4_report.md)). It also answers water and vegetation questions about one optical and one radar image from measured maps, without a language model ([M7.3 report](milestones/M7.3_report.md)); zero-shot benchmark subsets measured in M6, with weak results ([evaluation report](../results/EVALUATION_REPORT.md)).
+> As of 2026-12-24 (M0–M7, incl. M4.5 authentication): the web UI analyses one image (question or description) or two images of the same area from different dates (change detected by a classical detector, optionally described by the VLM), and shows the answer, caveats, change map and trace ([M5.3 report](milestones/M5.3_report.md), [M5.4 report](milestones/M5.4_report.md)). It also answers water and vegetation questions about one optical and one radar image from measured maps, without a language model ([M7.3 report](milestones/M7.3_report.md)); zero-shot benchmark subsets measured in M6, with weak results ([evaluation report](../results/EVALUATION_REPORT.md)).
 
 ## R1. Remote-sensing adaptation
 
@@ -55,7 +55,7 @@ the gap is stated honestly.
 | R5.1 | Interpret query | Rule-based interpreter (LLM fallback deferred, ADR-016) | M3 | ✅ (unclear requests get `needs_clarification`, never a guess) | ✅ | — |
 | R5.2 | Classify task | Same; routing accuracy measured | M3 | ✅ (81.7 % initial/untuned; 86.7 % tuned after review fix; 60 author-written frozen examples) | ✅ | Small query set (≈60) |
 | R5.3 | Validate inputs | Validation module, called by the orchestrator's `validate` step | M1, M3 | ✅ | ✅ | — |
-| R5.4 | Select specialist tools | Router: registry lookup by capability + modality, every candidate with a reason | M3 | ✅ (only one real model to choose so far) | ✅ | Few tools to choose between (one per capability) |
+| R5.4 | Select specialist tools | Router: registry lookup by capability + modality, every candidate with a reason | M3 | ✅ (three real entries: one language model, two classical tools) | ✅ | Few tools to choose between (one per capability) |
 | R5.5 | Structured execution | Executor: ordered steps, required/optional, skipped steps, statuses | M3 | ✅ | ✅ | Sequential only |
 | R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | 🟡 (two-image analysis combines the change detector's measurements with the VLM's description and adds consistency caveats, M5; optical–SAR answers are built from the measured maps, [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
 | R5.7 | Visual + textual evidence | Overlays + answer text | M4, M5, M7 | 🟡 (answer text + image preview; change-map overlay and largest-regions table for two images, M5.3; optical–SAR maps with legend and area tables, [M7.3 report](milestones/M7.3_report.md)) | ✅ | — |
@@ -67,7 +67,7 @@ the gap is stated honestly.
 |---|---|---|---|---|---|
 | R6.1 | GeoTIFF/TIFF | M1 | ✅ | ✅ | — |
 | R6.2 | PNG/JPEG only where benchmarks permit | M1 | ✅ | ✅ | — |
-| R6.3 | Single optical or SAR | M1, M7 | 🟡 (accepted and validated; no analysis yet) | 🟡 | Single SAR image: tools only (dB, water mask); the VLM is not trained on SAR and its SAR answers carry a caveat |
+| R6.3 | Single optical or SAR | M1, M7 | 🟡 (a single optical image is analysed; a single SAR image is validated only, and analysed only together with an optical one) | 🟡 | Single SAR image: not analysed; the VLM misreads SAR (M2), so it is never sent to it |
 | R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (validated and analysed end to end in the web UI, for water and vegetation; two real pairs; [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
 | R6.5 | Bi-temporal pairs | M1, M5 | ✅ (validated, aligned and analysed end to end: GeoTIFF pairs, and same-size PNG pairs in benchmark mode with areas in pixels; run on 3 real CDVQA pairs, M5.4) | ✅ | — |
 
@@ -85,4 +85,4 @@ the gap is stated honestly.
 1. VLM is not RS-adapted (R1.3 deferred). R1.1 is met through the fusion classifier.
 2. Benchmarks are evaluated on subsets (R7.1–R7.3 partial).
 3. No grounding (allowed, since captioning covers R2.2).
-4. Single-SAR understanding is tool-based only (R6.3 partial).
+4. A single SAR image is not analysed on its own (R6.3 partial).

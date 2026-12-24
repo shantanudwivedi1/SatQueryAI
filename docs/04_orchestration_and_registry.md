@@ -1,5 +1,8 @@
 # Model Registry and Agentic Orchestration
 
+> **Design document**, with "as built" notes. The real model cards are in
+> [`configs/registry.toml`](../configs/registry.toml); `resnet18-ben-fused` below is a plan for M8 and **does not exist**.
+
 ## 1. Model registry
 
 **Purpose:** a single place that knows which models exist, what they can do,

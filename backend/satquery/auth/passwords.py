@@ -13,17 +13,21 @@ import base64
 import hashlib
 import hmac
 import os
+import threading
 
 N, R, P = 2**17, 8, 1
 SALT_BYTES = 16
 KEY_BYTES = 32
 _MAXMEM = 256 * 1024 * 1024  # scrypt needs ~128 MB at N=2^17, r=8
+# Each hash holds ~128 MB, so a burst of logins could exhaust an 8 GB machine. Others wait.
+_SLOTS = threading.BoundedSemaphore(2)
 
 
 def _derive(password: str, salt: bytes, n: int, r: int, p: int) -> bytes:
-    return hashlib.scrypt(
-        password.encode("utf-8"), salt=salt, n=n, r=r, p=p, maxmem=_MAXMEM, dklen=KEY_BYTES
-    )
+    with _SLOTS:
+        return hashlib.scrypt(
+            password.encode("utf-8"), salt=salt, n=n, r=r, p=p, maxmem=_MAXMEM, dklen=KEY_BYTES
+        )
 
 
 def hash_password(password: str) -> str:

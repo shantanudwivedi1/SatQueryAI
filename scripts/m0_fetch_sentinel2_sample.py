@@ -2,7 +2,7 @@
 
 Not part of the application. It runs with a temporary rasterio install:
 
-    uv run --python 3.12 --with rasterio --with pillow --with numpy \
+    uv run --python 3.12 --with rasterio --with pillow --with numpy --with requests \
         python scripts/m0_fetch_sentinel2_sample.py
 
 What it does:

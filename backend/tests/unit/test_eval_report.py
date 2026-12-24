@@ -1,4 +1,8 @@
-"""M6.4 report: tampering tests on a temporary copy, and the real saved records (read-only)."""
+"""M6.4 report: tampering tests on a temporary copy, and the real saved records (read-only).
+
+The records in results/m6/ hold third-party text and are not in the repository, so in a fresh
+clone the tests that read them are skipped. The metric and counting tests always run.
+"""
 
 import json
 import shutil
@@ -9,7 +13,7 @@ from satquery.core.config import REPO_ROOT
 from satquery.evaluation import metrics, metrics_check, report
 
 SAVED = REPO_ROOT / "results" / "m6"
-pytestmark = pytest.mark.skipif(
+needs_records = pytest.mark.skipif(
     not (SAVED / "cdvqa_test1.jsonl").exists(), reason="saved M6.3 records not present"
 )
 
@@ -17,6 +21,8 @@ pytestmark = pytest.mark.skipif(
 @pytest.fixture
 def copy(tmp_path):
     """The report's inputs in a temporary folder, safe to damage."""
+    if not SAVED.exists():
+        pytest.skip("saved M6.3 records not present")
     shutil.copytree(SAVED, tmp_path / "results" / "m6")
     for rel in [report.SUBSETS, report.OFFICIAL, *report.HASHED_CODE.values()]:
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -142,6 +148,7 @@ def test_baselines():
 # --- The real records -------------------------------------------------------------------------------
 
 
+@needs_records
 def test_real_report_numbers():
     text, found = report.build(REPO_ROOT)
     assert found == []
@@ -153,6 +160,7 @@ def test_real_report_numbers():
         assert expected in text
 
 
+@needs_records
 def test_report_is_repeatable_and_embeds_no_image():
     text, _ = report.build(REPO_ROOT)
     assert text == report.build(REPO_ROOT)[0]
@@ -160,12 +168,14 @@ def test_report_is_repeatable_and_embeds_no_image():
     assert "<img" not in text
 
 
+@needs_records
 def test_report_does_not_quote_reference_captions():
     text, _ = report.build(REPO_ROOT)
     captions = json.loads("[" + ",".join((SAVED / "vrsbench_caption.jsonl").read_text().splitlines()) + "]")  # fmt: skip
     assert not any(ref in text for r in captions for ref in r["references"])
 
 
+@needs_records
 def test_building_leaves_saved_records_unchanged():
     before = {p.name: report.sha256(p) for p in SAVED.iterdir()}
     report.build(REPO_ROOT)

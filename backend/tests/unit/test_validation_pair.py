@@ -1,8 +1,13 @@
 """Pair validation: two dates, or optical + SAR."""
 
+import numpy as np
+import pytest
+import rasterio
+from rasterio.transform import Affine, from_origin
 from rasterio.warp import transform
 
 from satquery.core.schemas import Level, PairMode
+from satquery.geo.align import AlignmentError, align_pair
 from satquery.validation.service import validate_inputs
 
 from ..conftest import ORIGIN_X, ORIGIN_Y
@@ -138,3 +143,26 @@ def test_realignment_note_names_the_image_that_is_moved(make_raster):
         assert "the radar image will be reprojected onto the optical one" in text
         assert "the radar image will be resampled" in text
         assert "second image" not in text
+
+
+def test_rotated_or_flipped_images_are_refused(tmp_path):
+    """Before this check, two identical rotated images were reported as about half changed."""
+    grid = from_origin(ORIGIN_X, ORIGIN_Y, 10, 10)
+    for name, transform_ in (
+        ("rotated", grid @ Affine.rotation(20)),
+        ("flipped", grid @ Affine.scale(1, -1)),
+    ):
+        paths = [tmp_path / f"{name}_{day}.tif" for day in ("20250101", "20250201")]
+        for path in paths:
+            with rasterio.open(path, "w", driver="GTiff", width=64, height=64, count=3,
+                               dtype="uint8", crs="EPSG:32644", transform=transform_) as dst:  # fmt: skip
+                dst.write(np.random.default_rng(0).integers(1, 255, (3, 64, 64), "uint8"))
+        r = run(PairMode.BITEMPORAL, *paths)
+        assert pair_level(r, "overlap") == Level.ERROR
+        assert "north-up" in " ".join(c.message for c in r.pair.checks)
+        with (
+            rasterio.open(paths[0]) as a,
+            rasterio.open(paths[1]) as b,
+            pytest.raises(AlignmentError, match="north-up"),
+        ):
+            align_pair(a, b)

@@ -4,9 +4,9 @@
 
 Backend: Python **3.12** via `uv` (the installed 3.13 has weaker wheel support
 for rasterio/PyTorch), FastAPI, Pydantic v2, uvicorn, rasterio, numpy,
-opencv-python-headless, scikit-image (Otsu, morphology), httpx (Ollama calls),
-pytest, ruff. M8: PyTorch + torchvision (MPS), `datasets` (HF streaming).
-M6: pycocoevalcap (METEOR needs Java; skipped if Java is absent).
+python-multipart (uploads), httpx (Ollama calls), pytest, ruff. Otsu, clean-up and
+filters are our own NumPy/rasterio code. M8 (planned, not installed): PyTorch +
+torchvision (MPS), `datasets` (HF streaming).
 Model runtime: **Ollama** (free, MIT), model tag `qwen3-vl:2b`.
 Frontend: Node 24, React, TypeScript, Vite, Tailwind, shadcn/ui.
 Not needed in the MVP: GDAL CLI, MMSegmentation, MapLibre, any cloud account.
@@ -27,7 +27,8 @@ Not needed in the MVP: GDAL CLI, MMSegmentation, MapLibre, any cloud account.
 | 3d | Traces leak private data | Mitigated in M3 (ADR-018) | Medium | No image data, paths or reasoning text in traces (tested); saving off by default |
 | 3g | VLM change descriptions echo the detector facts given in the prompt and miss seasonal change (M5.2, real pair) | Observed | Medium | Numbers always from the map; seasonal caveat from rules; describe answers labelled zero-shot; possible later test without positions in the prompt |
 | 3e | Auth: no login rate limiting; `Secure` cookie off by default | Known (M4.5) | Medium if deployed publicly | Add rate limiting and set `SATQUERY_COOKIE_SECURE=1` behind HTTPS before any public deployment |
-| 3f | M1/M3 demo scripts call the API without logging in (401 since M4.5) | Known | Low | Saved results unaffected; add a login step when they are next needed |
+| 3f | M1/M3 demo scripts called the API without logging in (401 since M4.5) | **Fixed** (release review) | Low | They take a session cookie from `SATQUERY_SESSION`; saved results unaffected |
+| 3h | Uploads: no size limit while receiving (500 MB is checked after the file is on disk) | Known | Medium if deployed publicly | Limit the request size in the reverse proxy |
 | 3 | Ollama multi-image input does not work for this model | **Resolved in M0: works** | — | Tile before/after crops into one image; describe each date separately and compare in the integrator |
 | 4 | Classical change detection flags lighting/seasonal differences | High | Medium | Histogram matching first; minimum region size; shown as a known limitation with an example |
 | 5 | GFM-Bench BigEarthNet unusable (license, size, missing S1) | Medium | High for M8 | Check in a spike before M7. Fallbacks: a few BigEarthNet v2 tiles; GEO-Bench m-bigearthnet (S2 only; the fusion study would then use separately paired S1) |

@@ -44,8 +44,8 @@ class HealthResponse(BaseModel):
 def health() -> HealthResponse:
     """Report that the backend process is up and answering requests.
 
-    This only proves the web server works. It does not check models or data;
-    those checks are added in later milestones when those parts exist.
+    This only proves the web server works. To check the models, use
+    GET /api/models?check=true.
     """
     return HealthResponse(
         status="ok",

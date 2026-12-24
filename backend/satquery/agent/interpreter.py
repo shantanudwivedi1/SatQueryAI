@@ -1,11 +1,11 @@
-"""Rule-based task interpreter (ADR-016: no LLM fallback in M3).
+"""Rule-based task interpreter (ADR-016: no LLM fallback).
 
 Decides what the user wants from their text and the number of uploaded files.
 Rules are checked top to bottom; the first match wins:
 
   1. task set explicitly by the caller           -> that task
   2. two files -> rules for that pair of sensors   (change: below; optical + radar: optical_sar_rules)
-  3. recognised but not built yet                 -> unsupported (change, sar, grounding, measurement)
+  3. not possible with one image, or not built     -> unsupported (change, sar, grounding, measurement)
   4. description wording                          -> caption
   5. question form                                -> vqa_single
   6. anything else (including empty text)         -> needs clarification
@@ -90,8 +90,8 @@ _UNSUPPORTED_MESSAGES = {
         "the language model is not trusted to produce such numbers."
     ),
     UnsupportedReason.TWO_IMAGES: (
-        "Analysis of two images (change over time, or optical + radar) is not available yet "
-        "(planned for M5 and M7). Upload one image."
+        "Upload one image, two images of the same area from different dates, or one optical and "
+        "one radar image of the same area."
     ),
 }
 

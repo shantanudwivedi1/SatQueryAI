@@ -70,3 +70,10 @@ Format: ID · date · decision · why · status.
 
 - **ADR-026 · 2026-12-05 · Two-image UI: a mode switch, Before/After slots, and an evidence panel with tabs.**
   Tabs (Before / After / Change map) instead of a swipe slider (simpler; swipe deferred). The evidence panel is labelled "measured, no AI model" and the change map's measured line is shown apart from the model's text, so users can tell measurement from interpretation. A radar notice is added in the UI rather than changing the M1 validator's message. The Vite proxy target is configurable (`SATQUERY_API_TARGET`, default port 8000). Status: accepted.
+
+## Release review (M0–M7)
+
+- **ADR-027 · 2026-12-24 · Uploads are opened only as TIFF, PNG or JPEG, decided from the file's first bytes.**
+  GDAL chooses a reader by content, and some formats (e.g. VRT) only point to other files or web addresses. A VRT named `.tif` made the server read its own files. Status: accepted.
+- **ADR-028 · 2026-12-24 · Rotated or flipped images are refused for pairs.**
+  Alignment assumes north-up grids; two identical rotated images were reported as 48.8 % changed. Refusing is honest; resampling them first could be added later. Status: accepted.

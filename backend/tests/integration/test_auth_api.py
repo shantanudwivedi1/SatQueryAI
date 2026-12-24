@@ -1,6 +1,7 @@
 """Authentication end to end over HTTP (M4.5), with a fresh SQLite file per test."""
 
 import sqlite3
+import stat
 
 import pytest
 from fastapi.testclient import TestClient
@@ -164,3 +165,8 @@ def test_hash_uses_a_random_salt():
     assert a != b and verify_password("same password", a) and verify_password("same password", b)
     assert not verify_password("other password", a)
     assert not verify_password("anything", "not-a-valid-hash")
+
+
+def test_new_database_is_private_to_its_owner(client, db_path):
+    register(client)
+    assert stat.S_IMODE(db_path.stat().st_mode) == 0o600
