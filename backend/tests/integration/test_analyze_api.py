@@ -203,3 +203,22 @@ def test_two_image_change_question_over_http(make_raster):
     assert body["answer"].startswith("Yes: about 3.7%")
     assert body["evidence"]["change_map_png_base64"] and body["evidence"]["region_count"] == 1
     assert fake.requests == []
+
+
+def test_optical_radar_question_over_http(tmp_path):
+    from satquery.core.config import REPO_ROOT
+    from satquery.evaluation.m7_cases import build_case
+    from satquery.registry.registry import ModelRegistry
+
+    use(ModelRegistry.from_file(REPO_ROOT / "configs" / "registry.toml"))
+    optical, radar = build_case({"id": "a", "optical": {}, "sar": {}}, tmp_path)
+    data = {"query": "Is there water?"}
+    body = client.post("/api/analyze", data=data, files=upload(optical, radar)).json()
+    assert body["status"] == "ok" and body["task_type"] == "cross_modal"
+    assert body["answer"].startswith("Yes")
+    assert body["optical_sar"]["topics"][0]["map_png_base64"]
+
+    # The second image's sensor can be set by hand: two "optical" images make the question unclear.
+    data["modality_2"] = "multispectral"
+    body = client.post("/api/analyze", data=data, files=upload(optical, radar)).json()
+    assert body["status"] == "needs_clarification"

@@ -45,7 +45,7 @@ caveats) → render evidence → return answer, evidence URLs, trace.
 | `caption` | 1 optical image | preprocess → VLM caption | M3 |
 | `change_describe` | 2 dates | align → histogram match → CVA+Otsu → regions → VLM description of top region crops → integrate | M5 |
 | `change_vqa` | 2 dates + question | same + VLM answers using the change statistics as context; numeric questions answered from the map | M5 |
-| `cross_modal` | optical + SAR | align → NDVI/NDWI + SAR water mask → agreement map (+ fused classifier after M8) → integrate → VLM writes explanation from the structured results | M7, M8 |
+| `cross_modal` | optical + SAR | align → NDVI/NDWI + SAR water mask → agreement map (+ fused classifier after M8) → integrate (answer built from the measured maps; no VLM, because it misreads radar, decided for M7.2) | M7, M8 |
 | `sar_single` | 1 SAR | dB + Lee + water mask → integrate (VLM only with a caveat) | M7 |
 | `unsupported` | anything else | none: clear message | M3 |
 

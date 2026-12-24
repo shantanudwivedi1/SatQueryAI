@@ -1,0 +1,1403 @@
+{
+ "tag": "initial",
+ "data_sha256": {
+  "m7_routing_queries.jsonl": "03d9f6a13dd9c3f8a03ebe3f90c7d432f150dc6a751645d642415289d77e5608",
+  "m7_input_cases.jsonl": "79f9e11dece435db4486cb3fd6345b4d3f4565a149efc7bcefa9af7d485eb0d1"
+ },
+ "route_correct": [
+  64,
+  68
+ ],
+ "route_correct_per_label": {
+  "cross_modal": [
+   34,
+   37
+  ],
+  "needs_clarification": [
+   8,
+   8
+  ],
+  "unsupported": [
+   18,
+   19
+  ],
+  "change_describe": [
+   2,
+   2
+  ],
+  "change_detect": [
+   1,
+   1
+  ],
+  "vqa_single": [
+   1,
+   1
+  ]
+ },
+ "on_comparisons_that_ran": {
+  "form": [
+   34,
+   34
+  ],
+  "yes_no_answer": [
+   8,
+   8
+  ],
+  "all_maps": [
+   34,
+   34
+  ],
+  "all_caveats": [
+   34,
+   34
+  ]
+ },
+ "input_cases_correct": [
+  30,
+  30
+ ],
+ "questions": [
+  {
+   "id": "s01",
+   "pair": "optical_sar",
+   "query": "Is there water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s02",
+   "pair": "optical_sar",
+   "query": "Is there a lake in this area?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more. The maps show water, not which kind, so they cannot confirm that it is what you call 'lake'.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s03",
+   "pair": "optical_sar",
+   "query": "Did both sensors detect water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s04",
+   "pair": "optical_sar",
+   "query": "Have both sensors detected water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s05",
+   "pair": "optical_sar",
+   "query": "Does the radar see any water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Yes: the radar image shows water. The radar image shows 4.00 km² (15.8%) of water.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s06",
+   "pair": "optical_sar",
+   "query": "Is water visible in the optical image?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Yes: the optical image shows water. The optical image shows 4.28 km² (16.5%) of water.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s07",
+   "pair": "optical_sar",
+   "query": "How much water is there?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s08",
+   "pair": "optical_sar",
+   "query": "What percentage of the area is water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s09",
+   "pair": "optical_sar",
+   "query": "How many square kilometres of water does each sensor find?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s10",
+   "pair": "optical_sar",
+   "query": "Where is the water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The optical image shows water mainly in the centre of the image (4.28 km²). The radar image shows water mainly in the centre of the image (4.00 km²). See the map.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s11",
+   "pair": "optical_sar",
+   "query": "Show me the water map",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The optical image shows water mainly in the centre of the image (4.28 km²). The radar image shows water mainly in the centre of the image (4.00 km²). See the map.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s12",
+   "pair": "optical_sar",
+   "query": "Map the water using the radar image",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The radar image shows water mainly in the centre of the image (4.00 km²). See the map.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s13",
+   "pair": "optical_sar",
+   "query": "Do the optical and radar images agree on the water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap).",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s14",
+   "pair": "optical_sar",
+   "query": "Where do the two sensors disagree about water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap).",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s15",
+   "pair": "optical_sar",
+   "query": "Which water areas are only seen by radar?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap).",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s16",
+   "pair": "optical_sar",
+   "query": "Which sensor found more water?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s17",
+   "pair": "optical_sar",
+   "query": "Use the radar to confirm the lake in the optical image",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap). The maps show water, not which kind, so they cannot confirm that it is what you call 'lake'.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s18",
+   "pair": "optical_sar",
+   "query": "Can radar find water hidden under the clouds?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap). Radar passes through clouds, but no cloud mask was given, so this pair cannot show which places were cloudy.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s19",
+   "pair": "optical_sar",
+   "query": "Is there vegetation?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "got": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "answer": "Yes: the optical image shows vegetation. The optical image shows 7.64 km² (30.2%) of vegetation and the radar image 8.55 km² (33.8%), as a share of the area both cover. The radar image shows more. The radar map is experimental and only a hint.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s20",
+   "pair": "optical_sar",
+   "query": "How much of the area is green cover?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "got": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "answer": "The optical image shows 7.64 km² (30.2%) of vegetation and the radar image 8.55 km² (33.8%), as a share of the area both cover. The radar image shows more. The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s21",
+   "pair": "optical_sar",
+   "query": "Where are the trees and plants?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "got": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "answer": "The optical image shows vegetation mainly in the top and top-left of the image (7.64 km²). The radar image shows vegetation mainly in the top-left and top of the image (8.55 km²). See the map. The optical image also shows 0.17 km² of vegetation where the radar image has no data. The maps show vegetation, not which kind, so they cannot confirm that it is what you call 'trees'.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s22",
+   "pair": "optical_sar",
+   "query": "Show the NDVI vegetation map",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "got": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "answer": "The optical image shows vegetation mainly in the top and top-left of the image (7.81 km²). See the map.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s23",
+   "pair": "optical_sar",
+   "query": "Do both sensors agree on vegetation?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "got": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "answer": "Vegetation: both show vegetation on 4.63 km²; only optical on 3.01 km² (mostly bottom); only radar on 3.92 km² (mostly bottom-left). The two maps overlap by 0.40 (1 = identical, 0 = no overlap). The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s24",
+   "pair": "optical_sar",
+   "query": "Does the radar pick up vegetation that the optical image misses?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "got": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "answer": "Vegetation: both show vegetation on 4.63 km²; only optical on 3.01 km² (mostly bottom); only radar on 3.92 km² (mostly bottom-left). The two maps overlap by 0.40 (1 = identical, 0 = no overlap). The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s25",
+   "pair": "optical_sar",
+   "query": "Can I trust the radar vegetation map?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "got": [
+    "cross_modal",
+    "vegetation"
+   ],
+   "answer": "Vegetation: both show vegetation on 4.63 km²; only optical on 3.01 km² (mostly bottom); only radar on 3.92 km² (mostly bottom-left). The two maps overlap by 0.40 (1 = identical, 0 = no overlap). The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s26",
+   "pair": "optical_sar",
+   "query": "Compare these two images",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "overview"
+   ],
+   "got": [
+    "cross_modal",
+    "overview"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap). Vegetation: both show vegetation on 4.63 km²; only optical on 3.01 km² (mostly bottom); only radar on 3.92 km² (mostly bottom-left). The two maps overlap by 0.40 (1 = identical, 0 = no overlap). The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s27",
+   "pair": "optical_sar",
+   "query": "Compare the optical and radar images",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "overview"
+   ],
+   "got": [
+    "cross_modal",
+    "overview"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap). Vegetation: both show vegetation on 4.63 km²; only optical on 3.01 km² (mostly bottom); only radar on 3.92 km² (mostly bottom-left). The two maps overlap by 0.40 (1 = identical, 0 = no overlap). The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s28",
+   "pair": "optical_sar",
+   "query": "What does the radar add to the optical image?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "overview"
+   ],
+   "got": [
+    "cross_modal",
+    "overview"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap). Vegetation: both show vegetation on 4.63 km²; only optical on 3.01 km² (mostly bottom); only radar on 3.92 km² (mostly bottom-left). The two maps overlap by 0.40 (1 = identical, 0 = no overlap). The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s29",
+   "pair": "optical_sar",
+   "query": "Analyse this optical and SAR pair",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "overview"
+   ],
+   "got": [
+    "cross_modal",
+    "overview"
+   ],
+   "answer": "The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more. The optical image shows water mainly in the centre of the image (4.28 km²). The radar image shows water mainly in the centre of the image (4.00 km²). See the map. The optical image shows 7.64 km² (30.2%) of vegetation and the radar image 8.55 km² (33.8%), as a share of the area both cover. The radar image shows more. The optical image shows vegetation mainly in the top and top-left of the image (7.64 km²). The radar image shows vegetation mainly in the top-left and top of the image (8.55 km²). See the map. The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s30",
+   "pair": "optical_sar",
+   "query": "Describe both images",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "overview"
+   ],
+   "got": [
+    "cross_modal",
+    "overview"
+   ],
+   "answer": "The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more. The optical image shows water mainly in the centre of the image (4.28 km²). The radar image shows water mainly in the centre of the image (4.00 km²). See the map. The optical image shows 7.64 km² (30.2%) of vegetation and the radar image 8.55 km² (33.8%), as a share of the area both cover. The radar image shows more. The optical image shows vegetation mainly in the top and top-left of the image (7.64 km²). The radar image shows vegetation mainly in the top-left and top of the image (8.55 km²). See the map. The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s31",
+   "pair": "optical_sar",
+   "query": "Map water and vegetation from both sensors",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "overview"
+   ],
+   "got": [
+    "cross_modal",
+    "overview"
+   ],
+   "answer": "The optical image shows water mainly in the centre of the image (4.28 km²). The radar image shows water mainly in the centre of the image (4.00 km²). See the map. The optical image shows vegetation mainly in the top and top-left of the image (7.64 km²). The radar image shows vegetation mainly in the top-left and top of the image (8.55 km²). See the map. The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s32",
+   "pair": "optical_sar",
+   "query": "What are the differences between the two images?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "overview"
+   ],
+   "got": [
+    "cross_modal",
+    "overview"
+   ],
+   "answer": "Water: both show water on 3.96 km²; only optical on 0.32 km² (mostly top, middle-right and centre); only radar on 0.04 km² (mostly top-right, bottom-right and top). The two maps overlap by 0.92 (1 = identical, 0 = no overlap). Vegetation: both show vegetation on 4.63 km²; only optical on 3.01 km² (mostly bottom); only radar on 3.92 km² (mostly bottom-left). The two maps overlap by 0.40 (1 = identical, 0 = no overlap). The optical image also shows 0.17 km² of vegetation where the radar image has no data.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s33",
+   "pair": "optical_sar",
+   "query": "is ther any watr here",
+   "route_ok": false,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s34",
+   "pair": "optical_sar",
+   "query": "Kya yahan paani hai?",
+   "route_ok": false,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s35",
+   "pair": "optical_sar",
+   "query": "क्या इस तस्वीर में पानी है?",
+   "route_ok": false,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s36",
+   "pair": "optical_sar",
+   "query": "Is there water in the first image?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "Yes: the optical image shows water. The optical image shows 4.28 km² (16.5%) of water.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": [],
+   "yes_no_ok": true
+  },
+  {
+   "id": "s37",
+   "pair": "optical_sar",
+   "query": "How big is the reservoir?",
+   "route_ok": true,
+   "expected": [
+    "cross_modal",
+    "water"
+   ],
+   "got": [
+    "cross_modal",
+    "water"
+   ],
+   "answer": "The optical image shows 4.28 km² (16.9%) of water and the radar image 4.00 km² (15.8%), as a share of the area both cover. The optical image shows more. The maps show water, not which kind, so they cannot confirm that it is what you call 'reservoir'.",
+   "form_ok": true,
+   "missing_maps": [],
+   "missing_caveats": []
+  },
+  {
+   "id": "s38",
+   "pair": "optical_sar",
+   "query": "",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s39",
+   "pair": "optical_sar",
+   "query": "hello",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s40",
+   "pair": "optical_sar",
+   "query": "Do something useful with this",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s41",
+   "pair": "optical_sar",
+   "query": "Is it the same?",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s42",
+   "pair": "optical_sar",
+   "query": "Caption the first image",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s43",
+   "pair": "optical_sar",
+   "query": "Is the area flooded?",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "One optical and one radar image can show where there is water, but not whether it is flooding or normal water. Ask 'Where is the water?', or compare two dates from the same sensor type."
+  },
+  {
+   "id": "s44",
+   "pair": "optical_sar",
+   "query": "What is this?",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With an optical and a radar image you can ask about water or vegetation, e.g. 'Is there water?', 'How much vegetation is there?' or 'Do the two sensors agree on the water?'. To ask about one image, upload only that image."
+  },
+  {
+   "id": "s45",
+   "pair": "optical_sar",
+   "query": "What changed between these two images?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "change"
+   ],
+   "got": [
+    "unsupported",
+    "change"
+   ],
+   "answer": "An optical and a radar image cannot show change over time: they measure different things. Upload two optical images from different dates for that. With this pair you can ask about water or vegetation."
+  },
+  {
+   "id": "s46",
+   "pair": "optical_sar",
+   "query": "Did the lake shrink between the two dates?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "change"
+   ],
+   "got": [
+    "unsupported",
+    "change"
+   ],
+   "answer": "An optical and a radar image cannot show change over time: they measure different things. Upload two optical images from different dates for that. With this pair you can ask about water or vegetation."
+  },
+  {
+   "id": "s47",
+   "pair": "optical_sar",
+   "query": "Has the vegetation decreased since the first image?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "change"
+   ],
+   "got": [
+    "unsupported",
+    "change"
+   ],
+   "answer": "An optical and a radar image cannot show change over time: they measure different things. Upload two optical images from different dates for that. With this pair you can ask about water or vegetation."
+  },
+  {
+   "id": "s48",
+   "pair": "optical_sar",
+   "query": "Has new construction appeared?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "change"
+   ],
+   "got": [
+    "unsupported",
+    "change"
+   ],
+   "answer": "An optical and a radar image cannot show change over time: they measure different things. Upload two optical images from different dates for that. With this pair you can ask about water or vegetation."
+  },
+  {
+   "id": "s49",
+   "pair": "optical_sar",
+   "query": "How many buildings are there?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s50",
+   "pair": "optical_sar",
+   "query": "Is there a road next to the lake?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s51",
+   "pair": "optical_sar",
+   "query": "Are there ships on the lake?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s52",
+   "pair": "optical_sar",
+   "query": "What crop is growing here?",
+   "route_ok": false,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "change"
+   ],
+   "answer": "An optical and a radar image cannot show change over time: they measure different things. Upload two optical images from different dates for that. With this pair you can ask about water or vegetation."
+  },
+  {
+   "id": "s53",
+   "pair": "optical_sar",
+   "query": "How moist is the soil?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s54",
+   "pair": "optical_sar",
+   "query": "How deep is the lake?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s55",
+   "pair": "optical_sar",
+   "query": "Is the water polluted?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s56",
+   "pair": "optical_sar",
+   "query": "How much of the optical image is covered by clouds?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s57",
+   "pair": "optical_sar",
+   "query": "Which sensor is more accurate?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "not_measured"
+   ],
+   "got": [
+    "unsupported",
+    "not_measured"
+   ],
+   "answer": "The optical and radar maps measure only water and vegetation, so this cannot be answered from them. They also have no ground truth, so they cannot say which sensor is right."
+  },
+  {
+   "id": "s58",
+   "pair": "optical_sar",
+   "query": "Draw a bounding box around the lake",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "grounding"
+   ],
+   "got": [
+    "unsupported",
+    "grounding"
+   ],
+   "answer": "Drawing boxes or outlines and giving coordinates is not available. You can ask for a water or vegetation map instead."
+  },
+  {
+   "id": "s59",
+   "pair": "sar_sar",
+   "query": "What changed?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "sar"
+   ],
+   "got": [
+    "unsupported",
+    "sar"
+   ],
+   "answer": "Radar (SAR) questions need one optical and one radar image of the same area. Upload both and ask about water or vegetation."
+  },
+  {
+   "id": "s60",
+   "pair": "sar_sar",
+   "query": "Is there water?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "sar"
+   ],
+   "got": [
+    "unsupported",
+    "sar"
+   ],
+   "answer": "Radar (SAR) questions need one optical and one radar image of the same area. Upload both and ask about water or vegetation."
+  },
+  {
+   "id": "s61",
+   "pair": "optical_optical",
+   "query": "Is there water?",
+   "route_ok": true,
+   "expected": [
+    "needs_clarification",
+    null
+   ],
+   "got": [
+    "needs_clarification",
+    null
+   ],
+   "answer": "With two images, ask about the changes between them, e.g. 'Has anything changed?', 'How much changed?' or 'What changed?'. To ask about a single image, upload only that image."
+  },
+  {
+   "id": "s62",
+   "pair": "optical_optical",
+   "query": "What changed?",
+   "route_ok": true,
+   "expected": [
+    "change_describe",
+    null
+   ],
+   "got": [
+    "change_describe",
+    null
+   ],
+   "answer": "not called in the routing evaluation"
+  },
+  {
+   "id": "s63",
+   "pair": "optical_optical",
+   "query": "How much has changed?",
+   "route_ok": true,
+   "expected": [
+    "change_detect",
+    null
+   ],
+   "got": [
+    "change_detect",
+    null
+   ],
+   "answer": "About 20.3% of the area covered by both images changed (507 separate regions). The largest change is about 0.36 km², in the top of the image."
+  },
+  {
+   "id": "s64",
+   "pair": "optical_optical",
+   "query": "Compare these two images",
+   "route_ok": true,
+   "expected": [
+    "change_describe",
+    null
+   ],
+   "got": [
+    "change_describe",
+    null
+   ],
+   "answer": "not called in the routing evaluation"
+  },
+  {
+   "id": "s65",
+   "pair": "optical_optical",
+   "query": "Compare the optical and radar images",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "sar"
+   ],
+   "got": [
+    "unsupported",
+    "sar"
+   ],
+   "answer": "Radar (SAR) questions need one optical and one radar image of the same area. Upload both and ask about water or vegetation."
+  },
+  {
+   "id": "s66",
+   "pair": "optical",
+   "query": "Is there water?",
+   "route_ok": true,
+   "expected": [
+    "vqa_single",
+    null
+   ],
+   "got": [
+    "vqa_single",
+    null
+   ],
+   "answer": "not called in the routing evaluation"
+  },
+  {
+   "id": "s67",
+   "pair": "optical",
+   "query": "Compare the optical and radar images",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "change"
+   ],
+   "got": [
+    "unsupported",
+    "change"
+   ],
+   "answer": "Change analysis needs two images of the same area (before and after). Upload both images and ask again."
+  },
+  {
+   "id": "s68",
+   "pair": "sar",
+   "query": "Is there water?",
+   "route_ok": true,
+   "expected": [
+    "unsupported",
+    "sar"
+   ],
+   "got": [
+    "unsupported",
+    "sar"
+   ],
+   "answer": "No available model can do vqa_single on sar images yet. A radar image can be analysed only together with an optical image of the same area: upload both."
+  }
+ ],
+ "input_cases": [
+  {
+   "id": "v01",
+   "note": "ordinary pair, 4 days apart",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v02",
+   "note": "radar file uploaded first: same result",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v03",
+   "note": "radar values in dB instead of linear",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v04",
+   "note": "different map zones",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.5%) of water and the radar image 0.15 km² (16.0%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v05",
+   "note": "radar covers only part of the optical image",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.12 km² (20.0%) of water and the radar image 0.12 km² (19.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v06",
+   "note": "radar pixels three times larger",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.3%) of water and the radar image 0.14 km² (14.0%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v07",
+   "note": "coordinates in degrees: no area in km² or m²",
+   "ok": true,
+   "problems": [],
+   "answer": "The optical image shows 1,600 pixels (16.0%) of water and the radar image 1,591 pixels (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v08",
+   "note": "taken on the same day: no date caveat",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v09",
+   "note": "29 days apart: under the validator limit, must still be stated",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v10",
+   "note": "a year apart: still answered, gap stated",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v11",
+   "note": "radar date missing",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v12",
+   "note": "no water in view: the answer is no",
+   "ok": true,
+   "problems": [],
+   "answer": "No: neither the optical nor the radar image shows water."
+  },
+  {
+   "id": "v13",
+   "note": "only optical shows water: name the sensor, no plain yes or no",
+   "ok": true,
+   "problems": [],
+   "answer": "The sensors disagree: only the optical image shows water (0.16 km²); the radar image shows none there."
+  },
+  {
+   "id": "v14",
+   "note": "only radar shows water: name the sensor, no plain yes or no",
+   "ok": true,
+   "problems": [],
+   "answer": "The sensors disagree: only the radar image shows water (0.16 km²); the optical image shows none there."
+  },
+  {
+   "id": "v15",
+   "note": "optical data missing over the lake: radar water reported separately, not as agreement",
+   "ok": true,
+   "problems": [],
+   "answer": "The radar image shows water (0.16 km²) where the optical image has no usable data, so the optical image cannot confirm it."
+  },
+  {
+   "id": "v16",
+   "note": "optical values still hold the +1000 offset",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v17",
+   "note": "radar has VV only, water question",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: both the optical and the radar image show water. The optical image shows 0.16 km² (16.0%) of water and the radar image 0.16 km² (15.9%), as a share of the area both cover. The optical image shows more."
+  },
+  {
+   "id": "v18",
+   "note": "radar has VV only, vegetation question: optical map only",
+   "ok": true,
+   "problems": [],
+   "answer": "Yes: the optical image shows vegetation. The optical image shows 0.84 km² (84.0%) of vegetation."
+  },
+  {
+   "id": "v19",
+   "note": "optical image has no near-infrared band",
+   "ok": true,
+   "problems": [],
+   "answer": "The optical image has no near-infrared band (B08), which the water and vegetation maps need. A colour picture is not enough."
+  },
+  {
+   "id": "v20",
+   "note": "optical bands have no names: do not guess",
+   "ok": true,
+   "problems": [],
+   "answer": "The optical image has no band names, so the green, red and near-infrared bands cannot be identified. Name them (e.g. B03, B04, B08) and try again."
+  },
+  {
+   "id": "v21",
+   "note": "radar bands have no names: do not guess",
+   "ok": true,
+   "problems": [],
+   "answer": "The radar image has no band names, so VV and VH cannot be told apart. Name the bands and try again."
+  },
+  {
+   "id": "v22",
+   "note": "radar in HH/HV: the water limit is for VV",
+   "ok": true,
+   "problems": [],
+   "answer": "The radar image has no VV band. The water limit is only known for VV, so HH, HV cannot be used."
+  },
+  {
+   "id": "v23",
+   "note": "radar in raw, uncalibrated values",
+   "ok": true,
+   "problems": [],
+   "answer": "The radar image has a median VV of 41 dB, which is not plausible for calibrated backscatter (sigma0 or gamma0). Raw pixel values cannot be used."
+  },
+  {
+   "id": "v24",
+   "note": "second image is one unnamed 16-bit band: sensor unknown",
+   "ok": true,
+   "problems": [],
+   "answer": "The sensor type of at least one image could not be determined. Set whether each image is optical or radar (modality_1, modality_2) and try again."
+  },
+  {
+   "id": "v25",
+   "note": "no overlap on the ground",
+   "ok": true,
+   "problems": [],
+   "answer": "The images did not pass validation: The two images do not overlap on the ground."
+  },
+  {
+   "id": "v26",
+   "note": "overlap below the 10 % minimum",
+   "ok": true,
+   "problems": [],
+   "answer": "The images did not pass validation: The images share only 5% of their combined area; at least 10% is needed."
+  },
+  {
+   "id": "v27",
+   "note": "radar file has no map coordinates",
+   "ok": true,
+   "problems": [],
+   "answer": "The images did not pass validation: Only one of the two images has map coordinates, so they cannot be lined up."
+  },
+  {
+   "id": "v28",
+   "note": "radar has data on fewer than 1,024 shared pixels",
+   "ok": true,
+   "problems": [],
+   "answer": "Only 1000 pixels have usable data in both images; at least 1024 are needed."
+  },
+  {
+   "id": "v29",
+   "note": "images above 2048 x 2048 pixels",
+   "ok": true,
+   "problems": [],
+   "answer": "The optical image is 2100×2100 px; this machine is limited to 2048×2048 px. Crop the images first."
+  },
+  {
+   "id": "v30",
+   "note": "radar file is damaged",
+   "ok": true,
+   "problems": [],
+   "answer": "The images did not pass validation: Image 2: The file could not be read. It may be corrupt or not an image."
+  }
+ ]
+}

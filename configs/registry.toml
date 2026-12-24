@@ -53,6 +53,23 @@ is_mock = false
 [models.backend]
 kind = "builtin"
 
+# Optical + radar comparison (M7.1): NDWI/NDVI, Lee filter, radar water limit, agreement
+# maps. Not an AI model; runs on the CPU. The radar vegetation map is experimental.
+[[models]]
+id = "optical-sar-compare"
+family = "algorithm"
+description = "Optical and radar comparison (NDWI, NDVI, radar backscatter limits). Not an AI model: it maps water and vegetation per sensor and shows where they agree."
+capabilities = ["cross_modal"]
+modalities = ["multispectral", "sar"]
+max_images = 2
+license = "project code"
+license_verified = true
+adapted = false
+is_mock = false
+
+[models.backend]
+kind = "builtin"
+
 # Placeholder for UI development and tests ONLY. Never used unless
 # SATQUERY_ALLOW_MOCKS=1, and every response it gives is flagged is_mock=true.
 [[models]]

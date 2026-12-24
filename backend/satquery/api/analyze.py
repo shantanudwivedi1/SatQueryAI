@@ -36,6 +36,7 @@ def _run(
     task: RequestedTask,
     benchmark_mode: bool,
     modality_1: Modality | None,
+    modality_2: Modality | None,
     include_preview: bool,
     registry: ModelRegistry,
 ) -> AnalyzeResponse:
@@ -55,18 +56,22 @@ def _run(
             requested=task,
             benchmark_mode=benchmark_mode,
             modality_override=modality_1,
+            modality_override_2=modality_2,
             include_preview=include_preview,
         )
 
 
 @router.post("/analyze", response_model=AnalyzeResponse)
 async def analyze_endpoint(
-    files: Annotated[list[UploadFile], File(description="One image (two-image tasks come later)")],
+    files: Annotated[
+        list[UploadFile], File(description="One image, two dates, or optical + radar")
+    ],
     registry: Annotated[ModelRegistry, Depends(get_registry)],
     query: Annotated[str, Form(max_length=MAX_QUERY_CHARS)] = "",
     task: Annotated[RequestedTask, Form()] = RequestedTask.AUTO,
     benchmark_mode: Annotated[bool, Form()] = False,
     modality_1: Annotated[Modality | None, Form()] = None,
+    modality_2: Annotated[Modality | None, Form()] = None,
     include_preview: Annotated[bool, Form()] = False,
 ) -> AnalyzeResponse:
     """Interpret the request, validate the image, choose a model, run it, return a traced answer.
@@ -77,5 +82,13 @@ async def analyze_endpoint(
     if len(files) > 2:
         raise HTTPException(status_code=422, detail="At most 2 files per request.")
     return await run_in_threadpool(
-        _run, files, query, task, benchmark_mode, modality_1, include_preview, registry
+        _run,
+        files,
+        query,
+        task,
+        benchmark_mode,
+        modality_1,
+        modality_2,
+        include_preview,
+        registry,
     )

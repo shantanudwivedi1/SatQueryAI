@@ -123,7 +123,7 @@ def pair_steps(
     trace: Trace,
     ctx: dict[str, Any],
     benchmark_mode: bool,
-    modality_override: Modality | None,
+    modality_overrides: list[Modality | None],
 ) -> list[Step]:
     """The step list for a two-image request (task None = interpretation failed)."""
 
@@ -132,7 +132,7 @@ def pair_steps(
             PairMode.BITEMPORAL,
             files,
             benchmark_mode,
-            [modality_override, None],
+            modality_overrides,
             with_previews=False,
         )
         ctx["validation"] = report
@@ -150,10 +150,7 @@ def pair_steps(
             warnings=warns,
         )
         if any(info and info.modality == Modality.SAR for info in infos):
-            raise UnsupportedTask(
-                "Radar (SAR) images are not supported for change analysis yet "
-                "(optical + radar analysis is planned for M7)."
-            )
+            raise UnsupportedTask("Radar (SAR) images are not supported for change analysis.")
         if not report.valid:
             raise InvalidInput("The images did not pass validation: " + " ".join(errors))
         ctx["infos"] = infos

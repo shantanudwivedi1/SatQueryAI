@@ -22,6 +22,7 @@ CAPABILITY = {
     TaskType.CAPTION: "caption",
     TaskType.CHANGE_DETECT: "change_detect",
     TaskType.CHANGE_DESCRIBE: "change_describe",
+    TaskType.CROSS_MODAL: "cross_modal",
 }
 
 # Every capability a task needs, in the order they run.
@@ -30,6 +31,7 @@ REQUIRED = {
     TaskType.CAPTION: ["caption"],
     TaskType.CHANGE_DETECT: ["change_detect"],
     TaskType.CHANGE_DESCRIBE: ["change_detect", "change_describe"],
+    TaskType.CROSS_MODAL: ["cross_modal"],
 }
 
 

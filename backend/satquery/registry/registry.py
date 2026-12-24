@@ -31,10 +31,15 @@ AdapterFactory = Callable[[ModelCard], Any]
 def _default_factories() -> dict[str, AdapterFactory]:
     # Imported here so that loading cards does not require importing every adapter.
     from satquery.tools.change_adapter import ChangeDetectorAdapter
+    from satquery.tools.optical_sar_adapter import OpticalSarAdapter
     from satquery.tools.vlm_mock import MockVLMAdapter
     from satquery.tools.vlm_ollama import OllamaVLMAdapter
 
-    return {"ollama": OllamaVLMAdapter, "mock": MockVLMAdapter, "builtin": ChangeDetectorAdapter}
+    def builtin(card: ModelCard) -> Any:
+        tool = OpticalSarAdapter if "cross_modal" in card.capabilities else ChangeDetectorAdapter
+        return tool(card)
+
+    return {"ollama": OllamaVLMAdapter, "mock": MockVLMAdapter, "builtin": builtin}
 
 
 class ModelRegistry:

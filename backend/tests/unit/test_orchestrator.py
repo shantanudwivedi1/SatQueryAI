@@ -137,7 +137,8 @@ def test_sar_image_unsupported_without_calling_the_model(make_raster, settings):
     sar = make_raster("s1.tif", count=2, dtype="float32", descriptions=["VV", "VH"])
     response = run([sar], "Is there water?", registry, settings)
     assert response.status == AnalyzeStatus.UNSUPPORTED_TASK
-    assert "M7" in response.message and fake.requests == []
+    assert "together with an optical image" in response.message  # M7.2 wording
+    assert fake.requests == []
     assert response.trace.routing.selected is None
 
 

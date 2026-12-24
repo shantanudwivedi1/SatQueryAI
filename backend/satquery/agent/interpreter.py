@@ -4,7 +4,7 @@ Decides what the user wants from their text and the number of uploaded files.
 Rules are checked top to bottom; the first match wins:
 
   1. task set explicitly by the caller           -> that task
-  2. two files                                    -> unsupported (two_images)
+  2. two files -> rules for that pair of sensors   (change: below; optical + radar: optical_sar_rules)
   3. recognised but not built yet                 -> unsupported (change, sar, grounding, measurement)
   4. description wording                          -> caption
   5. question form                                -> vqa_single
@@ -19,12 +19,14 @@ three rules were widened to fix serious misroutes found on that set (marked
 
 import re
 
+from satquery.agent.optical_sar_rules import interpret_optical_sar
 from satquery.agent.schemas import (
     Interpretation,
     RequestedTask,
     TaskType,
     UnsupportedReason,
 )
+from satquery.core.schemas import Modality
 
 # (rule id, reason, pattern). Word boundaries (\b) avoid matching inside other words.
 _UNSUPPORTED: list[tuple[str, UnsupportedReason, re.Pattern[str]]] = [
@@ -72,7 +74,14 @@ _UNSUPPORTED_MESSAGES = {
         "Change analysis needs two images of the same area (before and after). "
         "Upload both images and ask again."
     ),
-    UnsupportedReason.SAR: "Radar (SAR) analysis is not available yet (planned for M7).",
+    UnsupportedReason.SAR: (
+        "Radar (SAR) questions need one optical and one radar image of the same area. "
+        "Upload both and ask about water or vegetation."
+    ),
+    UnsupportedReason.UNKNOWN_SENSOR: (
+        "The sensor type of at least one image could not be determined. Set whether each image is "
+        "optical or radar (modality_1, modality_2) and try again."
+    ),
     UnsupportedReason.GROUNDING: (
         "Locating or highlighting objects in the image is not available yet (grounding is deferred)."
     ),
@@ -180,7 +189,40 @@ def _normalise(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-def interpret(query: str, requested: RequestedTask, file_count: int) -> Interpretation:
+def _refuse(reason: UnsupportedReason, rule: str) -> Interpretation:
+    return Interpretation(
+        outcome="unsupported",
+        unsupported_reason=reason,
+        source="rules",
+        rule=rule,
+        message=_UNSUPPORTED_MESSAGES[reason],
+    )
+
+
+def _interpret_two(text: str, sensors: list[Modality] | None) -> Interpretation:
+    """`sensors`: what each image is, in upload order; None = not known, use the change rules."""
+    if sensors is not None:
+        radar = [s == Modality.SAR for s in sensors]
+        if all(radar):
+            return _refuse(UnsupportedReason.SAR, "two_radar_images")
+        if Modality.UNKNOWN in sensors:
+            change = _interpret_pair(text)
+            return (
+                change
+                if change.outcome == "task" and not any(radar)
+                else _refuse(UnsupportedReason.UNKNOWN_SENSOR, "unknown_sensor")
+            )
+        if any(radar):
+            return interpret_optical_sar(text, radar_first=radar[0])
+    return _interpret_pair(text)
+
+
+def interpret(
+    query: str,
+    requested: RequestedTask,
+    file_count: int,
+    sensors: list[Modality] | None = None,
+) -> Interpretation:
     if file_count == 2:
         if requested != RequestedTask.AUTO:  # question/caption tasks are single-image
             return Interpretation(
@@ -189,7 +231,7 @@ def interpret(query: str, requested: RequestedTask, file_count: int) -> Interpre
                 rule="user_task_two_images",
                 message=TWO_IMAGE_CLARIFY,
             )
-        return _interpret_pair(_normalise(query))
+        return _interpret_two(_normalise(query), sensors)
     if requested == RequestedTask.CAPTION:
         return Interpretation(
             outcome="task", task_type=TaskType.CAPTION, source="user", rule="user_task"

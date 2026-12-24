@@ -13,7 +13,8 @@ Interpretation runs before validation (a small change from the plan's diagram):
 it needs only the text and the file count, so out-of-scope requests are answered
 at once. Since M5.2 it runs as its own first phase: the remaining steps are then
 chosen from its result: the single-image steps above, or the two-image (change)
-steps in agent/pair.py.
+steps in agent/pair.py, or the optical + radar steps in agent/optical_sar.py (M7.2).
+For two images it first looks at what sensors made them.
 
 There is no fallback anywhere: a failure of the chosen model fails the request.
 """
@@ -37,6 +38,7 @@ from satquery.agent.executor import RunResult, Step, run_steps
 from satquery.agent.gate import DEFAULT_GATE, InferenceGate
 from satquery.agent.inputs import prepare_vlm_image
 from satquery.agent.interpreter import interpret
+from satquery.agent.optical_sar import optical_sar_steps
 from satquery.agent.pair import pair_steps
 from satquery.agent.router import select_model
 from satquery.agent.schemas import (
@@ -64,6 +66,7 @@ from satquery.tools.base import (
     VLMTask,
 )
 from satquery.validation import validate_inputs
+from satquery.validation.single import validate_image
 
 log = logging.getLogger(__name__)
 
@@ -80,6 +83,7 @@ def analyze(
     include_preview: bool = False,
     settings: Settings | None = None,
     gate: InferenceGate = DEFAULT_GATE,
+    modality_override_2: Modality | None = None,
 ) -> AnalyzeResponse:
     settings = settings or get_settings()
     started = time.perf_counter()
@@ -93,15 +97,42 @@ def analyze(
     )
     ctx: dict[str, Any] = {}  # values passed between steps (never put into the trace)
 
+    overrides = [modality_override, modality_override_2]
+
+    def look_at_sensors() -> tuple[list[Modality] | None, list[str]]:
+        """(what each of the two images is, or None if one is unreadable; the errors)."""
+        reports = []
+        for (path, name), override in zip(files, overrides, strict=True):
+            report, src = validate_image(path, name, benchmark_mode, override)
+            if src is not None:
+                src.close()
+            reports.append(report)
+        errors = [
+            f"Image {i}: {c.message}"
+            for i, r in enumerate(reports, 1)
+            for c in r.checks
+            if c.level == Level.ERROR
+        ]
+        if any(r.info is None for r in reports):
+            return None, errors
+        return [r.info.modality for r in reports], errors
+
     def step_interpret() -> dict:
-        result = interpret(query, requested, len(files))
+        # Two images: the same words mean different things for two dates and for optical + radar.
+        sensors, errors = look_at_sensors() if len(files) == 2 else (None, [])
+        result = interpret(query, requested, len(files), sensors)
+        if len(files) == 2 and sensors is None and result.outcome != "task":
+            raise InvalidInput("The images did not pass validation: " + " ".join(errors))
         trace.interpretation = result
         if result.outcome == "unsupported":
             raise UnsupportedTask(result.message or "This request is not supported yet.")
         if result.outcome == "clarify":
             raise ClarificationNeeded(result.message or "Please rephrase the request.")
         ctx["task"] = result.task_type
-        return {"task_type": result.task_type.value, "rule": result.rule, "source": result.source}
+        summary = {"task_type": result.task_type.value, "rule": result.rule}
+        if result.topic:
+            summary |= {"topic": result.topic, "form": result.form, "sensors": result.sensors}
+        return summary | {"source": result.source}
 
     def step_validate() -> dict:
         report = validate_inputs(
@@ -140,7 +171,8 @@ def analyze(
                 f"No available model can do {decision.capability} on {info.modality.value} "
                 "images yet."
                 + (
-                    " Radar (SAR) tools are planned for M7."
+                    " A radar image can be analysed only together with an optical image of the same "
+                    "area: upload both."
                     if info.modality == Modality.SAR
                     else ""
                 )
@@ -219,6 +251,18 @@ def analyze(
         return {"bytes": len(png)}
 
     def later_steps(task: TaskType | None) -> list[Step]:
+        if task == TaskType.CROSS_MODAL:
+            return optical_sar_steps(
+                files=files,
+                query=query,
+                registry=registry,
+                settings=settings,
+                gate=gate,
+                trace=trace,
+                ctx=ctx,
+                benchmark_mode=benchmark_mode,
+                modality_overrides=overrides,
+            )
         if len(files) == 2:
             return pair_steps(
                 task=task,
@@ -230,7 +274,7 @@ def analyze(
                 trace=trace,
                 ctx=ctx,
                 benchmark_mode=benchmark_mode,
-                modality_override=modality_override,
+                modality_overrides=overrides,
             )
         steps = [
             Step("validate", step_validate),
@@ -270,6 +314,7 @@ def analyze(
         validation=ctx.get("validation"),
         preview_png_base64=None if failure else ctx.get("preview"),
         evidence=None if failure else ctx.get("evidence"),
+        optical_sar=None if failure else ctx.get("optical_sar_evidence"),
         trace=trace,
     )
     if settings.save_traces:

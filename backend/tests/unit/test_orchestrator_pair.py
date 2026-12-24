@@ -217,7 +217,8 @@ def test_radar_pair_is_refused_before_any_tool_runs(make_raster, settings):
     optical = make_raster("o_20250101.tif")
     sar = make_raster("s_20250201.tif", count=2, dtype="float32", descriptions=["VV", "VH"])
     response = run([optical, sar], "What changed?", registry, settings)
-    assert response.status == AnalyzeStatus.UNSUPPORTED_TASK and "M7" in response.message
+    assert response.status == AnalyzeStatus.UNSUPPORTED_TASK
+    assert "cannot show change over time" in response.message  # M7.2 wording
     assert fake.requests == [] and response.trace.routes == []
 
 

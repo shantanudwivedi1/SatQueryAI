@@ -345,40 +345,69 @@ def time_gap_caveat(optical_date: str | None, sar_date: str | None) -> str | Non
     )
 
 
-def caveats(result: OpticalSarResult, optical_date: str | None, sar_date: str | None) -> list[str]:
-    notes = [time_gap_caveat(optical_date, sar_date)]
-    notes.append(
-        "Radar 'water' means a smooth surface: runways, wide roads, flat bare soil and radar "
-        "shadow can look the same. Rough or plant-covered water can be missed."
-    )
-    if result.sar_vegetation is not None:
-        notes.append(
-            "The radar vegetation map is experimental: its limits are not calibrated on labelled "
-            "data, and it can confuse plants with built-up or rough ground. Prefer the optical "
-            "vegetation map where the optical image is clear."
-        )
-    if not result.cloud_mask_used:
-        notes.append(
-            "No cloud mask was given, so clouds and their shadows in the optical image are not "
-            "excluded."
-        )
-    if result.sar_threshold_source == "fixed":
-        notes.append(
-            f"The radar values did not split clearly into water and land, so a fixed limit of "
-            f"{result.sar_threshold_db:g} dB was used."
-        )
-    if result.optical_offset_suspected:
-        notes.append(
-            "The optical values may still contain Sentinel-2's +1000 offset, which would make the "
-            "water and vegetation maps wrong. Remove the offset first."
-        )
+def caveat_items(
+    result: OpticalSarResult, optical_date: str | None, sar_date: str | None
+) -> list[tuple[str, str]]:
+    """(name, text) of every caveat that applies to this result."""
+    gap = time_gap_caveat(optical_date, sar_date)
     missing = 1 - result.common_pixels / result.ndwi.size
-    if missing > 0.001:
-        notes.append(
-            f"{missing:.1%} of the area has no usable data in at least one image and is left out "
-            "of the comparison."
-        )
-    return [n for n in notes if n]
+    items = [
+        ("date_gap" if optical_date and sar_date else "dates_unknown", gap, gap is not None),
+        (
+            "smooth_surface",
+            (
+                "Radar 'water' means a smooth surface: runways, wide roads, flat bare soil and radar "
+                "shadow can look the same. Rough or plant-covered water can be missed."
+            ),
+            True,
+        ),
+        (
+            "radar_vegetation_experimental",
+            (
+                "The radar vegetation map is experimental: its limits are not calibrated on labelled "
+                "data, and it can confuse plants with built-up or rough ground. Prefer the optical "
+                "vegetation map where the optical image is clear."
+            ),
+            result.sar_vegetation is not None,
+        ),
+        (
+            "no_cloud_mask",
+            (
+                "No cloud mask was given, so clouds and their shadows in the optical image are not "
+                "excluded."
+            ),
+            not result.cloud_mask_used,
+        ),
+        (
+            "fixed_threshold",
+            (
+                f"The radar values did not split clearly into water and land, so a fixed limit of "
+                f"{result.sar_threshold_db:g} dB was used."
+            ),
+            result.sar_threshold_source == "fixed",
+        ),
+        (
+            "offset_suspected",
+            (
+                "The optical values may still contain Sentinel-2's +1000 offset, which would make the "
+                "water and vegetation maps wrong. Remove the offset first."
+            ),
+            result.optical_offset_suspected,
+        ),
+        (
+            "missing_data",
+            (
+                f"{missing:.1%} of the area has no usable data in at least one image and is left out "
+                "of the comparison."
+            ),
+            missing > 0.001,
+        ),
+    ]
+    return [(name, text) for name, text, applies in items if applies]
+
+
+def caveats(result: OpticalSarResult, optical_date: str | None, sar_date: str | None) -> list[str]:
+    return [text for _, text in caveat_items(result, optical_date, sar_date)]
 
 
 # --- Visual evidence --------------------------------------------------------------------------------
