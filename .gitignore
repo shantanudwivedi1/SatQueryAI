@@ -19,6 +19,8 @@ dist/
 *.gguf
 
 # Large result files (small JSON/MD results are kept)
+# Raw M6 benchmark records contain third-party content; keep locally.
+/results/m6/
 results/**/*.png
 results/**/*.npy
 
@@ -31,4 +33,8 @@ results/**/*.npy
 .env
 .env.*
 !.env.example
-.claude/settings.local.json
+
+# Machine-specific development tools and local launch configuration
+.claude/
+.codex/
+.cursor/
