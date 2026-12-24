@@ -38,7 +38,8 @@ implemented as a tested function and used for every benchmark.
 
 ## 4. Report
 `results/EVALUATION_REPORT.md` is generated from the run JSONs, never typed by
-hand. It includes failure examples with images.
+hand. It includes failure examples as text only. *(Amended 2026-12-24: the plan said
+"with images", but the benchmark images may not be redistributed.)*
 
 ## 5. Deferred: full evaluation plan (from revision 1)
 - RSVQA-LR and HR full test sets, overall and average accuracy.

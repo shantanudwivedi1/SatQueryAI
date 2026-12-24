@@ -3,13 +3,17 @@
 An agentic vision-language assistant for multimodal remote-sensing analysis
 (ISRO Smart India Hackathon, Problem Statement 26167).
 
-> **Status (2026-12-10): working MVP core with two-image change analysis.**
+> **Status (2026-12-24): working MVP core with two-image change analysis, now benchmarked.**
 > Done: M0–M4 (validation, model registry, agentic orchestrator with
 > `POST /api/analyze`, web UI), M4.5 (sign-up/login) and M5 (two-image change
 > analysis: classical change detector, backend wiring, web UI, verification;
 > see [M5.4 report](docs/milestones/M5.4_report.md)). Demo on 3 real CDVQA pairs:
 > runs end to end, but the classical detector agrees poorly with expert labels
-> (IoU 0.19–0.34). Next: M6 (benchmarks),
+> (IoU 0.19–0.34). M6 (small zero-shot benchmark subsets) is also done, and the
+> results are weak: RSVQA-LR 50.7 % (n=300), VRSBench VQA 66.5 % (n=200), CDVQA
+> 8.3 % for the full pipeline against 26.7 % for the model alone (n=300). Always
+> giving the most common answer would score 56.7 %, 58.5 % and 47.3 %. See the
+> [evaluation report](results/EVALUATION_REPORT.md). Next:
 > M7 (optical + radar), M8 (remote-sensing fine-tuning). Runs entirely on a MacBook Air M1 (8 GB) at
 > zero cost. Plan: [docs/07_milestones.md](docs/07_milestones.md). Honest
 > status of every requirement:
@@ -20,8 +24,8 @@ An agentic vision-language assistant for multimodal remote-sensing analysis
 > remote-sensing adaptation is a **ResNet-18 optical+SAR classifier fine-tuned on
 > a BigEarthNet subset** (milestone M8, not built yet).
 >
-> No trained model or benchmark score is claimed. Measured results (latency,
-> routing accuracy, change-detector tests) are logged under `results/` and in
+> No trained model and no full-benchmark score is claimed. Measured results
+> (benchmark subsets, latency, routing accuracy, change-detector tests) are logged under `results/` and in
 > the milestone reports.
 
 ## What it will do

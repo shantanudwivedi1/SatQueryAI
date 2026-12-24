@@ -1,0 +1,68 @@
+{
+  "toolkit": "pycocoevalcap-1.2-py3-none-any.whl",
+  "toolkit_sha256": "083ed7910f1aec000b0a237ef6665f74edf19954204d0b1cbdb8399ed132228d",
+  "captions_sha256": "156734a536ee0a6649eb27dac18ee509e9a63ebd823c44ef6eb7ad663ce49db7",
+  "examples_sha256": "32ce896986ad457b49fa2e3f64f7ba2f560a49f5d874b46b7a5402381ea7f8ea",
+  "scores": {
+    "single reference": {
+      "same_tokens": {
+        "BLEU-4": 35.36987107821665,
+        "ROUGE-L": 69.3506714755842,
+        "CIDEr-D": 4.524941057699887
+      },
+      "ptb_tokens": {
+        "BLEU-4": 35.36987107821665,
+        "ROUGE-L": 69.3506714755842,
+        "CIDEr-D": 4.524941057699887
+      }
+    },
+    "several references": {
+      "same_tokens": {
+        "BLEU-4": 59.46035574449087,
+        "ROUGE-L": 68.34060694225562,
+        "CIDEr-D": 3.1655814326624094
+      },
+      "ptb_tokens": {
+        "BLEU-4": 59.46035574449087,
+        "ROUGE-L": 68.34060694225562,
+        "CIDEr-D": 3.1655814326624094
+      }
+    },
+    "repeated words, length gap": {
+      "same_tokens": {
+        "BLEU-4": 16.16024697201602,
+        "ROUGE-L": 43.42205275815234,
+        "CIDEr-D": 0.7505178855457272
+      },
+      "ptb_tokens": {
+        "BLEU-4": 16.16024697201602,
+        "ROUGE-L": 43.42205275815234,
+        "CIDEr-D": 0.7505178855457272
+      }
+    },
+    "identical": {
+      "same_tokens": {
+        "BLEU-4": 99.99999997395838,
+        "ROUGE-L": 100.0,
+        "CIDEr-D": 10.0
+      },
+      "ptb_tokens": {
+        "BLEU-4": 99.99999997395838,
+        "ROUGE-L": 100.0,
+        "CIDEr-D": 10.0
+      }
+    },
+    "VRSBench captions": {
+      "same_tokens": {
+        "BLEU-4": 2.2069836985930156,
+        "ROUGE-L": 20.732939890232124,
+        "CIDEr-D": 0.07956487363475608
+      },
+      "ptb_tokens": {
+        "BLEU-4": 2.181024330421434,
+        "ROUGE-L": 20.866686148917058,
+        "CIDEr-D": 0.07539976271247648
+      }
+    }
+  }
+}

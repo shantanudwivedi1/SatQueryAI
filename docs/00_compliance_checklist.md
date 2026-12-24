@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-12-10 (M0–M5.4, incl. M4.5 authentication): the web UI analyses one image (question or description) or two images of the same area from different dates (change detected by a classical detector, optionally described by the VLM), and shows the answer, caveats, change map and trace ([M5.3 report](milestones/M5.3_report.md), [M5.4 report](milestones/M5.4_report.md)). No optical–SAR fusion analysis yet (M7); no benchmark numbers yet (M6).
+> As of 2026-12-24 (M0–M6, incl. M4.5 authentication): the web UI analyses one image (question or description) or two images of the same area from different dates (change detected by a classical detector, optionally described by the VLM), and shows the answer, caveats, change map and trace ([M5.3 report](milestones/M5.3_report.md), [M5.4 report](milestones/M5.4_report.md)). No optical–SAR fusion analysis yet (M7); zero-shot benchmark subsets measured in M6, with weak results ([evaluation report](../results/EVALUATION_REPORT.md)).
 
 ## R1. Remote-sensing adaptation
 
@@ -28,8 +28,8 @@ the gap is stated honestly.
 
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
-| R2.1 | RS visual question answering | Qwen3-VL-2B (zero-shot) via orchestrator | M2–M4 | 🟡 (end to end in the web UI on real images; not benchmarked (M6)) | ✅ | General VLM, not RS-specialised |
-| R2.2a | Captioning / scene description | Same VLM, caption mode | M2–M4 | 🟡 (end to end in the web UI on real images; not benchmarked (M6)) | ✅ | — |
+| R2.1 | RS visual question answering | Qwen3-VL-2B (zero-shot) via orchestrator | M2–M4 | 🟡 (end to end in the web UI on real images; M6 subsets: RSVQA-LR 50.7 %, n=300, below the 56.7 % majority-answer baseline; VRSBench VQA 66.5 %, n=200) | ✅ | General VLM, not RS-specialised |
+| R2.2a | Captioning / scene description | Same VLM, caption mode | M2–M4 | 🟡 (end to end in the web UI on real images; M6 VRSBench subset, n=100: BLEU-4 2.21, ROUGE-L 20.73, CIDEr-D 0.0796 on a 0–10 scale) | ✅ | — |
 | R2.2b | Text-guided region grounding | Qwen3-VL box output | Deferred (cheap add-on after M5) | ❌ | ❌ | Not required, since R2.2 needs only one of 2.2a/2.2b |
 
 ## R3. Bi-temporal analysis
@@ -37,7 +37,7 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R3.1 | Accept two spatially corresponding images from different dates | Pair validator + `align_pair` (tested on a real 2019/2025 Sentinel-2 pair) | M1 | ✅ | ✅ | — |
-| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (end to end in the web UI: change_detect from the map, change_describe with the VLM; tested on a real Sentinel-2 pair and 3 real CDVQA pairs, where agreement with expert labels was poor: IoU 0.19–0.34, 0/3 ratio buckets (M5.4); no CDVQA score yet, M6) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
+| R3.2 | Change understanding / change VQA | CVA + Otsu change map → statistics + region crops → VLM answer | M5 | 🟡 (end to end in the web UI: change_detect from the map, change_describe with the VLM; tested on a real Sentinel-2 pair and 3 real CDVQA pairs, where agreement with expert labels was poor: IoU 0.19–0.34, 0/3 ratio buckets (M5.4); CDVQA subset, n=300: 8.3 % for the pipeline, below the model alone at 26.7 %, mainly because yes/no change questions are routed wrongly (M6)) | ✅ | Classical change detector: sensitive to seasonal/lighting change; no semantic "from-to" classes except via the VLM |
 | R3.3 | Visual evidence | Change-map overlay, swipe view, region list | M5 | ✅ (change-map overlay, Before/After views and largest-regions table in the web UI, M5.3; tabs instead of a swipe view) | ✅ | — |
 
 ## R4. Cross-modal (optical/MS + SAR)
@@ -75,11 +75,11 @@ the gap is stated honestly.
 
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
-| R7.1 | VRSBench | 100 captions + 200 closed-form QA, zero-shot | M6 | ❌ | 🟡 | Subset only; no grounding; no open-ended VQA judge |
-| R7.2 | RSVQA | RSVQA-LR, 300 questions | M6 | ❌ | 🟡 | Subset; HR not evaluated |
-| R7.3 | CDVQA | Test-1, 300 questions + ablation | M6 | ❌ | 🟡 | Subset; test-2 not evaluated |
-| R7.4 | Task-specific metrics | Routing accuracy; BigEarthNet mAP/F1; latency | M3, M6, M8 | ❌ | ✅ | — |
-| R7.5 | Honest methodology | Run records, n always shown, zero-shot labels | M6 | ❌ | ✅ | No confidence intervals (scope decision) |
+| R7.1 | VRSBench | 100 captions + 200 closed-form QA, zero-shot | M6 | 🟡 (done on the subset, [report](../results/EVALUATION_REPORT.md)) | 🟡 | Subset only; no grounding; no open-ended VQA judge |
+| R7.2 | RSVQA | RSVQA-LR, 300 questions | M6 | 🟡 (done on the subset, [report](../results/EVALUATION_REPORT.md)) | 🟡 | Subset; HR not evaluated |
+| R7.3 | CDVQA | Test-1, 300 questions + ablation | M6 | 🟡 (done on the subset, with ablation, [report](../results/EVALUATION_REPORT.md)) | 🟡 | Subset; test-2 not evaluated |
+| R7.4 | Task-specific metrics | Routing accuracy; BigEarthNet mAP/F1; latency | M3, M6, M8 | 🟡 (routing accuracy M3, benchmark metrics and latency M6; BigEarthNet waits for M8) | ✅ | — |
+| R7.5 | Honest methodology | Run records, n always shown, zero-shot labels | M6 | ✅ ([report](../results/EVALUATION_REPORT.md)) | ✅ | No confidence intervals (scope decision) |
 
 ## Summary of expected gaps at MVP end
 1. VLM is not RS-adapted (R1.3 deferred). R1.1 is met through the fusion classifier.
