@@ -14,7 +14,7 @@ All original requirements stay listed, including deferred ones.
 ([07_milestones.md](07_milestones.md)) is finished. Where the target is not ✅,
 the gap is stated honestly.
 
-> As of 2026-12-24 (M0–M6, incl. M4.5 authentication): the web UI analyses one image (question or description) or two images of the same area from different dates (change detected by a classical detector, optionally described by the VLM), and shows the answer, caveats, change map and trace ([M5.3 report](milestones/M5.3_report.md), [M5.4 report](milestones/M5.4_report.md)). Optical + radar questions about water and vegetation work through the API only (M7.2), not in the web UI yet; zero-shot benchmark subsets measured in M6, with weak results ([evaluation report](../results/EVALUATION_REPORT.md)).
+> As of 2026-12-24 (M0–M6, incl. M4.5 authentication): the web UI analyses one image (question or description) or two images of the same area from different dates (change detected by a classical detector, optionally described by the VLM), and shows the answer, caveats, change map and trace ([M5.3 report](milestones/M5.3_report.md), [M5.4 report](milestones/M5.4_report.md)). It also answers water and vegetation questions about one optical and one radar image from measured maps, without a language model ([M7.3 report](milestones/M7.3_report.md)); zero-shot benchmark subsets measured in M6, with weak results ([evaluation report](../results/EVALUATION_REPORT.md)).
 
 ## R1. Remote-sensing adaptation
 
@@ -45,7 +45,7 @@ the gap is stated honestly.
 | ID | Requirement | MVP approach | Milestone | Current | MVP target | Gap |
 |---|---|---|---|---|---|---|
 | R4.1 | Accept co-registered optical + SAR | Pair validator + `align_pair` (real S1/S2 pair across UTM zones; water-mask IoU 0.90) | M1 | ✅ | ✅ | Tested on Sentinel-1/2 only |
-| R4.2 | Extract complementary information | NDVI/NDWI + SAR dB/Lee/water mask; agreement map | M7 | 🟡 (works through the API, not in the web UI yet; run on one real pair, [M7.1 report](milestones/M7.1_report.md), [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
+| R4.2 | Extract complementary information | NDVI/NDWI + SAR dB/Lee/water mask; agreement map | M7 | 🟡 (works in the web UI; run on one real pair, radar vegetation map experimental; [M7.1 report](milestones/M7.1_report.md), [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
 | R4.3 | Genuine multimodal processing, contribution of each shown | Fused classifier + S2/S1/fused ablation | M8 | ❌ | ✅ | Classifier trained on 120×120 BigEarthNet-style patches; other sensors are out of scope |
 
 ## R5. Agentic orchestration
@@ -57,8 +57,8 @@ the gap is stated honestly.
 | R5.3 | Validate inputs | Validation module, called by the orchestrator's `validate` step | M1, M3 | ✅ | ✅ | — |
 | R5.4 | Select specialist tools | Router: registry lookup by capability + modality, every candidate with a reason | M3 | ✅ (only one real model to choose so far) | ✅ | Few tools to choose between (one per capability) |
 | R5.5 | Structured execution | Executor: ordered steps, required/optional, skipped steps, statuses | M3 | ✅ | ✅ | Sequential only |
-| R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | 🟡 (two-image analysis combines the change detector's measurements with the VLM's description and adds consistency caveats, M5; optical–SAR answers are built from the measured maps, API only, [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
-| R5.7 | Visual + textual evidence | Overlays + answer text | M4, M5, M7 | 🟡 (answer text + image preview; change-map overlay and largest-regions table for two images, M5.3; optical–SAR maps are in the API reply, not in the web UI yet, M7.3) | ✅ | — |
+| R5.6 | Integrate results | Integrator + consistency caveats | M3, M5, M7 | 🟡 (two-image analysis combines the change detector's measurements with the VLM's description and adds consistency caveats, M5; optical–SAR answers are built from the measured maps, [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
+| R5.7 | Visual + textual evidence | Overlays + answer text | M4, M5, M7 | 🟡 (answer text + image preview; change-map overlay and largest-regions table for two images, M5.3; optical–SAR maps with legend and area tables, [M7.3 report](milestones/M7.3_report.md)) | ✅ | — |
 | R5.8 | Observable execution trace | Trace JSON + UI timeline | M3, M4 | ✅ (trace in every reply; step timeline, decisions and timings shown in the UI) | ✅ | — |
 
 ## R6. Supported inputs
@@ -68,7 +68,7 @@ the gap is stated honestly.
 | R6.1 | GeoTIFF/TIFF | M1 | ✅ | ✅ | — |
 | R6.2 | PNG/JPEG only where benchmarks permit | M1 | ✅ | ✅ | — |
 | R6.3 | Single optical or SAR | M1, M7 | 🟡 (accepted and validated; no analysis yet) | 🟡 | Single SAR image: tools only (dB, water mask); the VLM is not trained on SAR and its SAR answers carry a caveat |
-| R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (validated and analysed through the API; not in the web UI yet, [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
+| R6.4 | Optical–SAR pairs | M1, M7 | 🟡 (validated and analysed end to end in the web UI, for water and vegetation; one real pair; [M7.2 report](milestones/M7.2_report.md)) | ✅ | — |
 | R6.5 | Bi-temporal pairs | M1, M5 | ✅ (validated, aligned and analysed end to end: GeoTIFF pairs, and same-size PNG pairs in benchmark mode with areas in pixels; run on 3 real CDVQA pairs, M5.4) | ✅ | — |
 
 ## R7. Evaluation

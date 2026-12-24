@@ -81,6 +81,7 @@ export type Trace = {
     source: 'rules' | 'user'
     rule: string
     matched: string | null
+    topic: string | null
   } | null
   validation: { valid: boolean; modality: Modality | null; errors: string[]; warnings: string[] } | null
   routing: RouteDecision | null
@@ -111,7 +112,12 @@ export type RouteDecision = {
   candidates: { id: string; accepted: boolean; reason: string }[]
 }
 
-export type TaskType = 'vqa_single' | 'caption' | 'change_detect' | 'change_describe'
+export type TaskType =
+  | 'vqa_single'
+  | 'caption'
+  | 'change_detect'
+  | 'change_describe'
+  | 'cross_modal'
 
 /** Measured by the classical change detector (two-image requests only). */
 export type ChangeEvidence = {
@@ -129,6 +135,36 @@ export type ChangeEvidence = {
   change_map_png_base64: string | null
 }
 
+/** Water or vegetation as each sensor maps it (optical + radar requests, M7.2). */
+export type TopicEvidence = {
+  topic: 'water' | 'vegetation'
+  maps: string[]
+  area_pixels: number
+  /** null = that sensor's map was not needed for the question. */
+  optical_pixels: number | null
+  radar_pixels: number | null
+  counts: {
+    both: number
+    optical_only: number
+    sar_only: number
+    sar_without_optical: number
+    optical_without_sar: number
+  } | null
+  overlap: number | null
+  experimental_radar: boolean
+  legend: Record<string, string>
+  map_png_base64: string
+}
+
+export type OpticalSarEvidence = {
+  optical_date: string | null
+  radar_date: string | null
+  compared_pixels: number
+  total_pixels: number
+  pixel_area_m2: number | null
+  topics: TopicEvidence[]
+}
+
 export type AnalyzeResponse = {
   request_id: string
   status: AnalyzeStatus
@@ -138,6 +174,7 @@ export type AnalyzeResponse = {
   model: { id: string; version: string | null; adapted: boolean; is_mock: boolean; description: string } | null
   caveats: string[]
   evidence: ChangeEvidence | null
+  optical_sar: OpticalSarEvidence | null
   trace: Trace
 }
 
@@ -259,33 +296,49 @@ export function validateImage(file: File, options: ImageOptions, signal?: AbortS
   return request<ValidationResponse>('/api/validate', { method: 'POST', body: form, signal })
 }
 
-// --- Two images (M5.3) --------------------------------------------------------
+// --- Two images (M5.3; optical + radar: M7.3) --------------------------------------------------------
 // The first file is sent first; the backend orders them by acquisition date when
 // both dates are known, else it keeps this order (and says so in a caveat).
 
-function pairForm(files: [File, File], benchmarkMode: boolean): FormData {
+/** Two dates, or one optical and one radar image. */
+export type PairMode = 'bitemporal' | 'optical_sar'
+export type PairOptions = {
+  benchmarkMode: boolean
+  /** Sensor of each image, only when the user had to set it by hand. */
+  modalities: [Modality | null, Modality | null]
+}
+
+function pairForm(files: [File, File], options: PairOptions): FormData {
   const form = new FormData()
   form.append('files', files[0])
   form.append('files', files[1])
-  form.append('benchmark_mode', String(benchmarkMode))
+  form.append('benchmark_mode', String(options.benchmarkMode))
+  options.modalities.forEach((m, i) => {
+    if (m) form.append(`modality_${i + 1}`, m)
+  })
   return form
 }
 
 /** Check both images and the pair (overlap, dates...) and get a preview of each. */
-export function validatePair(files: [File, File], benchmarkMode: boolean, signal?: AbortSignal) {
-  const form = pairForm(files, benchmarkMode)
-  form.append('mode', 'bitemporal')
+export function validatePair(
+  mode: PairMode,
+  files: [File, File],
+  options: PairOptions,
+  signal?: AbortSignal,
+) {
+  const form = pairForm(files, options)
+  form.append('mode', mode)
   return request<ValidationResponse>('/api/validate', { method: 'POST', body: form, signal })
 }
 
-/** Ask a change question about two images of the same area. */
+/** Ask about two images of the same area; the backend finds out which kind of pair it is. */
 export function analyzePair(
   files: [File, File],
   query: string,
-  benchmarkMode: boolean,
+  options: PairOptions,
   signal?: AbortSignal,
 ) {
-  const form = pairForm(files, benchmarkMode)
+  const form = pairForm(files, options)
   form.append('query', query)
   form.append('task', 'auto')
   return request<AnalyzeResponse>('/api/analyze', { method: 'POST', body: form, signal })

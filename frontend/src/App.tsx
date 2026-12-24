@@ -15,15 +15,45 @@ import {
   validatePair,
   type AnalyzeResponse,
   type ImageOptions,
+  type Modality,
+  type PairMode,
   type RequestedTask,
   type ValidationResponse,
 } from '@/lib/api'
 
 const NO_OPTIONS: ImageOptions = { benchmarkMode: false, modality: null }
-type Mode = 'single' | 'pair'
+type Mode = 'single' | PairMode
 type PairFiles = [File | null, File | null]
 const NO_PAIR: PairFiles = [null, null]
-const PAIR_EXAMPLES = ['Has anything changed?', 'How much changed?', 'What changed?']
+type PairModalities = [Modality | null, Modality | null]
+const NO_MODALITIES: PairModalities = [null, null]
+
+const MODE_TEXT = {
+  single: {
+    tab: 'One image',
+    images: 'One optical or multispectral image. Radar needs an optical image too: use “Optical + radar”.',
+    request: 'E.g. “Is there a river?” or “Describe this image”.',
+    placeholder: 'Type your question…',
+    waiting: 'The model runs on this computer; a new image usually takes 10–30 s.',
+    examples: [],
+  },
+  bitemporal: {
+    tab: 'Two dates (change)',
+    images: 'Two optical images of the same area from different dates.',
+    request: 'Ask about the changes between the two dates.',
+    placeholder: 'E.g. What changed?',
+    waiting: 'Change maps take a few seconds; “What changed?” also runs the model (10–40 s).',
+    examples: ['Has anything changed?', 'How much changed?', 'What changed?'],
+  },
+  optical_sar: {
+    tab: 'Optical + radar',
+    images: 'One optical and one radar image of the same area.',
+    request: 'Ask about water or vegetation, and whether the two sensors agree.',
+    placeholder: 'E.g. Is there water?',
+    waiting: 'Measuring both images; this usually takes a few seconds.',
+    examples: ['Is there water?', 'How much vegetation is there?', 'Compare the two sensors'],
+  },
+} as const
 
 function message(err: unknown): string {
   return err instanceof ApiError ? err.message : 'Something went wrong while talking to the backend.'
@@ -37,6 +67,7 @@ export default function App() {
   const [mode, setMode] = useState<Mode>('single')
   const [pairFiles, setPairFiles] = useState<PairFiles>(NO_PAIR)
   const [pairBenchmark, setPairBenchmark] = useState(false)
+  const [pairModalities, setPairModalities] = useState<PairModalities>(NO_MODALITIES)
   const [file, setFile] = useState<File | null>(null)
   const [options, setOptions] = useState<ImageOptions>(NO_OPTIONS)
   const [validation, setValidation] = useState<ValidationResponse | null>(null)
@@ -60,9 +91,17 @@ export default function App() {
     startValidation(nextFile ? (signal) => validateImage(nextFile, nextOptions, signal) : null)
 
   // Two images: checked together (overlap, dates...) once both are chosen.
-  const runPairValidation = (files: PairFiles, benchmark: boolean) => {
+  const runPairValidation = (
+    files: PairFiles,
+    benchmarkMode: boolean,
+    modalities: PairModalities,
+  ) => {
     const [a, b] = files
-    startValidation(a && b ? (signal) => validatePair([a, b], benchmark, signal) : null)
+    startValidation(
+      a && b && mode !== 'single'
+        ? (signal) => validatePair(mode, [a, b], { benchmarkMode, modalities }, signal)
+        : null,
+    )
   }
 
   const startValidation = (
@@ -117,16 +156,28 @@ export default function App() {
 
   const choosePairFile = (index: 0 | 1, next: File | null) => {
     const files: PairFiles = index === 0 ? [next, pairFiles[1]] : [pairFiles[0], next]
+    // A sensor set by hand belonged to the old file.
+    const modalities: PairModalities =
+      index === 0 ? [null, pairModalities[1]] : [pairModalities[0], null]
     setPairFiles(files)
-    runPairValidation(files, pairBenchmark)
+    setPairModalities(modalities)
+    runPairValidation(files, pairBenchmark, modalities)
   }
 
   const changePairBenchmark = (on: boolean) => {
     setPairBenchmark(on)
-    runPairValidation(pairFiles, on)
+    runPairValidation(pairFiles, on, pairModalities)
   }
 
-  const pair = mode === 'pair'
+  const changePairModality = (index: 0 | 1, modality: Modality) => {
+    const modalities: PairModalities =
+      index === 0 ? [modality, pairModalities[1]] : [pairModalities[0], modality]
+    setPairModalities(modalities)
+    runPairValidation(pairFiles, pairBenchmark, modalities)
+  }
+
+  const pair = mode !== 'single'
+  const text = MODE_TEXT[mode]
   const haveInput = pair ? pairFiles[0] !== null && pairFiles[1] !== null : file !== null
   const needsQuestion = pair || task !== 'caption'
   const canSubmit =
@@ -148,7 +199,12 @@ export default function App() {
       const [a, b] = pairFiles
       const reply =
         pair && a && b
-          ? await analyzePair([a, b], query, pairBenchmark, controller.signal)
+          ? await analyzePair(
+              [a, b],
+              query,
+              { benchmarkMode: pairBenchmark, modalities: pairModalities },
+              controller.signal,
+            )
           : await analyzeImage(file as File, query, task, options, controller.signal)
       if (!controller.signal.aborted) setResult(reply) // ignore a reply that arrives after Reset
     } catch (err) {
@@ -169,6 +225,7 @@ export default function App() {
     setFile(null)
     setPairFiles(NO_PAIR)
     setPairBenchmark(false)
+    setPairModalities(NO_MODALITIES)
     setOptions(NO_OPTIONS)
     setValidation(null)
     setValidating(false)
@@ -181,7 +238,7 @@ export default function App() {
     setPanelKey((k) => k + 1)
   }
 
-  // Switching between one image and two images starts over.
+  // Switching the mode starts over.
   const switchMode = (next: Mode) => {
     if (next === mode) return
     reset()
@@ -202,7 +259,14 @@ export default function App() {
     ) {
       ;[before, after] = [after, before]
     }
-    return { before, after }
+    const radar = imgs.findIndex((img) => img.info?.modality === 'sar')
+    const preview = (i: number) => imgs[i]?.preview_png_base64 ?? null
+    return {
+      before,
+      after,
+      optical: radar < 0 ? null : preview(1 - radar),
+      radar: radar < 0 ? null : preview(radar),
+    }
   })()
 
   return (
@@ -211,7 +275,7 @@ export default function App() {
         <div>
           <h1 className="text-2xl font-semibold">SatQuery AI</h1>
           <p className="text-sm text-muted-foreground">
-            Ask about a satellite image, or compare two dates to see what changed.
+            Ask about a satellite image, compare two dates, or combine optical and radar.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -224,20 +288,11 @@ export default function App() {
         <Card>
           <CardHeader>
             <CardTitle>1. {pair ? 'Images' : 'Image'}</CardTitle>
-            <CardDescription>
-              {pair
-                ? 'Two optical images of the same area from different dates. Radar comes later.'
-                : 'One optical or multispectral image. Radar analysis comes later.'}
-            </CardDescription>
+            <CardDescription>{text.images}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <div role="tablist" aria-label="Analysis mode" className="flex gap-1 self-start rounded-md bg-muted p-1">
-              {(
-                [
-                  ['single', 'One image'],
-                  ['pair', 'Two images (change)'],
-                ] as const
-              ).map(([value, label]) => (
+            <div role="tablist" aria-label="Analysis mode" className="flex flex-wrap gap-1 self-start rounded-md bg-muted p-1">
+              {(Object.keys(MODE_TEXT) as Mode[]).map((value) => (
                 <button
                   key={value}
                   type="button"
@@ -249,13 +304,14 @@ export default function App() {
                     mode === value ? 'bg-background font-medium shadow-sm' : 'text-muted-foreground'
                   }`}
                 >
-                  {label}
+                  {MODE_TEXT[value].tab}
                 </button>
               ))}
             </div>
-            {pair ? (
+            {mode !== 'single' ? (
               <PairPanel
-                key={`pair-${panelKey}`}
+                key={`${mode}-${panelKey}`}
+                mode={mode}
                 files={pairFiles}
                 benchmarkMode={pairBenchmark}
                 validation={validation}
@@ -264,6 +320,7 @@ export default function App() {
                 disabled={analyzing}
                 onFile={choosePairFile}
                 onBenchmarkMode={changePairBenchmark}
+                onModality={changePairModality}
               />
             ) : (
               <ImagePanel
@@ -285,11 +342,7 @@ export default function App() {
           <Card>
             <CardHeader>
               <CardTitle>2. Request</CardTitle>
-              <CardDescription>
-                {pair
-                  ? 'Ask about the changes between the two dates.'
-                  : 'E.g. “Is there a river?” or “Describe this image”.'}
-              </CardDescription>
+              <CardDescription>{text.request}</CardDescription>
             </CardHeader>
             <CardContent>
               <form
@@ -301,18 +354,16 @@ export default function App() {
               >
                 <textarea
                   className="min-h-24 rounded-md border border-input bg-background p-2 text-sm"
-                  placeholder={
-                    pair ? 'E.g. What changed?' : needsQuestion ? 'Type your question…' : 'Optional for descriptions'
-                  }
+                  placeholder={needsQuestion ? text.placeholder : 'Optional for descriptions'}
                   value={query}
                   maxLength={2000}
                   disabled={analyzing}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Question or request"
                 />
-                {pair && (
+                {text.examples.length > 0 && (
                   <div className="flex flex-wrap gap-2" aria-label="Example questions">
-                    {PAIR_EXAMPLES.map((example) => (
+                    {text.examples.map((example) => (
                       <Button
                         key={example}
                         type="button"
@@ -360,11 +411,7 @@ export default function App() {
                   </p>
                 )}
                 {analyzing && (
-                  <p className="text-xs text-muted-foreground">
-                    {pair
-                      ? 'Change maps take a few seconds; “What changed?” also runs the model (10–40 s).'
-                      : 'The model runs on this computer; a new image usually takes 10–30 s.'}
-                  </p>
+                  <p className="text-xs text-muted-foreground">{text.waiting}</p>
                 )}
               </form>
             </CardContent>

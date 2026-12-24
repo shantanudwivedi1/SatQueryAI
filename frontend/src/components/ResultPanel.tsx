@@ -1,4 +1,5 @@
 import { EvidencePanel } from '@/components/EvidencePanel'
+import { OpticalSarPanel } from '@/components/OpticalSarPanel'
 import { Badge } from '@/components/ui/badge'
 import type { AnalyzeResponse, AnalyzeStatus, TaskType, Trace } from '@/lib/api'
 
@@ -7,6 +8,7 @@ const TASK_LABEL: Record<TaskType, string> = {
   caption: 'description',
   change_detect: 'change: measured',
   change_describe: 'change: description',
+  cross_modal: 'optical + radar: measured',
 }
 // The backend appends the change map's numbers to a model's change description.
 const MEASURED_MARK = '\n\nMeasured by the change map:'
@@ -22,7 +24,18 @@ const STATUS: Record<AnalyzeStatus, { label: string; tone: 'ok' | 'notice' | 'er
   internal_error: { label: 'Internal error', tone: 'error' },
 }
 
-type Previews = { before: string | null; after: string | null }
+type Previews = {
+  before: string | null
+  after: string | null
+  optical: string | null
+  radar: string | null
+}
+const NO_PREVIEWS: Previews = { before: null, after: null, optical: null, radar: null }
+/** Answers that come from a measuring tool, not from a model. */
+const TOOL_NOTE: Partial<Record<TaskType, string>> = {
+  change_detect: 'classical change detector (no AI model)',
+  cross_modal: 'optical and radar measurements (no AI model)',
+}
 
 /** The orchestrator's reply: status, answer or message, model, caveats and the trace. */
 export function ResultPanel({ result, previews }: { result: AnalyzeResponse; previews?: Previews }) {
@@ -37,14 +50,14 @@ export function ResultPanel({ result, previews }: { result: AnalyzeResponse; pre
   const cut = text.indexOf(MEASURED_MARK)
   const modelText = cut >= 0 ? text.slice(0, cut) : text
   const measured = cut >= 0 ? text.slice(cut + 2) : null
-  const isTool = result.task_type === 'change_detect'
+  const toolNote = result.task_type ? TOOL_NOTE[result.task_type] : undefined
 
   return (
     <div className="flex flex-col gap-4">
       <div className={`rounded-lg border p-4 ${toneClass}`}>
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <span className="text-sm font-medium">{status.label}</span>
-          {result.task_type && (
+          {result.task_type && result.status === 'ok' && (
             <Badge variant="secondary">{TASK_LABEL[result.task_type] ?? result.task_type}</Badge>
           )}
           {result.model?.is_mock && <Badge variant="destructive">MOCK</Badge>}
@@ -56,27 +69,34 @@ export function ResultPanel({ result, previews }: { result: AnalyzeResponse; pre
       </div>
 
       {result.evidence && (
-        <EvidencePanel evidence={result.evidence} previews={previews ?? { before: null, after: null }} />
+        <EvidencePanel evidence={result.evidence} previews={previews ?? NO_PREVIEWS} />
+      )}
+      {result.optical_sar && (
+        <OpticalSarPanel
+          key={result.request_id}
+          evidence={result.optical_sar}
+          previews={previews ?? NO_PREVIEWS}
+        />
       )}
 
       {result.model && (
         <p className="text-sm text-muted-foreground">
-          {isTool ? 'Tool' : 'Model'}: <span className="font-mono">{result.model.id}</span>
+          {toolNote ? 'Tool' : 'Model'}: <span className="font-mono">{result.model.id}</span>
           {result.model.version ? ` (${result.model.version})` : ''} ·{' '}
-          {isTool
-            ? 'classical change detector (no AI model)'
-            : result.model.adapted
-              ? 'adapted to remote sensing'
-              : 'general model, zero-shot'}
+          {toolNote ??
+            (result.model.adapted ? 'adapted to remote sensing' : 'general model, zero-shot')}
         </p>
       )}
 
       {result.caveats.length > 0 && (
-        <ul className="list-disc pl-5 text-sm text-muted-foreground">
-          {result.caveats.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+          <h3 className="font-medium">Please note</h3>
+          <ul className="list-disc pl-5">
+            {result.caveats.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <TraceView trace={result.trace} />
@@ -128,7 +148,8 @@ function TraceView({ trace }: { trace: Trace }) {
           <>
             <dt className="text-muted-foreground">Understood as</dt>
             <dd>
-              {interpretation.task_type ?? interpretation.unsupported_reason ?? 'unclear'}{' '}
+              {interpretation.task_type ?? interpretation.unsupported_reason ?? 'unclear'}
+              {interpretation.topic ? ` · ${interpretation.topic}` : ''}{' '}
               <span className="text-muted-foreground">
                 ({interpretation.source === 'user' ? 'chosen by you' : `rule "${interpretation.rule}"`}
                 {interpretation.matched ? `, matched "${interpretation.matched}"` : ''})
