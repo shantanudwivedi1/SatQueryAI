@@ -40,3 +40,6 @@ results/**/*.npy
 .claude/
 .codex/
 .cursor/
+
+# Private academic report (student details); keep local only
+/academic-report/
