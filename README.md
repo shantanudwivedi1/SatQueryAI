@@ -326,6 +326,7 @@ export SATQUERY_SESSION=$(awk '/satquery_session/ {print $7}' "$HOME/.satquery-c
 
 ## Documentation
 
+- [Local demo runbook](docs/demo_runbook.md): preflight, three modes, and troubleshooting
 - [Architecture](docs/01_architecture.md) and [decisions, with reasons](docs/DECISIONS.md)
 - [Milestone plan](docs/07_milestones.md) and [one report per milestone](docs/milestones/)
 - [Models, datasets and licences](docs/02_models_and_licenses.md)
