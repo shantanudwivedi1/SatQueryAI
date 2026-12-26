@@ -134,6 +134,9 @@ Recorded answer: **“Yes”**, from Qwen3-VL-2B in about 12 seconds.
 You also get a change map. Most of this change is **seasonal** (March against December), not construction, and the app warns
 about that.
 
+An additional same-season Sentinel-2 comparison over Ayodhya (February 2019 and February 2026) is documented in
+[the Ayodhya demo](docs/ayodhya_bitemporal_demo.md), including exact source scenes, measured results and limitations.
+
 **Optical + radar.** Upload the lake's optical and radar files and ask *“Is there water?”*
 
 > Yes: both the optical and the radar image show water. The optical image shows 4.28 km² (16.9%) of water and the radar
